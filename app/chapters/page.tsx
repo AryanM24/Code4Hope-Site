@@ -1,20 +1,10 @@
 import { ArrowRight, Download } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { ORG } from "@/lib/seo"
+import { CHAPTERS, ORG, chaptersJsonLd } from "@/lib/seo"
 
-type Chapter = {
-  region: string
-  lead: string
-  role: string
-}
-
-// Only chapter names and their leads are shown. Don't add personal emails,
-// schools, ages or home towns.
-const chapters: Chapter[] = [
-  { region: "New Jersey", lead: "Aryan Mittal", role: "Founder and chapter lead" },
-  { region: "India", lead: "Malay Patel", role: "Chapter lead" },
-  { region: "Singapore", lead: "Gong Ming", role: "Chapter lead" },
-]
+// Chapter names and leads live in lib/seo.ts so the page and the structured
+// data never disagree. Don't add personal emails, schools, ages or home towns.
+const chapters = CHAPTERS
 
 const whatChaptersDo = [
   {
@@ -115,6 +105,11 @@ function ApplyButtons() {
 export default function ChaptersPage() {
   return (
     <main className="flex min-h-screen flex-col">
+      {/* Chapter and how-to structured data, server-rendered into the page HTML. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(chaptersJsonLd).replace(/</g, "\\u003c") }}
+      />
       <header className="container mx-auto px-4 pb-12 pt-20 text-center md:px-6 md:pb-16 md:pt-24">
         <h1 className="mb-6 text-balance text-5xl font-semibold leading-[1.1] tracking-[-0.05em] text-ink md:text-6xl lg:text-[80px]">
           Start a chapter
@@ -140,7 +135,8 @@ export default function ChaptersPage() {
           <ul className="reveal divide-y divide-hairline border-y border-hairline">
             {chapters.map((chapter) => (
               <li
-                key={chapter.region}
+                key={chapter.id}
+                id={chapter.id}
                 className="grid gap-1 py-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)] sm:items-baseline sm:gap-8"
               >
                 <h3 className="text-xl font-semibold tracking-tight text-ink">{chapter.region}</h3>

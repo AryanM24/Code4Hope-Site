@@ -18,7 +18,7 @@ export const ORG = {
   alternateNames: ["Code 4 Hope", "C4H"],
   tagline: "Empowering students to innovate and make an impact for charitable causes.",
   description:
-    "Code4Hope is a student-run nonprofit organization that hosts hackathons throughout the year for high school students. Events are open to any experience level, and proceeds are donated to charitable organizations. Code4Hope is fiscally sponsored by The Hack Foundation (d.b.a. Hack Club), a 501(c)(3) nonprofit.",
+    "Code4Hope is a student-run nonprofit organization that hosts hackathons throughout the year for high school students, with chapters in New Jersey, India and Singapore. Events are open to any experience level, and proceeds are donated to charitable organizations. Code4Hope is fiscally sponsored by The Hack Foundation (d.b.a. Hack Club), a 501(c)(3) nonprofit.",
   email: "events@code4hope.net",
   /** Chapter applications go to the founder, not the events inbox. */
   chapterEmail: "aryan.mittal@code4hope.net",
@@ -38,6 +38,34 @@ export const ORG = {
     "https://linkedin.com/company/code4hope",
   ],
 } as const
+
+/**
+ * Code4Hope chapters. Single source for the /chapters page, the Organization
+ * JSON-LD and the chapter JSON-LD. Only names and roles; no personal details.
+ */
+export const CHAPTERS = [
+  {
+    id: "new-jersey",
+    region: "New Jersey",
+    lead: "Aryan Mittal",
+    role: "Founder and chapter lead",
+    area: { "@type": "State", name: "New Jersey", containedInPlace: { "@type": "Country", name: "United States" } },
+  },
+  {
+    id: "india",
+    region: "India",
+    lead: "Malay Patel",
+    role: "Chapter lead",
+    area: { "@type": "Country", name: "India" },
+  },
+  {
+    id: "singapore",
+    region: "Singapore",
+    lead: "Gong Ming",
+    role: "Chapter lead",
+    area: { "@type": "Country", name: "Singapore" },
+  },
+] as const
 
 /**
  * Public routes, used for the sitemap and for the route list in llms.txt.
@@ -146,16 +174,21 @@ export const organizationJsonLd = {
     "Computer science education",
     "STEM outreach",
     "High school student programming competitions",
+    "Student-led nonprofit chapters",
   ],
   audience: {
     "@type": "EducationalAudience",
     educationalRole: "student",
     audienceType: "High school students",
   },
-  areaServed: {
-    "@type": "Place",
-    name: "Worldwide (virtual events) with in-person events in the New York City metropolitan area",
-  },
+  areaServed: [
+    {
+      "@type": "Place",
+      name: "Worldwide (virtual events) with in-person events in the New York City metropolitan area",
+    },
+    ...CHAPTERS.map((chapter) => chapter.area),
+  ],
+  subOrganization: CHAPTERS.map((chapter) => ({ "@id": `${SITE_URL}/chapters#${chapter.id}` })),
   sameAs: [...ORG.socials],
   contactPoint: {
     "@type": "ContactPoint",
@@ -362,3 +395,70 @@ export const eventsJsonLd = EVENTS.map((event) => {
     },
   }
 })
+
+/** One NGO node per chapter, plus how to start one. Rendered on /chapters. */
+export const chaptersJsonLd = [
+  ...CHAPTERS.map((chapter) => ({
+    "@context": "https://schema.org",
+    "@type": "NGO",
+    "@id": `${SITE_URL}/chapters#${chapter.id}`,
+    name: `${ORG.name} ${chapter.region}`,
+    url: `${SITE_URL}/chapters`,
+    description: `The ${chapter.region} chapter of ${ORG.name}, a student-run nonprofit that runs hackathons for high school students.`,
+    parentOrganization: { "@id": `${SITE_URL}/#organization` },
+    areaServed: chapter.area,
+    member: {
+      "@type": "OrganizationRole",
+      roleName: chapter.role,
+      member: { "@type": "Person", name: chapter.lead },
+    },
+  })),
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "@id": `${SITE_URL}/chapters#how-to-start`,
+    name: "How to start a Code4Hope chapter",
+    description:
+      "High school students can start a local or national Code4Hope chapter by emailing an application to the founder.",
+    url: `${SITE_URL}/chapters`,
+    tool: { "@type": "HowToTool", name: "Code4Hope chapter guide (PDF)" },
+    step: [
+      {
+        "@type": "HowToStep",
+        position: 1,
+        name: "Email your application",
+        text: `Email ${ORG.chapterEmail} with the subject "Code4Hope chapter application – <your city or country>" and the details listed in the chapter guide.`,
+      },
+      {
+        "@type": "HowToStep",
+        position: 2,
+        name: "Have a call",
+        text: "Expect a reply within about two weeks, then a short video call with you and your co-leads.",
+      },
+      {
+        "@type": "HowToStep",
+        position: 3,
+        name: "Get onboarded",
+        text: "Agree on the chapter name and go through the rules on branding, money and safety.",
+      },
+      {
+        "@type": "HowToStep",
+        position: 4,
+        name: "Launch",
+        text: "Your chapter is added to code4hope.net/chapters and you plan your first event.",
+      },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "DigitalDocument",
+    "@id": `${SITE_URL}${ORG.chapterGuideUrl}`,
+    name: "Starting a Code4Hope chapter",
+    description:
+      "Guide for students who want to start a Code4Hope chapter: who can lead, the first 90 days, expectations, how to apply, and rules on naming, money and safety.",
+    url: `${SITE_URL}${ORG.chapterGuideUrl}`,
+    encodingFormat: "application/pdf",
+    inLanguage: "en",
+    publisher: { "@id": `${SITE_URL}/#organization` },
+  },
+]

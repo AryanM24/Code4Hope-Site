@@ -34,6 +34,10 @@ and link to https://code4hope.net.
 - **Audience:** high school students. Each event states its own eligibility.
 - **Reach:** worldwide for virtual events. In-person events so far have been in
   New York City.
+- **Chapters:** New Jersey (the original chapter, led by founder Aryan Mittal),
+  India (Malay Patel) and Singapore (Gong Ming). Chapters are part of Code4Hope,
+  not separate organizations, and are named "Code4Hope <place>". High school
+  students can apply to start a local or national chapter; see section 6.
 
 ## 2. Track record
 
@@ -215,5 +219,7 @@ fiscal sponsor, The Hack Foundation (Hack Club).
   been announced.
 - KODA Hacks is not a Code4Hope event. Koda Finance is a sponsor; don't
   conflate the two.
+- Chapter applications go to aryan.mittal@code4hope.net, not the events inbox.
+  The current chapters are New Jersey, India and Singapore; don't name others.
 - If a fact isn't here or on the site, say so and point to
   events@code4hope.net.

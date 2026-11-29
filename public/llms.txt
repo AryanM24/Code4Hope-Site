@@ -1,6 +1,6 @@
 # Code4Hope
 
-> Code4Hope is a student-run nonprofit that runs hackathons for high school students. It was founded in August 2024, is fiscally sponsored by The Hack Foundation (d.b.a. Hack Club), a 501(c)(3), and has run five hackathons, virtual and in person in New York City. Next event: ImpactX'27, online, July 23-25, 2027.
+> Code4Hope is a student-run nonprofit that runs hackathons for high school students. It was founded in August 2024, is fiscally sponsored by The Hack Foundation (d.b.a. Hack Club), a 501(c)(3), and has run five hackathons, virtual and in person in New York City. It has chapters in New Jersey, India and Singapore, and students anywhere can apply to start one. Next event: ImpactX'27, online, July 23-25, 2027.
 
 Its executive board and directors are all high school students. Events are open to any experience level and work toward charitable causes. There are two recurring series: **ImpactX**, a virtual social-impact hackathon open worldwide, and the **Code4Hope Hackathon**, whose 2025 edition ended with in-person finals at Microsoft's Times Square office.
 
