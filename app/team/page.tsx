@@ -14,7 +14,6 @@ type Group = {
   id: string
   name: string
   summary: string
-  note?: string
   members: Member[]
 }
 
@@ -24,8 +23,7 @@ const groups: Group[] = [
   {
     id: "executive-board",
     name: "Executive board",
-    summary: "Sets direction for Code4Hope and leads outreach, marketing, events and community.",
-    note: "2024-2025 executive board",
+    summary: "The 2024–2025 board sets direction for Code4Hope and leads outreach, marketing, events and community.",
     members: [
       {
         name: "Aryan Mittal",
@@ -78,12 +76,6 @@ const groups: Group[] = [
         title: "Outreach Director",
         image: "/madhav.jpeg",
       },
-      {
-        name: "Adit Mehta",
-        title: "Outreach Director",
-        image:
-          "https://media.licdn.com/dms/image/v2/D4E03AQGHm4JluculWw/profile-displayphoto-shrink_200_200/B4EZdCv9xgH0AY-/0/1749171559832?e=1759363200&v=beta&t=rHHHj46VejKr_VjRYpawpxT643gCx8D_GKmHulC4DQw",
-      },
     ],
   },
   {
@@ -129,7 +121,6 @@ export default function TeamPage() {
           transition={{ duration: 0.4, ease: EASE }}
           className="container mx-auto px-4 pb-12 pt-20 text-center md:px-6 md:pb-16 md:pt-24"
         >
-          <p className="mb-4 text-sm font-medium text-brand-blue-deep">Team</p>
           <h1 className="mb-6 text-balance text-5xl font-semibold leading-[1.1] tracking-[-0.05em] text-ink md:text-6xl lg:text-[80px]">
             Our team
           </h1>
@@ -139,41 +130,12 @@ export default function TeamPage() {
           </p>
         </motion.header>
 
-        {/* Structure overview */}
-        <nav aria-label="Team groups" className="container mx-auto px-4 md:px-6">
-          <motion.ul
-            {...reveal}
-            className="mx-auto grid max-w-6xl gap-px overflow-hidden rounded-2xl border border-hairline bg-hairline md:grid-cols-3"
-          >
-            {groups.map((group) => (
-              <li key={group.id} className="bg-canvas">
-                <a
-                  href={`#${group.id}`}
-                  className={cn(
-                    "group flex h-full flex-col gap-2 p-5 transition-colors duration-150 hover:bg-surface md:p-6",
-                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-blue-deep",
-                  )}
-                >
-                  <span className="flex items-baseline justify-between gap-4">
-                    <span className="font-semibold text-ink">{group.name}</span>
-                    <span className="text-sm tabular-nums text-slate">
-                      {group.members.length} {group.members.length === 1 ? "person" : "people"}
-                    </span>
-                  </span>
-                  <span className="text-pretty text-sm leading-relaxed text-slate">{group.summary}</span>
-                </a>
-              </li>
-            ))}
-          </motion.ul>
-        </nav>
-
         {/* Groups */}
         <div className="container mx-auto px-4 py-16 md:px-6 md:py-20">
           <div className="mx-auto flex max-w-6xl flex-col gap-16 md:gap-20">
             {groups.map((group) => (
               <section key={group.id} id={group.id} aria-labelledby={`${group.id}-heading`} className="scroll-mt-24">
                 <motion.div {...reveal} className="mb-6 flex flex-col gap-2 md:mb-8">
-                  {group.note && <p className="text-sm font-medium text-brand-blue-deep">{group.note}</p>}
                   <h2 id={`${group.id}-heading`} className="text-3xl font-semibold tracking-tight text-ink">
                     {group.name}
                   </h2>
