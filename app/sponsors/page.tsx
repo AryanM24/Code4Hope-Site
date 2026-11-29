@@ -45,7 +45,7 @@ export default function SponsorsPage() {
           <h1 className="mx-auto max-w-5xl text-pretty text-4xl font-semibold leading-[1.08] tracking-[-0.035em] text-ink sm:text-5xl lg:text-6xl">
             Our sponsors.{" "}
             <span className="text-slate">
-              {count} companies backed Code4Hope&rsquo;s <span className="whitespace-nowrap">2024–2025</span> hackathons and paid for the prizes and workshops.
+              {count} companies fund the prizes and workshops at Code4Hope&rsquo;s hackathons.
             </span>
           </h1>
         </motion.header>
@@ -148,7 +148,7 @@ export default function SponsorsPage() {
               <div className="max-w-xl">
                 <h2 className="mb-3 text-3xl font-semibold tracking-tight text-ink">Sponsor a hackathon</h2>
                 <p className="text-pretty text-slate">
-                  The 2024-2025 sponsorship packet has the details. Code4Hope is fiscally sponsored by{" "}
+                  Our sponsorship packet has the details. Code4Hope is fiscally sponsored by{" "}
                   {ORG.fiscalSponsor}. Questions go to{" "}
                   <a
                     href={`mailto:${ORG.email}`}
