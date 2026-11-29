@@ -1,13 +1,21 @@
 import type { MetadataRoute } from "next"
-import { ROUTES, SITE_URL } from "@/lib/seo"
+import { EVENTS, ROUTES, SITE_URL } from "@/lib/seo"
 
+/**
+ * lastModified comes from ROUTES in lib/seo.ts (bumped by hand when a page
+ * changes) instead of the build time, so a redeploy does not claim that every
+ * page changed. The events page also lists its event artwork for image search.
+ */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date()
+  const eventImages = [...new Set(EVENTS.flatMap((event) => event.images))].map(
+    (path) => `${SITE_URL}${path}`,
+  )
 
   return ROUTES.map((route) => ({
     url: `${SITE_URL}${route.path}`,
-    lastModified,
+    lastModified: new Date(`${route.lastModified}T00:00:00Z`),
     changeFrequency: route.changeFrequency,
     priority: route.priority,
+    ...(route.path === "/events" && { images: eventImages }),
   }))
 }

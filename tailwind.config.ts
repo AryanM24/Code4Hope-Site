@@ -19,6 +19,12 @@ const config = {
       },
     },
     extend: {
+      fontFamily: {
+        sans: ["var(--font-dm-sans)", "Inter", "Helvetica Neue", "Helvetica", "Arial", "sans-serif"],
+      },
+      transitionTimingFunction: {
+        "smooth-out": "cubic-bezier(0.22, 1, 0.36, 1)",
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
@@ -101,10 +107,24 @@ const config = {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" },
         },
+        // Seamless logo/news strip: content is rendered twice, so moving by
+        // half the track lands exactly where it started.
+        marquee: {
+          from: { transform: "translateX(0)" },
+          to: { transform: "translateX(-50%)" },
+        },
+        // First-load overlay: hold briefly, then fade out and stop catching
+        // clicks. Pure CSS so it still clears if JavaScript fails.
+        "loading-out": {
+          "0%, 55%": { opacity: "1", visibility: "visible" },
+          "100%": { opacity: "0", visibility: "hidden" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        marquee: "marquee var(--marquee-duration, 40s) linear infinite",
+        "loading-out": "loading-out 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards",
       },
     },
   },

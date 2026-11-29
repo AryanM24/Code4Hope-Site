@@ -1,12 +1,12 @@
-// components/EventPopup.tsx
 "use client";
 
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Button } from "@/components/ui/button"; // Assuming shadcn/ui Button
 import Link from "next/link";
-import { X, CalendarDays, PartyPopper } from "lucide-react"; // Icons
+import { X, CalendarDays } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { upcomingEvents } from "@/lib/data/home-data";
 
 interface EventPopupProps {
   eventPageUrl?: string;
@@ -14,98 +14,110 @@ interface EventPopupProps {
   eventDate?: string;
 }
 
+const STORAGE_KEY = "eventPopupDismissed";
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+// Defaults come from the next event in home-data, so the popup never
+// advertises something vague like "Coming soon".
+const nextEvent = [...upcomingEvents]
+  .filter((event) => !event.isOver)
+  .sort((a, b) => a.startDate.localeCompare(b.startDate))[0];
+
+function wasDismissed() {
+  try {
+    return sessionStorage.getItem(STORAGE_KEY) === "true";
+  } catch {
+    return false;
+  }
+}
+
+function rememberDismissal() {
+  try {
+    sessionStorage.setItem(STORAGE_KEY, "true");
+  } catch {
+    // Storage can be unavailable (private mode); the popup just shows again.
+  }
+}
+
 const EventPopup: React.FC<EventPopupProps> = ({
-  eventPageUrl = "/events", // Default event page URL
-  eventName = "Our Next Big Event!",
-  eventDate = "Coming Soon!",
+  eventPageUrl = nextEvent?.link ?? "/events",
+  eventName = nextEvent?.title ?? "Our next hackathon",
+  eventDate = nextEvent?.date ?? "",
 }) => {
   const [isVisible, setIsVisible] = useState(false);
   const isMobile = useIsMobile();
 
   useEffect(() => {
-    // Don't show popup on mobile devices
+    // Too intrusive on small screens.
     if (isMobile) return;
 
-    // Show the popup after a short delay to be less intrusive
     const timer = setTimeout(() => {
-      // Check if the popup has been dismissed before
-      const dismissed = sessionStorage.getItem("eventPopupDismissed");
-      if (!dismissed) {
-        setIsVisible(true);
-      }
-    }, 1500); // 1.5-second delay
+      if (!wasDismissed()) setIsVisible(true);
+    }, 1500);
 
     return () => clearTimeout(timer);
   }, [isMobile]);
 
-  const handleClose = () => {
-    setIsVisible(false);
-    // Optionally, remember dismissal for the session
-    sessionStorage.setItem("eventPopupDismissed", "true");
-  };
+  useEffect(() => {
+    if (!isVisible) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") dismiss();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isVisible]);
 
-  const handleRedirect = () => {
+  function dismiss() {
     setIsVisible(false);
-    sessionStorage.setItem("eventPopupDismissed", "true");
-    // No need to programmatically redirect if using Link,
-    // but if it were a button doing other actions first:
-    // router.push(eventPageUrl);
-  };
+    rememberDismissal();
+  }
 
   return (
     <AnimatePresence>
       {isVisible && (
         <motion.div
-          initial={{ opacity: 0, y: 50, scale: 0.9 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: 30, scale: 0.9 }}
-          transition={{ duration: 0.4, ease: "easeOut" }}
-          className="fixed bottom-5 right-5 sm:bottom-8 sm:right-8 z-50 p-6 rounded-xl shadow-2xl bg-card"
-          role="alertdialog"
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: 4, transition: { duration: 0.15, ease: EASE } }}
+          transition={{ duration: 0.25, ease: EASE }}
+          className="fixed bottom-6 right-6 z-50 w-[min(24rem,calc(100vw-3rem))] rounded-2xl border border-hairline bg-canvas p-5 shadow-modal"
+          role="dialog"
           aria-labelledby="event-popup-title"
           aria-describedby="event-popup-description"
         >
           <button
-            onClick={handleClose}
-            className="absolute top-3 right-3 p-1 rounded-full text-slate hover:bg-surface"
-            aria-label="Close event notification"
+            type="button"
+            onClick={dismiss}
+            className="absolute right-2 top-2 grid h-9 w-9 place-items-center rounded-full text-slate transition-colors hover:bg-surface hover:text-ink"
+            aria-label="Close"
           >
-            <X size={20} />
+            <X className="h-4 w-4" strokeWidth={1.75} />
           </button>
 
-          <div className="flex items-start space-x-4">
-            <div className="flex-shrink-0 mt-1">
-              <PartyPopper size={36} className="text-primary" />
-            </div>
-            <div>
-              <h2 id="event-popup-title" className="text-xl font-semibold mb-1">
-                {eventName}
-              </h2>
-              <div className="flex items-center text-sm text-slate mb-3">
-                <CalendarDays size={16} className="mr-2" />
-                <span>{eventDate}</span>
-              </div>
-              <p id="event-popup-description" className="text-sm text-slate mb-5">
-                Don't miss out on our upcoming event! Join us for an exciting experience.
-              </p>
-              <div className="flex flex-col sm:flex-row sm:space-x-3 space-y-2 sm:space-y-0">
-                <Button
-                  asChild
-                  className="w-full sm:w-auto bg-primary hover:bg-primary text-primary-foreground"
-                >
-                  <Link href={eventPageUrl} onClick={handleRedirect}>
-                    Learn More & Register
-                  </Link>
-                </Button>
-                <Button
-                  variant="outline"
-                  onClick={handleClose}
-                  className="w-full sm:w-auto"
-                >
-                  Maybe Later
-                </Button>
-              </div>
-            </div>
+          <p className="eyebrow">Next hackathon</p>
+          <h2 id="event-popup-title" className="mt-1 pr-8 text-xl font-semibold text-ink">
+            {eventName}
+          </h2>
+          {eventDate ? (
+            <p className="mt-2 flex items-center gap-2 text-sm text-slate">
+              <CalendarDays className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+              {eventDate}
+              {nextEvent?.location ? ` · ${nextEvent.location}` : null}
+            </p>
+          ) : null}
+          <p id="event-popup-description" className="mt-3 text-sm leading-6 text-slate">
+            Open to high school students at any experience level. Details and registration are on
+            the event page.
+          </p>
+          <div className="mt-5 flex gap-2">
+            <Button asChild>
+              <Link href={eventPageUrl} onClick={dismiss}>
+                See the event
+              </Link>
+            </Button>
+            <Button variant="ghost" onClick={dismiss}>
+              Not now
+            </Button>
           </div>
         </motion.div>
       )}

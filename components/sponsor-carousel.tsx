@@ -1,98 +1,52 @@
 "use client"
 
-import { useRef, useEffect } from "react"
 import Image from "next/image"
-import { motion, useAnimation, useInView } from "framer-motion"
 import { isRemoteImage } from "@/lib/utils"
 
-// No need to define sponsors here as we'll use the global sponsors from utils.ts
-
+// Sponsors come from the global list defined in lib/utils.ts.
+//
+// The strip scrolls slowly with a CSS animation. It pauses while hovered or
+// while a logo has keyboard focus, and under "reduce motion" it becomes a
+// static, wrapped row of logos instead.
 const SponsorCarousel = () => {
-  const containerRef = useRef<HTMLDivElement>(null)
-  const isInView = useInView(containerRef)
-  const controls = useAnimation()
-
-  useEffect(() => {
-    if (isInView) {
-      controls.start({
-        x: [0, -1000],
-        transition: {
-          x: {
-            repeat: Infinity,
-            repeatType: "loop",
-            duration: 20,
-            ease: "linear",
-          },
-        },
-      })
-    } else {
-      controls.stop()
-    }
-  }, [isInView, controls])
-
-  // Use the global sponsors defined in utils.ts
   const sponsors = globalThis.sponsors || []
 
-  return (
-    <div className="w-full overflow-hidden" ref={containerRef}>
-      <div className="py-8">
-        <motion.div 
-          className="flex"
-          animate={controls}
+  const renderSet = (copy: boolean) =>
+    sponsors.map((sponsor) => (
+      <li key={`${copy ? "copy-" : ""}${sponsor.name}`} className="shrink-0 px-2">
+        <a
+          href={sponsor.devpostLink}
+          target="_blank"
+          rel="noopener noreferrer"
+          tabIndex={copy ? -1 : undefined}
+          className="flex h-28 w-48 items-center justify-center rounded-2xl border border-hairline bg-canvas p-5 transition-colors duration-150 hover:border-stone md:w-56"
         >
-          {/* First set of sponsors */}
-          {sponsors.map((sponsor, index) => (
-            <div 
-              key={`sponsor-${index}`}
-              className="mx-4 flex-shrink-0"
-            >
-              <a 
-                href={sponsor.devpostLink} 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="block"
-              >
-                <div className="bg-canvas rounded-xl shadow-md p-5 hover:shadow-lg transition-shadow duration-300 flex items-center justify-center h-32 w-56">
-                  <Image
-                    src={sponsor.logo}
-                    unoptimized={isRemoteImage(sponsor.logo)}
-                    alt={sponsor.name}
-                    width={200}
-                    height={100}
-                    className={`object-contain max-h-20 ${sponsor.invertColors ? 'invert' : ''} ${sponsor.name === 'YRI Fellowship' ? 'scale-125' : ''}`}
-                  />
-                </div>
-              </a>
-            </div>
-          ))}
-          
-          {/* Duplicated for continuous loop */}
-          {sponsors.map((sponsor, index) => (
-            <div 
-              key={`sponsor-dup-${index}`}
-              className="mx-4 flex-shrink-0"
-            >
-              <a 
-                href={sponsor.devpostLink} 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="block"
-              >
-                <div className="bg-canvas rounded-xl shadow-md p-5 hover:shadow-lg transition-shadow duration-300 flex items-center justify-center h-32 w-56">
-                  <Image
-                    src={sponsor.logo}
-                    unoptimized={isRemoteImage(sponsor.logo)}
-                    alt={sponsor.name}
-                    width={200}
-                    height={100}
-                    className={`object-contain max-h-20 ${sponsor.invertColors ? 'invert' : ''} ${sponsor.name === 'YRI Fellowship' ? 'scale-125' : ''}`}
-                  />
-                </div>
-              </a>
-            </div>
-          ))}
-        </motion.div>
-      </div>
+          <Image
+            src={sponsor.logo}
+            unoptimized={isRemoteImage(sponsor.logo)}
+            alt={copy ? "" : sponsor.name}
+            width={200}
+            height={100}
+            className={`max-h-16 w-auto object-contain ${sponsor.invertColors ? "invert" : ""} ${
+              sponsor.name === "YRI Fellowship" ? "scale-125" : ""
+            }`}
+          />
+        </a>
+      </li>
+    ))
+
+  return (
+    <div className="group relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)] motion-reduce:[mask-image:none]">
+      <ul
+        className="flex w-max animate-marquee [--marquee-duration:60s] group-hover:[animation-play-state:paused] group-focus-within:[animation-play-state:paused] motion-reduce:w-full motion-reduce:animate-none motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:gap-y-4"
+      >
+        {renderSet(false)}
+        {/* Second copy makes the loop seamless; hidden from assistive tech
+            and removed entirely when motion is reduced. */}
+        <li aria-hidden="true" className="contents motion-reduce:hidden">
+          <ul className="contents">{renderSet(true)}</ul>
+        </li>
+      </ul>
     </div>
   )
 }

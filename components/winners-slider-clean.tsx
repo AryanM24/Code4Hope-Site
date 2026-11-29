@@ -1,11 +1,11 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import Image from 'next/image'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react'
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
 import { Button } from '@/components/ui/button'
-import { motion } from 'framer-motion'
-import { isRemoteImage } from "@/lib/utils"
+import { cn, isRemoteImage } from '@/lib/utils'
 
 export interface Winner {
   id: number
@@ -21,179 +21,159 @@ export interface Winner {
 
 interface WinnersSliderProps {
   winners: Winner[]
+  className?: string
 }
 
-export function WinnersSliderClean({ winners }: WinnersSliderProps) {
-  const [currentSlideIndex, setCurrentSlideIndex] = useState(0)
-  const [shake, setShake] = useState(false)
-  const [isMobile, setIsMobile] = useState(false)
-  
-  useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth < 768) // md breakpoint
-    }
-    
-    checkMobile()
-    window.addEventListener('resize', checkMobile)
-    
-    return () => window.removeEventListener('resize', checkMobile)
-  }, [])
-  
-  const itemsPerSlide = isMobile ? 1 : 3
-  const totalSlides = Math.ceil(winners.length / itemsPerSlide)
+const EASE_OUT = [0.22, 1, 0.36, 1] as const
 
-  const nextSlide = () => {
-    setCurrentSlideIndex((prevIndex) => 
-      prevIndex === totalSlides - 1 ? 0 : prevIndex + 1
-    )
-    setShake(true)
-  }
+// 1 card on phones, 2 on tablets, 3 on desktop (Tailwind md / lg).
+function itemsForWidth(width: number) {
+  if (width < 768) return 1
+  if (width < 1024) return 2
+  return 3
+}
 
-  const prevSlide = () => {
-    setCurrentSlideIndex((prevIndex) => 
-      prevIndex === 0 ? totalSlides - 1 : prevIndex - 1
-    )
-    setShake(true)
-  }
-
-  useEffect(() => {
-    if (shake) {
-      const timer = setTimeout(() => setShake(false), 500)
-      return () => clearTimeout(timer)
-    }
-  }, [shake])
-
-  const shakeVariants = {
-    shake: {
-      x: [0, -10, 10, -10, 10, 0],
-      transition: { duration: 0.5 }
-    }
-  }
-
-  if (!winners || winners.length === 0) {
-    return <p className="text-center text-slate py-8">No past winners to display at the moment.</p>
-  }
-
-  const startIndex = currentSlideIndex * itemsPerSlide
-  const currentWinners = winners.slice(startIndex, startIndex + itemsPerSlide)
+function WinnerCard({ winner }: { winner: Winner }) {
+  const [imageFailed, setImageFailed] = useState(false)
+  const hasLink = Boolean(winner.devpostLink && winner.devpostLink !== '#')
 
   return (
-    <div className="relative w-full max-w-7xl mx-auto my-8">
-      <button 
-        onClick={prevSlide}
-        className="absolute left-[-30px] md:left-[-40px] top-1/2 transform -translate-y-1/2 z-10 hover:scale-110 transition-transform"
-        aria-label="Previous winners"
-        disabled={totalSlides <= 1}
-      >
-        <ChevronLeft className="h-8 w-8 text-primary" />
-      </button>
+    <article className="flex h-full flex-col rounded-2xl border border-hairline bg-canvas p-4">
+      <div className="relative mb-4 aspect-[4/3] w-full overflow-hidden rounded-lg bg-surface outline outline-1 -outline-offset-1 outline-black/10">
+        {winner.image && !imageFailed ? (
+          <Image
+            src={winner.image}
+            unoptimized={isRemoteImage(winner.image)}
+            alt={`${winner.projectName} project screenshot`}
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            className="object-cover"
+            onError={() => setImageFailed(true)}
+          />
+        ) : (
+          <div className="flex h-full w-full items-center justify-center text-sm text-slate">No image</div>
+        )}
+      </div>
 
-      <motion.div 
-        animate={shake ? "shake" : ""}
-        variants={shakeVariants}
-        className="w-full"
-      >
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {currentWinners.map((winner) => (
-            <div key={winner.id} className="bg-canvas rounded-xl p-4 shadow-sm border border-hairline-soft flex flex-col h-full">
-              <div className="aspect-[4/3] w-full bg-surface rounded-lg relative overflow-hidden mb-4">
-                {winner.image ? (
-                  <Image
-                    src={winner.image}
-                    unoptimized={isRemoteImage(winner.image)}
-                    alt={`${winner.projectName} project image`}
-                    fill
-                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover rounded-lg"
-                    onError={(e) => {
-                      const target = e.target as HTMLImageElement;
-                      target.onerror = null;
-                      target.src = "https://placehold.co/300x225/CCCCCC/FFFFFF?text=Project+Image";
-                    }}
+      <div className="flex flex-grow flex-col">
+        {winner.awardName && <p className="text-sm font-medium text-brand-blue-deep">{winner.awardName}</p>}
+        <h3 className="mt-1 text-lg font-semibold text-ink">{winner.projectName}</h3>
+        <dl className="mt-2 space-y-1 text-sm text-slate">
+          <div className="flex gap-1">
+            <dt>Team:</dt>
+            <dd className="text-ink">{winner.name}</dd>
+          </div>
+          <div className="flex gap-1">
+            <dt>Event:</dt>
+            <dd className="text-ink">
+              {winner.event} ({winner.year})
+            </dd>
+          </div>
+        </dl>
+        <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-slate">{winner.description}</p>
+
+        <div className="mt-auto pt-4">
+          {hasLink ? (
+            <Button variant="secondary" size="sm" className="w-full" asChild>
+              <a href={winner.devpostLink} target="_blank" rel="noopener noreferrer">
+                View project<span className="sr-only"> {winner.projectName} (opens in a new tab)</span>
+                <ExternalLink aria-hidden strokeWidth={1.5} />
+              </a>
+            </Button>
+          ) : (
+            <Button variant="secondary" size="sm" className="w-full" disabled>
+              Project link coming soon
+            </Button>
+          )}
+        </div>
+      </div>
+    </article>
+  )
+}
+
+export function WinnersSliderClean({ winners, className }: WinnersSliderProps) {
+  const [page, setPage] = useState(0)
+  const [direction, setDirection] = useState(1)
+  const [itemsPerPage, setItemsPerPage] = useState(3)
+
+  useEffect(() => {
+    const update = () => setItemsPerPage(itemsForWidth(window.innerWidth))
+    update()
+    window.addEventListener('resize', update)
+    return () => window.removeEventListener('resize', update)
+  }, [])
+
+  const totalPages = Math.max(1, Math.ceil(winners.length / itemsPerPage))
+  const currentPage = Math.min(page, totalPages - 1)
+
+  if (!winners || winners.length === 0) {
+    return <p className="py-8 text-center text-slate">No past winners to show yet.</p>
+  }
+
+  const goTo = (next: number) => {
+    setDirection(next > currentPage ? 1 : -1)
+    setPage((next + totalPages) % totalPages)
+  }
+
+  const start = currentPage * itemsPerPage
+  const visible = winners.slice(start, start + itemsPerPage)
+
+  const arrowClass =
+    'flex h-10 w-10 items-center justify-center rounded-full border border-hairline bg-canvas text-ink transition-colors duration-150 hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue-deep disabled:opacity-40'
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <section aria-roledescription="carousel" aria-label="Past winners" className={cn('mx-auto w-full max-w-6xl', className)}>
+        <div className="relative overflow-hidden">
+          <AnimatePresence initial={false} mode="wait" custom={direction}>
+            <motion.ul
+              key={`${currentPage}-${itemsPerPage}`}
+              custom={direction}
+              initial={{ opacity: 0, x: direction * 8 }}
+              animate={{ opacity: 1, x: 0, transition: { duration: 0.25, ease: EASE_OUT } }}
+              exit={{ opacity: 0, x: direction * -8, transition: { duration: 0.15, ease: EASE_OUT } }}
+              className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+              aria-live="polite"
+            >
+              {visible.map((winner) => (
+                <li key={winner.id}>
+                  <WinnerCard winner={winner} />
+                </li>
+              ))}
+            </motion.ul>
+          </AnimatePresence>
+        </div>
+
+        {totalPages > 1 && (
+          <div className="mt-6 flex items-center justify-center gap-4">
+            <button type="button" onClick={() => goTo(currentPage - 1)} className={arrowClass} aria-label="Previous winners">
+              <ChevronLeft aria-hidden className="h-5 w-5" strokeWidth={1.5} />
+            </button>
+            <div className="flex items-center gap-1">
+              {Array.from({ length: totalPages }).map((_, index) => (
+                <button
+                  key={index}
+                  type="button"
+                  onClick={() => index !== currentPage && goTo(index)}
+                  aria-label={`Show page ${index + 1} of ${totalPages}`}
+                  aria-current={index === currentPage ? 'true' : undefined}
+                  className="group flex h-6 w-6 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue-deep"
+                >
+                  <span
+                    className={cn(
+                      'h-2 w-2 rounded-full transition-colors duration-150',
+                      index === currentPage ? 'bg-primary' : 'bg-hairline group-hover:bg-stone',
+                    )}
                   />
-                ) : (
-                  <div className="w-full h-full bg-surface-soft rounded-lg flex items-center justify-center">
-                    <span className="text-stone text-sm">Project Image</span>
-                  </div>
-                )}
-                {winner.awardName && (
-                  <div className="absolute top-2 right-2 bg-primary text-white text-xs font-semibold py-1 px-2 rounded-full shadow-md">
-                    {winner.awardName}
-                  </div>
-                )}
-              </div>
-              
-              <div className="flex-grow space-y-3">
-                <div>
-                  <h3 className="text-lg font-bold text-ink mb-2 line-clamp-2">
-                    {winner.projectName}
-                  </h3>
-                  <p className="text-xs text-slate mb-1">
-                    <strong>Team:</strong> {winner.name}
-                  </p>
-                  <p className="text-xs text-slate">
-                    <strong>Event:</strong> {winner.event} ({winner.year})
-                  </p>
-                </div>
-                
-                <p className="text-slate text-sm leading-relaxed line-clamp-3 flex-grow">
-                  {winner.description}
-                </p>
-                
-                <div className="pt-2">
-                  {winner.devpostLink && winner.devpostLink !== "#" ? (
-                    <Button 
-                      className="w-full bg-primary hover:bg-charcoal text-primary-foreground transition-all duration-300"
-                      size="sm"
-                      asChild
-                    >
-                      <a href={winner.devpostLink} target="_blank" rel="noopener noreferrer">
-                        View Project →
-                      </a>
-                    </Button>
-                  ) : (
-                    <Button 
-                      className="w-full bg-surface text-slate cursor-not-allowed"
-                      size="sm"
-                      disabled
-                    >
-                      Coming Soon
-                    </Button>
-                  )}
-                </div>
-              </div>
+                </button>
+              ))}
             </div>
-          ))}
-        </div>
-      </motion.div>
-
-      <button 
-        onClick={nextSlide}
-        className="absolute right-[-30px] md:right-[-40px] top-1/2 transform -translate-y-1/2 z-10 hover:scale-110 transition-transform"
-        aria-label="Next winners"
-        disabled={totalSlides <= 1}
-      >
-        <ChevronRight className="h-8 w-8 text-primary" />
-      </button>
-
-      {/* Slide indicator dots */}
-      {totalSlides > 1 && (
-        <div className="flex justify-center mt-6 space-x-2">
-          {Array.from({ length: totalSlides }).map((_, index) => (
-            <button
-              key={index}
-              onClick={() => {
-                setCurrentSlideIndex(index)
-                setShake(true)
-              }}
-              className={`h-2 w-2 rounded-full transition-all duration-300 ${
-                index === currentSlideIndex ? 'bg-primary w-6' : 'bg-brand-blue-200'
-              }`}
-              aria-label={`Go to slide ${index + 1}`}
-            />
-          ))}
-        </div>
-      )}
-    </div>
+            <button type="button" onClick={() => goTo(currentPage + 1)} className={arrowClass} aria-label="Next winners">
+              <ChevronRight aria-hidden className="h-5 w-5" strokeWidth={1.5} />
+            </button>
+          </div>
+        )}
+      </section>
+    </MotionConfig>
   )
 }

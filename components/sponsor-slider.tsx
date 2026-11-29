@@ -1,13 +1,13 @@
-'use client'
+"use client"
 
-import { useState, useEffect } from 'react'
-import Image from 'next/image'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import { motion, AnimatePresence } from 'framer-motion'
-import { isRemoteImage } from "@/lib/utils"
+import { useState, type KeyboardEvent } from "react"
+import Image from "next/image"
+import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react"
+import { AnimatePresence, MotionConfig, motion } from "framer-motion"
+import { Button } from "@/components/ui/button"
+import { cn, isRemoteImage } from "@/lib/utils"
 
-interface Sponsor {
+export interface Sponsor {
   name: string
   description: string
   logo: string
@@ -17,153 +17,132 @@ interface Sponsor {
 
 interface SponsorSliderProps {
   sponsors: Sponsor[]
-  multiImage: boolean
+  /** Index to show first. */
+  initialIndex?: number
 }
 
-export function SponsorSlider({ sponsors, multiImage }: SponsorSliderProps) {
-  const [currentIndex, setCurrentIndex] = useState(0)
-  const [shake, setShake] = useState(false)
+const EASE = [0.22, 1, 0.36, 1] as const
 
-  const nextSlide = () => {
-    setCurrentIndex((prevIndex) => 
-      prevIndex === sponsors.length - 1 ? 0 : prevIndex + 1
-    )
-    setShake(true)
-  }
+const focusRing =
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue-deep focus-visible:ring-offset-2"
 
-  const prevSlide = () => {
-    setCurrentIndex((prevIndex) => 
-      prevIndex === 0 ? sponsors.length - 1 : prevIndex - 1
-    )
-    setShake(true)
-  }
+const navButton = cn(
+  "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-hairline bg-canvas text-ink",
+  "transition-[background-color,transform] duration-150 hover:bg-surface active:scale-[0.96]",
+  focusRing,
+)
 
-  useEffect(() => {
-    if (shake) {
-      const timer = setTimeout(() => setShake(false), 500)
-      return () => clearTimeout(timer)
-    }
-  }, [shake])
+export function SponsorSlider({ sponsors, initialIndex = 0 }: SponsorSliderProps) {
+  const [currentIndex, setCurrentIndex] = useState(initialIndex)
 
-  const getImages = (add:boolean, amount:number) =>  {
-    if (add ? currentIndex + amount > sponsors.length : currentIndex - amount < 0) {
-      if (add) {
-        return currentIndex + amount - sponsors.length
-      } else {
-        return currentIndex - amount + sponsors.length
-      }
-    } else {
-      return add ? currentIndex +amount : currentIndex -amount
-    }
-  }
+  if (sponsors.length === 0) return null
 
-  const shakeVariants = {
-    shake: {
-      x: [0, -10, 10, -10, 10, 0],
-      transition: { duration: 0.5 }
+  const sponsor = sponsors[currentIndex]
+  const go = (delta: number) => setCurrentIndex((index) => (index + delta + sponsors.length) % sponsors.length)
+
+  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === "ArrowLeft") {
+      event.preventDefault()
+      go(-1)
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault()
+      go(1)
     }
   }
 
   return (
-    <div className="relative w-full max-w-5xl mx-auto my-8">
-      <button 
-        onClick={prevSlide}
-        className="absolute left-[-30px] md:left-[-40px] top-1/2 transform -translate-y-1/2 z-10 hover:scale-110 transition-transform"
-        aria-label="Previous sponsor"
+    <MotionConfig reducedMotion="user">
+      <div
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Sponsors"
+        onKeyDown={onKeyDown}
+        className="mx-auto w-full max-w-5xl"
       >
-        <ChevronLeft className="h-8 w-8 text-primary" />
-      </button>
-
-      <motion.div 
-        className="border border-hairline bg-card rounded-2xl p-6 md:p-8 shadow-lg"
-        animate={shake ? "shake" : ""}
-        variants={shakeVariants}
-      >
-        <div className="grid md:grid-cols-2 gap-8 items-center">
-          <div className="aspect-square w-full max-w-[400px] mx-auto bg-canvas/10 p-4 rounded-xl">
-            {multiImage ? (
-              <div>
+        <div
+          aria-live="polite"
+          className="overflow-hidden rounded-3xl border border-hairline bg-card p-3 shadow-subtle"
+        >
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={sponsor.name}
+              role="group"
+              aria-roledescription="slide"
+              aria-label={`${currentIndex + 1} of ${sponsors.length}: ${sponsor.name}`}
+              initial={{ opacity: 0, y: 4 }}
+              animate={{ opacity: 1, y: 0, transition: { duration: 0.25, ease: EASE } }}
+              exit={{ opacity: 0, transition: { duration: 0.15, ease: EASE } }}
+              className="grid items-center gap-3 md:grid-cols-2"
+            >
+              <div className="flex aspect-[16/9] items-center justify-center rounded-lg bg-surface p-8 md:aspect-square md:p-12">
                 <Image
-                  src={sponsors[getImages(false, 1)].logo}
-                  unoptimized={isRemoteImage(sponsors[getImages(false, 1)].logo)}
-                  alt={`${sponsors[getImages(false, 1)].name} logo`}
+                  src={sponsor.logo}
+                  unoptimized={isRemoteImage(sponsor.logo)}
+                  alt={`${sponsor.name} logo`}
                   width={400}
                   height={400}
-                  className={`w-full h-full object-contain ${sponsors[getImages(false, 1)].invertColors ? 'invert' : ''} ${sponsors[getImages(false, 1)].name === 'YRI Fellowship' ? 'scale-125' : ''}`}
-                />
-                <Image
-                  src={sponsors[currentIndex].logo}
-                  unoptimized={isRemoteImage(sponsors[currentIndex].logo)}
-                  alt={`${sponsors[currentIndex].name} logo`}
-                  width={400}
-                  height={400}
-                  className={`w-full h-full object-contain ${sponsors[currentIndex].invertColors ? 'invert' : ''} ${sponsors[currentIndex].name === 'YRI Fellowship' ? 'scale-125' : ''}`}
-                />
-                <Image
-                  src={sponsors[getImages(true, 1)].logo}
-                  unoptimized={isRemoteImage(sponsors[getImages(true, 1)].logo)}
-                  alt={`${sponsors[getImages(true, 1)].name} logo`}
-                  width={400}
-                  height={400}
-                  className={`w-full h-full object-contain ${sponsors[getImages(true, 1)].invertColors ? 'invert' : ''} ${sponsors[getImages(true, 1)].name === 'YRI Fellowship' ? 'scale-125' : ''}`}
-                />
-                <Image
-                  src={sponsors[getImages(true, 2)].logo}
-                  unoptimized={isRemoteImage(sponsors[getImages(true, 2)].logo)}
-                  alt={`${sponsors[getImages(true, 2)].name} logo`}
-                  width={400}
-                  height={400}
-                  className={`w-full h-full object-contain ${sponsors[getImages(true, 2)].invertColors ? 'invert' : ''} ${sponsors[getImages(true, 2)].name === 'YRI Fellowship' ? 'scale-125' : ''}`}
+                  className={cn(
+                    "h-full max-h-[240px] w-full object-contain",
+                    sponsor.invertColors && "invert",
+                    sponsor.name === "YRI Fellowship" && "scale-125",
+                  )}
                 />
               </div>
-            ) : (
-              <Image
-                src={sponsors[currentIndex].logo}
-                unoptimized={isRemoteImage(sponsors[currentIndex].logo)}
-                alt={`${sponsors[currentIndex].name} logo`}
-                width={400}
-                height={400}
-                className={`w-full h-full object-contain transition-opacity duration-300 ${sponsors[currentIndex].invertColors ? 'invert' : ''} ${sponsors[currentIndex].name === 'YRI Fellowship' ? 'scale-125' : ''}`}
-              />
-            )}
-          </div>
-          <div className="space-y-5">
-            <h3 className="text-2xl md:text-3xl font-bold text-card-foreground">{sponsors[currentIndex].name}</h3>
-            <p className="text-card-foreground/80 text-base md:text-lg">{sponsors[currentIndex].description}</p>
-            <Button 
-              className="w-full bg-primary hover:bg-charcoal text-primary-foreground transition-all duration-300"
-              asChild
-              size="lg"
-            >
-              <a href={sponsors[currentIndex].devpostLink} target="_blank" rel="noopener noreferrer">
-                See more...
-              </a>
-            </Button>
-          </div>
+              <div className="flex flex-col gap-4 p-5 md:p-8">
+                <h3 className="text-2xl font-semibold tracking-tight text-card-foreground md:text-3xl">
+                  {sponsor.name}
+                </h3>
+                <p className="text-pretty leading-relaxed text-slate md:text-lg">{sponsor.description}</p>
+                <Button asChild size="lg" className="mt-2 w-full transition-[background-color,transform] active:scale-[0.96] sm:w-fit">
+                  <a href={sponsor.devpostLink} target="_blank" rel="noopener noreferrer">
+                    Visit {sponsor.name}
+                    <ArrowUpRight aria-hidden="true" />
+                    <span className="sr-only">(opens in a new tab)</span>
+                  </a>
+                </Button>
+              </div>
+            </motion.div>
+          </AnimatePresence>
         </div>
-      </motion.div>
 
-      <button 
-        onClick={nextSlide}
-        className="absolute right-[-30px] md:right-[-40px] top-1/2 transform -translate-y-1/2 z-10 hover:scale-110 transition-transform"
-        aria-label="Next sponsor"
-      >
-        <ChevronRight className="h-8 w-8 text-primary" />
-      </button>
+        <div className="mt-6 flex items-center justify-between gap-4">
+          <button type="button" onClick={() => go(-1)} className={navButton} aria-label="Previous sponsor">
+            <ChevronLeft className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+          </button>
 
-      {/* Slide indicator dots */}
-      <div className="flex justify-center mt-6 space-x-2">
-        {sponsors.map((_, index) => (
-          <button
-            key={index}
-            onClick={() => setCurrentIndex(index)}
-            className={`h-2 w-2 rounded-full transition-all duration-300 ${
-              index === currentIndex ? 'bg-primary w-6' : 'bg-brand-blue-200'
-            }`}
-            aria-label={`Go to slide ${index + 1}`}
-          />
-        ))}
+          <div className="flex flex-wrap items-center justify-center">
+            {sponsors.map((item, index) => {
+              const selected = index === currentIndex
+              return (
+                <button
+                  key={item.name}
+                  type="button"
+                  onClick={() => setCurrentIndex(index)}
+                  aria-label={`Show ${item.name}`}
+                  aria-current={selected ? "true" : undefined}
+                  className={cn("group flex h-6 items-center justify-center px-1", focusRing, "rounded-full")}
+                >
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "block h-2 w-2 rounded-full transition-colors duration-150",
+                      selected ? "bg-ink" : "bg-hairline group-hover:bg-stone",
+                    )}
+                  />
+                </button>
+              )
+            })}
+          </div>
+
+          <button type="button" onClick={() => go(1)} className={navButton} aria-label="Next sponsor">
+            <ChevronRight className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+          </button>
+        </div>
+
+        <p className="mt-3 text-center text-sm tabular-nums text-slate" aria-hidden="true">
+          {currentIndex + 1} / {sponsors.length}
+        </p>
       </div>
-    </div>
+    </MotionConfig>
   )
 }

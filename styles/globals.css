@@ -1,9 +1,12 @@
+/* Legacy shadcn stylesheet. The app loads app/globals.css (see app/layout.tsx
+   and components.json); this file is not imported anywhere. Kept in sync on
+   the font so it can't reintroduce Arial if someone imports it by mistake. */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 body {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-dm-sans), Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
 @layer utilities {
