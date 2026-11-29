@@ -3,7 +3,6 @@
 import SponsorCarousel from "@/components/sponsor-carousel";
 
 import { HeroSection } from "@/components/home/HeroSection";
-import { TrackRecordSection } from "@/components/home/TrackRecordSection";
 import { AboutSection } from "@/components/home/AboutSection";
 import { EventsSection } from "@/components/home/EventsSection";
 import { GallerySection } from "@/components/home/GallerySection";
@@ -26,8 +25,6 @@ export default function Home() {
         </h2>
         <SponsorCarousel />
       </section>
-
-      <TrackRecordSection />
 
       <AboutSection />
 
