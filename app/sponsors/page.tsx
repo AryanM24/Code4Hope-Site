@@ -76,7 +76,7 @@ export default function SponsorsPage() {
                       width={200}
                       height={80}
                       className={cn(
-                        "max-h-10 w-auto max-w-full object-contain opacity-70 mix-blend-multiply grayscale contrast-125 transition-opacity duration-150 group-hover:opacity-100 md:max-h-11",
+                        "max-h-10 w-auto max-w-full object-contain mix-blend-multiply transition-transform duration-150 motion-safe:group-hover:scale-[1.04] md:max-h-11",
                         sponsor.invertColors && "invert",
                       )}
                     />
