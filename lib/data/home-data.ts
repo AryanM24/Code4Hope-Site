@@ -1,6 +1,18 @@
-import type { Winner } from "@/components/winners-slider-clean";
 import c4h2025 from "@/public/c4h2025.png";
 import type { StaticImageData } from "next/image";
+
+/** A past winning project. Not rendered right now; kept as the record of results. */
+export interface Winner {
+  id: number;
+  name: string;
+  projectName: string;
+  event: string;
+  year: string;
+  awardName: string;
+  description: string;
+  image: string;
+  devpostLink?: string;
+}
 
 export interface GalleryImage {
   src: string;

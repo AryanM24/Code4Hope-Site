@@ -157,10 +157,10 @@ export function GalleryBrowser({ images: galleryImages }: { images: GalleryImage
                         alt={image.alt}
                         fill
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        // The first row is on screen at load: fetch it right away, the
-                        // first photo (the largest paint on phones) first.
-                        loading={index < 3 ? "eager" : "lazy"}
+                        // The first photo is the largest paint on phones: fetch it first.
+                        // The rest lazy-load so they do not compete with it.
                         fetchPriority={index === 0 ? "high" : undefined}
+                        loading={index === 0 ? "eager" : "lazy"}
                         className="object-cover transition-opacity duration-150 group-hover:opacity-90"
                       />
                     </div>

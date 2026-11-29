@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Button } from "@/components/button-client"
+import { buttonVariants } from "@/components/ui/button-variants"
 import { Menu, X } from "lucide-react"
 import Image from "next/image"
 
@@ -90,9 +90,11 @@ export default function Navbar() {
                   </Link>
                 )
               })}
-              <Button asChild size="sm" className="ml-3">
-                <a href={DONATE_URL}>Donate</a>
-              </Button>
+              {/* Plain links styled as buttons (no Slot), to keep the navbar's
+                  client bundle small. */}
+              <a href={DONATE_URL} className={buttonVariants({ size: "sm", className: "ml-3" })}>
+                Donate
+              </a>
             </nav>
 
             <button
@@ -170,11 +172,13 @@ export default function Navbar() {
         </nav>
 
         <div className="border-t border-hairline p-4">
-          <Button asChild className="w-full">
-            <a href={DONATE_URL} onClick={() => setIsMenuOpen(false)}>
-              Donate
-            </a>
-          </Button>
+          <a
+            href={DONATE_URL}
+            onClick={() => setIsMenuOpen(false)}
+            className={buttonVariants({ className: "w-full" })}
+          >
+            Donate
+          </a>
         </div>
       </div>
     </>

@@ -8,6 +8,7 @@ import { useState } from "react";
 // Pressing play swaps in the real embed, which starts playing straight away.
 export function YouTubeFacade({ src, title }: { src: string; title: string }) {
   const [playing, setPlaying] = useState(false);
+  const [thumbFailed, setThumbFailed] = useState(false);
   const videoId = src.split("/embed/")[1]?.split(/[?&#]/)[0] ?? "";
 
   if (playing) {
@@ -34,7 +35,7 @@ export function YouTubeFacade({ src, title }: { src: string; title: string }) {
       aria-label={`Play video: ${title}`}
       className="group relative block aspect-video w-full overflow-hidden rounded-xl bg-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue-deep focus-visible:ring-offset-2"
     >
-      {videoId && (
+      {videoId && !thumbFailed && (
         // A plain <img>: the thumbnail comes straight from YouTube's image CDN,
         // which is not one of the optimizer's allowed hosts.
         // eslint-disable-next-line @next/next/no-img-element
@@ -43,6 +44,7 @@ export function YouTubeFacade({ src, title }: { src: string; title: string }) {
           alt=""
           loading="lazy"
           decoding="async"
+          onError={() => setThumbFailed(true)}
           className="absolute inset-0 h-full w-full object-cover opacity-90 transition-opacity duration-150 group-hover:opacity-100"
         />
       )}

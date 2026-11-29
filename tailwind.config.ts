@@ -2,13 +2,9 @@ import type { Config } from "tailwindcss"
 
 const config = {
   darkMode: ["class"],
-  content: [
-    "./pages/**/*.{ts,tsx}",
-    "./components/**/*.{ts,tsx}",
-    "./app/**/*.{ts,tsx}",
-    "./src/**/*.{ts,tsx}",
-    "*.{js,ts,jsx,tsx,mdx}",
-  ],
+  // Only the folders that hold markup. Wider globs pull in stray files and
+  // bloat the render-blocking stylesheet.
+  content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./lib/**/*.{ts,tsx}"],
   prefix: "",
   theme: {
     container: {
@@ -99,36 +95,19 @@ const config = {
         modal: "rgba(36, 36, 36, 0.08) 0px 12px 16px -4px",
       },
       keyframes: {
-        "accordion-down": {
-          from: { height: "0" },
-          to: { height: "var(--radix-accordion-content-height)" },
-        },
-        "accordion-up": {
-          from: { height: "var(--radix-accordion-content-height)" },
-          to: { height: "0" },
-        },
         // Seamless logo/news strip: content is rendered twice, so moving by
         // half the track lands exactly where it started.
         marquee: {
           from: { transform: "translateX(0)" },
           to: { transform: "translateX(-50%)" },
         },
-        // First-load overlay: hold briefly, then fade out and stop catching
-        // clicks. Pure CSS so it still clears if JavaScript fails.
-        "loading-out": {
-          "0%, 55%": { opacity: "1", visibility: "visible" },
-          "100%": { opacity: "0", visibility: "hidden" },
-        },
       },
       animation: {
-        "accordion-down": "accordion-down 0.2s ease-out",
-        "accordion-up": "accordion-up 0.2s ease-out",
         marquee: "marquee var(--marquee-duration, 40s) linear infinite",
-        "loading-out": "loading-out 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards",
       },
     },
   },
-  plugins: [require("tailwindcss-animate"), require("@tailwindcss/line-clamp")],
+  plugins: [],
 } satisfies Config
 
 export default config
