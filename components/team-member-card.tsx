@@ -2,7 +2,8 @@
 
 import { useState } from "react"
 import Image from "next/image"
-import { cn, isRemoteImage } from "@/lib/utils"
+import clsx from "clsx"
+import { isRemoteImage } from "@/lib/remote-image"
 
 export interface TeamMemberCardProps {
   name: string
@@ -27,7 +28,7 @@ export function TeamMemberCard({ name, title, image, linkedin, className }: Team
   const [failed, setFailed] = useState(!image)
 
   return (
-    <article className={cn("flex h-full flex-col rounded-2xl border border-hairline bg-card p-2", className)}>
+    <article className={clsx("flex h-full flex-col rounded-2xl border border-hairline bg-card p-2", className)}>
       <div className="relative aspect-square overflow-hidden rounded-lg bg-surface outline outline-1 -outline-offset-1 outline-black/10">
         {failed ? (
           <span

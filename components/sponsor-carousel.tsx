@@ -1,16 +1,13 @@
-"use client"
-
 import Image from "next/image"
-import { isRemoteImage } from "@/lib/utils"
+import { sponsors } from "@/lib/data/sponsors"
 
-// Sponsors come from the global list defined in lib/utils.ts.
+// Sponsors come from the list in lib/data/sponsors.ts. A server component:
+// the strip is plain HTML plus a CSS animation, with no JavaScript.
 //
 // The strip scrolls slowly with a CSS animation. It pauses while hovered or
 // while a logo has keyboard focus, and under "reduce motion" it becomes a
 // static, wrapped row of logos instead.
 const SponsorCarousel = () => {
-  const sponsors = globalThis.sponsors || []
-
   const renderSet = (copy: boolean) =>
     sponsors.map((sponsor) => (
       <li key={`${copy ? "copy-" : ""}${sponsor.name}`} className="shrink-0 px-3">
@@ -23,10 +20,10 @@ const SponsorCarousel = () => {
         >
           <Image
             src={sponsor.featuredLogo ?? sponsor.logo}
-            unoptimized={isRemoteImage(sponsor.featuredLogo ?? sponsor.logo)}
             alt={copy ? "" : sponsor.name}
             width={200}
             height={100}
+            sizes="(min-width: 768px) 192px, 160px"
             // multiply drops the white boxes baked into JPG/PNG logos so each
             // one floats on the page background.
             className={`max-h-14 w-auto max-w-full object-contain mix-blend-multiply md:max-h-16 ${

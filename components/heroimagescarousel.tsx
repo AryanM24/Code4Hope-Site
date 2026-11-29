@@ -73,7 +73,6 @@ const ImageCarousel = () => {
               alt={index === currentIndex ? `Code4Hope event photo ${index + 1} of ${images.length}` : ""}
               fill
               sizes="(min-width: 1024px) 384px, 50vw"
-              priority={index === 0}
               className="rounded-2xl object-cover shadow-card outline outline-1 -outline-offset-1 outline-black/10"
               draggable={false}
             />

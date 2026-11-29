@@ -81,8 +81,8 @@ export default function Footer() {
             <Image
               src="/c4hlogo.png"
               alt="Code4Hope"
-              width={500}
-              height={500}
+              width={56}
+              height={56}
               className="h-14 w-14 rounded-2xl"
             />
             <p className="max-w-sm text-sm leading-6 text-white/65">

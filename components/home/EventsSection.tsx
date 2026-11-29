@@ -1,5 +1,3 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CalendarDays, MapPin } from "lucide-react";
@@ -7,7 +5,6 @@ import { Button } from "@/components/ui/button";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { SectionHeader } from "@/components/home/SectionHeader";
 import { upcomingEvents } from "@/lib/data/home-data";
-import { isRemoteImage } from "@/lib/utils";
 
 // Layout adapts to how many events we actually have, so a single event is
 // not stranded in the left third of a 3-column grid.
@@ -57,7 +54,6 @@ export function EventsSection() {
                 <div className="relative aspect-[4/3] overflow-hidden bg-surface">
                   <Image
                     src={event.image}
-                    unoptimized={isRemoteImage(event.image)}
                     alt=""
                     fill
                     sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"

@@ -4,13 +4,20 @@ import "@/app/globals.css"
 import { DM_Sans } from "next/font/google"
 import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
-import LoadingProvider from "@/components/loading-provider"
+import SmoothScroll from "@/components/smooth-scroll"
 import { OG_IMAGE, SITE_URL, eventsJsonLd, organizationJsonLd, websiteJsonLd } from "@/lib/seo"
 
+// DM Sans as one variable-weight file (~37KB woff2, Latin only) covers every
+// weight the site uses (400/500/600/700) in a single request; separate static
+// weights would be four files and more bytes. It is preloaded, text paints
+// straight away in a metric-matched fallback (adjustFontFallback) and swaps in
+// without shifting the layout.
 const dmSans = DM_Sans({
   subsets: ["latin"],
   variable: "--font-dm-sans",
   display: "swap",
+  preload: true,
+  adjustFontFallback: true,
 })
 
 export const viewport: Viewport = {
@@ -113,13 +120,12 @@ export default function RootLayout({
         />
       </head>
       <body className={`${dmSans.className} ${dmSans.variable} min-h-screen flex flex-col dynamic-bg`}>
-        <LoadingProvider>
-          <Navbar />
-          <main className="flex-grow">
-            {children}
-          </main>
-          <Footer />
-        </LoadingProvider>
+        <SmoothScroll />
+        <Navbar />
+        <main className="flex-grow">
+          {children}
+        </main>
+        <Footer />
       </body>
     </html>
   )
