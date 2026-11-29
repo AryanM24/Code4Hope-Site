@@ -56,8 +56,8 @@ function WinnerCard({ winner }: { winner: Winner }) {
       </div>
 
       <div className="flex flex-grow flex-col">
-        {winner.awardName && <p className="text-sm font-medium text-brand-blue-deep">{winner.awardName}</p>}
-        <h3 className="mt-1 text-lg font-semibold text-ink">{winner.projectName}</h3>
+        <h3 className="text-lg font-semibold text-ink">{winner.projectName}</h3>
+        {winner.awardName && <p className="mt-1 text-sm font-medium text-charcoal">{winner.awardName}</p>}
         <dl className="mt-2 space-y-1 text-sm text-slate">
           <div className="flex gap-1">
             <dt>Team:</dt>

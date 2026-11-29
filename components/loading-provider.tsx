@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { MotionConfig } from "framer-motion";
 import LoadingScreen from "./loading-screen";
+import SmoothScroll from "./smooth-scroll";
 
 // The page is always rendered (and server-rendered), so its content is in the
 // HTML for visitors and crawlers. The loading screen is a brief overlay on the
@@ -14,6 +15,7 @@ export default function LoadingProvider({ children }: { children: React.ReactNod
 
   return (
     <MotionConfig reducedMotion="user">
+      <SmoothScroll />
       {children}
       {showOverlay && <LoadingScreen onDone={() => setShowOverlay(false)} />}
     </MotionConfig>

@@ -34,8 +34,7 @@ export function EventsSection() {
         <div className="container mx-auto px-4 md:px-6">
           <SectionHeader
             id="events-heading"
-            eyebrow="Events"
-            title="What's coming up, and what just happened"
+            title="Upcoming and past events"
             description="We run hackathons through the year, some online and some in person. Each one asks teams to build for a real problem in areas like health, education, or sustainability."
             action={
               <Button asChild variant="secondary">

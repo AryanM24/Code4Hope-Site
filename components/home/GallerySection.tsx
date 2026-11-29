@@ -16,8 +16,7 @@ export function GallerySection() {
         <div className="container mx-auto px-4 md:px-6">
           <SectionHeader
             id="gallery-heading"
-            eyebrow="Gallery"
-            title="From our events"
+            title="Gallery"
             description="Workshops, finals, and the people who showed up for them."
             action={
               <Button asChild variant="secondary">

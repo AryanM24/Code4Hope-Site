@@ -19,9 +19,8 @@ export default function NotFound() {
   return (
     <section className="py-24 md:py-32">
       <div className="container mx-auto max-w-2xl px-4 text-center md:px-6">
-        <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-slate">404</p>
         <h1 className="mb-4 text-4xl font-semibold tracking-tight text-ink md:text-5xl">
-          We couldn&apos;t find that page
+          Page not found
         </h1>
         <p className="mb-8 text-slate">
           The link may be old or mistyped. If you were looking for a hackathon, ImpactX&apos;27 runs

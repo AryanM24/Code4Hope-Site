@@ -143,6 +143,7 @@ export default function Navbar() {
                   animate={{ x: 0 }}
                   exit={{ x: "100%", transition: { duration: 0.2, ease: EASE } }}
                   transition={{ duration: 0.3, ease: EASE }}
+                  data-lenis-prevent
                   className="fixed right-0 top-0 z-[61] flex h-full w-[85%] max-w-xs flex-col bg-canvas shadow-modal lg:hidden"
                 >
                   <div className="flex h-16 items-center justify-end border-b border-hairline px-4">

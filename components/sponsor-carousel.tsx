@@ -19,7 +19,7 @@ const SponsorCarousel = () => {
           target="_blank"
           rel="noopener noreferrer"
           tabIndex={copy ? -1 : undefined}
-          className="flex h-28 w-48 items-center justify-center rounded-2xl border border-hairline bg-canvas p-5 transition-colors duration-150 hover:border-stone md:w-56"
+          className="flex h-20 w-40 items-center justify-center rounded-xl border border-hairline bg-canvas px-5 py-4 transition-colors duration-150 hover:border-stone md:w-44"
         >
           <Image
             src={sponsor.logo}
@@ -27,7 +27,7 @@ const SponsorCarousel = () => {
             alt={copy ? "" : sponsor.name}
             width={200}
             height={100}
-            className={`max-h-16 w-auto object-contain ${sponsor.invertColors ? "invert" : ""} ${
+            className={`max-h-12 w-auto object-contain ${sponsor.invertColors ? "invert" : ""} ${
               sponsor.name === "YRI Fellowship" ? "scale-125" : ""
             }`}
           />

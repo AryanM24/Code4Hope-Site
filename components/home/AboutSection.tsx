@@ -13,9 +13,8 @@ export function AboutSection() {
         <div className="container mx-auto px-4 md:px-6">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-6">
-              <p className="eyebrow">About</p>
-              <h2 id="about-heading" className="section-heading mt-3">
-                A weekend, a team, and a real problem to work on
+              <h2 id="about-heading" className="section-heading">
+                About Code4Hope
               </h2>
               <div className="mt-6 space-y-4">
                 <p className="section-copy">

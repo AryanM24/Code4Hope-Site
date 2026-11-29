@@ -9,8 +9,7 @@ export function BecomeSponsorSection() {
       aria-labelledby="become-sponsor-heading"
       className="mx-auto w-full max-w-2xl py-16 text-center md:py-24"
     >
-      <p className="eyebrow">Sponsorship</p>
-      <h2 id="become-sponsor-heading" className="section-heading mt-3">
+      <h2 id="become-sponsor-heading" className="section-heading">
         How to become a sponsor
       </h2>
       <p className="section-copy mx-auto mt-4 max-w-xl">

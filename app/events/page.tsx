@@ -353,10 +353,9 @@ function FeaturedEvent({ event, onDetails }: { event: EventType; onDetails: (eve
         </div>
         <div className="flex flex-col gap-6 p-6 md:p-10">
           <div className="space-y-3">
-            <p className="eyebrow">Next event</p>
-            <h2 id={`${event.id}-title`} className="text-3xl font-semibold tracking-tight text-ink md:text-4xl">
+            <h3 id={`${event.id}-title`} className="text-3xl font-semibold tracking-tight text-ink md:text-4xl">
               {event.name}
-            </h2>
+            </h3>
             {event.startDate && event.endDate && (
               <p className="text-xl text-ink tabular-nums md:text-2xl">
                 {formatEventDate(event.startDate, event.endDate, "long")}
@@ -502,6 +501,7 @@ function EventDetailModal({ event, onClose }: { event: EventType; onClose: () =>
       initial={{ opacity: 0 }}
       animate={{ opacity: 1, transition: { duration: 0.25, ease: EASE_OUT } }}
       exit={{ opacity: 0, transition: { duration: 0.15, ease: EASE_OUT } }}
+      data-lenis-prevent
       className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 sm:items-center sm:p-4"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
@@ -810,8 +810,9 @@ function EventsPageContent() {
 
           {/* Next event */}
           {upcomingEvent && (
-            <section aria-label="Next event" className="pb-16 md:pb-24">
+            <section aria-labelledby="next-event-heading" className="pb-16 md:pb-24">
               <div className="container mx-auto max-w-5xl px-4">
+                <SectionHeader id="next-event-heading" title="Next event" className="mb-8 md:mb-8" />
                 <FeaturedEvent event={upcomingEvent} onDetails={handleLearnMore} />
               </div>
             </section>
@@ -822,7 +823,6 @@ function EventsPageContent() {
             <div className="container mx-auto max-w-5xl px-4">
               <SectionHeader
                 id="past-events-heading"
-                eyebrow="Track record"
                 title="Past events"
                 description="Every hackathon we've run so far, with dates, format, and where each one happened."
                 className="mb-8 md:mb-8"
