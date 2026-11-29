@@ -14,10 +14,10 @@
 # ---------------------------------------------------------------------------
 # Default: all crawlers, full access
 # ---------------------------------------------------------------------------
+# Note: /_next/ assets are deliberately NOT blocked. Search engines render
+# pages with JavaScript and need the script chunks to see the content.
 User-agent: *
 Allow: /
-Disallow: /_next/static/chunks/
-Disallow: /api/
 
 # ---------------------------------------------------------------------------
 # Search engine crawlers
@@ -66,6 +66,9 @@ User-agent: Claude-User
 Allow: /
 
 User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-Web
 Allow: /
 
 User-agent: anthropic-ai
@@ -153,4 +156,3 @@ Allow: /
 # Sitemap
 # ---------------------------------------------------------------------------
 Sitemap: https://code4hope.net/sitemap.xml
-Host: https://code4hope.net

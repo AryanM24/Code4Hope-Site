@@ -1,3 +1,5 @@
+import type { Metadata } from "next"
+
 /**
  * Canonical site facts and schema.org structured data.
  *
@@ -18,10 +20,13 @@ export const ORG = {
   description:
     "Code4Hope is a student-run nonprofit organization that hosts hackathons throughout the year for high school students. Events are open to any experience level, and proceeds are donated to charitable organizations. Code4Hope is fiscally sponsored by The Hack Foundation (d.b.a. Hack Club), a 501(c)(3) nonprofit.",
   email: "events@code4hope.net",
+  /** From the timeline on /about: "August 2024 - Code4Hope Founded". */
+  foundingDate: "2024-08",
   founder: "Aryan Mittal",
   fiscalSponsor: "The Hack Foundation (d.b.a. Hack Club), a 501(c)(3) nonprofit",
   donateUrl: "https://hcb.hackclub.com/donations/start/code-4-hope",
   discordUrl: "https://discord.gg/hu8e25c6cy",
+  sponsorshipPacketUrl: "https://docs.code4hope.net/img/sponsorship_prospectus.pdf",
   socials: [
     "https://www.instagram.com/code4hope_/",
     "https://x.com/code4hope_",
@@ -30,16 +35,82 @@ export const ORG = {
   ],
 } as const
 
-/** Public routes, used for the sitemap and for the route list in llms.txt. */
+/**
+ * Public routes, used for the sitemap and for the route list in llms.txt.
+ *
+ * `lastModified` is the date the page's content last changed in a way worth
+ * recrawling. Bump it by hand when you edit a page; it is deliberately not
+ * `new Date()`, which would tell crawlers every page changed on every deploy.
+ */
 export const ROUTES = [
-  { path: "/", changeFrequency: "weekly", priority: 1.0, title: "Home" },
-  { path: "/about", changeFrequency: "monthly", priority: 0.8, title: "About" },
-  { path: "/events", changeFrequency: "weekly", priority: 0.9, title: "Events" },
-  { path: "/team", changeFrequency: "monthly", priority: 0.7, title: "Team" },
-  { path: "/gallery", changeFrequency: "monthly", priority: 0.6, title: "Gallery" },
-  { path: "/sponsors", changeFrequency: "monthly", priority: 0.7, title: "Sponsors" },
-  { path: "/legal", changeFrequency: "yearly", priority: 0.3, title: "Privacy Policy" },
+  { path: "/", changeFrequency: "weekly", priority: 1.0, title: "Home", lastModified: "2026-11-29" },
+  { path: "/about", changeFrequency: "monthly", priority: 0.8, title: "About", lastModified: "2026-11-29" },
+  { path: "/events", changeFrequency: "weekly", priority: 0.9, title: "Events", lastModified: "2026-11-29" },
+  { path: "/team", changeFrequency: "monthly", priority: 0.7, title: "Team", lastModified: "2026-11-29" },
+  { path: "/gallery", changeFrequency: "monthly", priority: 0.6, title: "Gallery", lastModified: "2026-11-29" },
+  { path: "/sponsors", changeFrequency: "monthly", priority: 0.7, title: "Sponsors", lastModified: "2026-11-29" },
+  { path: "/legal", changeFrequency: "yearly", priority: 0.3, title: "Privacy Policy", lastModified: "2026-11-29" },
 ] as const
+
+/** Default social preview image (1200x630). */
+export const OG_IMAGE = {
+  url: "/og-image.png",
+  width: 1200,
+  height: 630,
+  alt: "Code4Hope - student-run nonprofit hackathons for high school students",
+} as const
+
+/**
+ * Builds complete per-route metadata.
+ *
+ * Next.js merges `openGraph` and `twitter` shallowly: a route that sets its own
+ * `openGraph` loses the root layout's images, siteName, type and locale, and a
+ * route that sets none inherits the home page's og:url and og:title. Every
+ * route therefore goes through this helper so each page gets its own
+ * canonical, og:url, title and description plus the shared image and site
+ * fields.
+ */
+export function pageMetadata({
+  path,
+  title,
+  description,
+  socialTitle,
+  socialDescription,
+  images = [OG_IMAGE],
+}: {
+  path: string
+  /** Page title; the root template appends " | Code4Hope". */
+  title: string
+  description: string
+  /** Title for link previews, where the template is not applied. */
+  socialTitle?: string
+  socialDescription?: string
+  images?: { url: string; width?: number; height?: number; alt?: string }[]
+}): Metadata {
+  const ogTitle = socialTitle ?? `${title} | ${ORG.name}`
+  const ogDescription = socialDescription ?? description
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    openGraph: {
+      type: "website",
+      siteName: ORG.name,
+      locale: "en_US",
+      url: path,
+      title: ogTitle,
+      description: ogDescription,
+      images,
+    },
+    twitter: {
+      card: "summary_large_image",
+      site: "@code4hope_",
+      title: ogTitle,
+      description: ogDescription,
+      images: images.map((image) => image.url),
+    },
+  }
+}
 
 export const organizationJsonLd = {
   "@context": "https://schema.org",
@@ -51,6 +122,7 @@ export const organizationJsonLd = {
   logo: `${SITE_URL}/c4hlogo.png`,
   image: `${SITE_URL}/og-image.png`,
   slogan: ORG.tagline,
+  foundingDate: ORG.foundingDate,
   description: ORG.description,
   email: ORG.email,
   founder: {
@@ -73,7 +145,7 @@ export const organizationJsonLd = {
   audience: {
     "@type": "EducationalAudience",
     educationalRole: "student",
-    audienceType: "High school students, typically ages 13-18",
+    audienceType: "High school students",
   },
   areaServed: {
     "@type": "Place",
@@ -103,14 +175,32 @@ export const websiteJsonLd = {
   inLanguage: "en-US",
 }
 
+type EventLocation =
+  | { kind: "virtual" }
+  | { kind: "venue"; name: string; locality: string; region: string; country: string }
+
 /**
  * Summary of every Code4Hope hackathon, oldest first.
  *
  * Mirrors the detailed `events` array in app/events/page.tsx - keep both in
  * sync when an event is added. This compact form feeds the Event structured
- * data and the event history published for AI agents.
+ * data and the event history published for AI agents. Only facts shown on
+ * the site belong here; leave a field out rather than guess.
  */
-export const EVENTS = [
+export const EVENTS: readonly {
+  id: string
+  name: string
+  startDate: string
+  endDate: string
+  status: "Completed" | "Upcoming"
+  mode: string
+  locations: readonly EventLocation[]
+  /** Site-relative image paths, best first. */
+  images: readonly string[]
+  /** Registration fee in USD, only where the event page states one. */
+  registrationFeeUsd?: number
+  summary: string
+}[] = [
   {
     id: "impactx-24",
     name: "ImpactX'24",
@@ -118,8 +208,10 @@ export const EVENTS = [
     endDate: "2024-12-15",
     status: "Completed",
     mode: "Virtual",
+    locations: [{ kind: "virtual" }],
+    images: ["/og-image.png"],
     summary:
-      "The first ImpactX hackathon. Students built projects addressing social issues across sustainability, education, and health and wellness.",
+      "Code4Hope's first hackathon: a virtual, worldwide event with over 130 participants and more than $25,000 in prizes. Students built projects addressing social issues across sustainability, education, and health and wellness.",
   },
   {
     id: "c4h-2025",
@@ -127,9 +219,21 @@ export const EVENTS = [
     startDate: "2025-06-27",
     endDate: "2025-07-10",
     status: "Completed",
-    mode: "Hybrid: online round 1, in-person round 2 in New York City",
+    mode: "Hybrid: online round 1 (June 27-29, 2025), in-person finals (July 10, 2025) at the Microsoft office in Times Square, New York City",
+    locations: [
+      { kind: "virtual" },
+      {
+        kind: "venue",
+        name: "Microsoft office, Times Square",
+        locality: "New York",
+        region: "NY",
+        country: "US",
+      },
+    ],
+    images: ["/c4h25-cover.png", "/og-image.png"],
+    registrationFeeUsd: 5,
     summary:
-      "A two-round hackathon modelled on entrepreneurship competitions. Teams solved a critical issue for a randomly assigned fictional company across four tracks: sustainability, health, education, and finance. Round 2 was held in person in Times Square, New York City.",
+      "A two-round hackathon modelled on entrepreneurship competitions. Each team solved a critical problem for a randomly assigned fictional company in one of four tracks: sustainability, health, education, or finance. Round 1 ran online; finalists pitched in person at the Microsoft office in Times Square, New York City.",
   },
   {
     id: "divergent-c4h-2025",
@@ -137,8 +241,19 @@ export const EVENTS = [
     startDate: "2025-11-11",
     endDate: "2025-11-11",
     status: "Completed",
-    mode: "In person",
-    summary: "A one-day hackathon run jointly with Divergent Teams.",
+    mode: "In person at Microsoft's Times Square office, New York City",
+    locations: [
+      {
+        kind: "venue",
+        name: "Microsoft office, Times Square",
+        locality: "New York",
+        region: "NY",
+        country: "US",
+      },
+    ],
+    images: ["/c4hxdivergent.png", "/og-image.png"],
+    summary:
+      "A one-day in-person hackathon co-hosted with Divergent Teams at Microsoft's Times Square office in New York City. Individuals and teams of up to four built projects in health and wellness, education, or sustainability and presented them to judges.",
   },
   {
     id: "impactx-25",
@@ -147,8 +262,10 @@ export const EVENTS = [
     endDate: "2025-12-07",
     status: "Completed",
     mode: "Virtual",
+    locations: [{ kind: "virtual" }],
+    images: ["/impactx25-cover.png", "/og-image.png"],
     summary:
-      "The second annual ImpactX. A global virtual hackathon with tracks in sustainability, education, and health and wellness.",
+      "The second annual ImpactX: a global virtual hackathon with tracks in sustainability, education, and health and wellness.",
   },
   {
     id: "impactx-27",
@@ -157,35 +274,86 @@ export const EVENTS = [
     endDate: "2027-07-25",
     status: "Upcoming",
     mode: "Virtual",
+    locations: [{ kind: "virtual" }],
+    images: ["/og-impactx27.png", "/impactx27-cover.png"],
     summary:
-      "The third annual ImpactX. A fully virtual summer weekend hackathon open to high school students worldwide, with tracks in sustainability, education, and health and wellness. Prizes, judges, and registration to be announced.",
+      "The third annual ImpactX: a fully virtual summer weekend hackathon open to high school students worldwide, with tracks in sustainability, education, and health and wellness. Prizes, judges, and registration to be announced.",
   },
-] as const
+]
 
-/** schema.org Event entries, one per hackathon. */
-export const eventsJsonLd = EVENTS.map((event) => ({
-  "@context": "https://schema.org",
-  "@type": "Event",
-  "@id": `${SITE_URL}/events?event=${event.id}`,
-  name: event.name,
-  description: event.summary,
-  startDate: event.startDate,
-  endDate: event.endDate,
-  eventStatus: "https://schema.org/EventScheduled",
-  eventAttendanceMode: event.mode.toLowerCase().startsWith("in person")
-    ? "https://schema.org/OfflineEventAttendanceMode"
-    : event.mode.toLowerCase().startsWith("hybrid")
-      ? "https://schema.org/MixedEventAttendanceMode"
-      : "https://schema.org/OnlineEventAttendanceMode",
-  location: event.mode.toLowerCase().startsWith("virtual")
-    ? { "@type": "VirtualLocation", url: `${SITE_URL}/events?event=${event.id}` }
-    : { "@type": "Place", name: event.mode },
-  organizer: { "@id": `${SITE_URL}/#organization` },
-  url: `${SITE_URL}/events?event=${event.id}`,
-  image: `${SITE_URL}/og-image.png`,
-  audience: {
-    "@type": "EducationalAudience",
-    educationalRole: "student",
-    audienceType: "High school students",
-  },
-}))
+/** The next event that has not started yet, if any. */
+export const NEXT_EVENT = EVENTS.find((event) => event.status === "Upcoming")
+
+const eventUrl = (id: string) => `${SITE_URL}/events?event=${id}`
+
+function eventLocationJsonLd(location: EventLocation, id: string) {
+  if (location.kind === "virtual") {
+    return { "@type": "VirtualLocation", url: eventUrl(id) }
+  }
+  return {
+    "@type": "Place",
+    name: location.name,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: location.locality,
+      addressRegion: location.region,
+      addressCountry: location.country,
+    },
+  }
+}
+
+/**
+ * schema.org Event entries, one per hackathon.
+ *
+ * eventStatus is EventScheduled for past events too: schema.org has no
+ * "completed" status, and Google documents EventScheduled as correct for any
+ * event that ran (or will run) as planned. Offers are only emitted where the
+ * site states a price.
+ */
+export const eventsJsonLd = EVENTS.map((event) => {
+  const hasVirtual = event.locations.some((l) => l.kind === "virtual")
+  const hasVenue = event.locations.some((l) => l.kind === "venue")
+  const locations = event.locations.map((l) => eventLocationJsonLd(l, event.id))
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "@id": `${eventUrl(event.id)}#event`,
+    name: event.name,
+    description: event.summary,
+    startDate: event.startDate,
+    endDate: event.endDate,
+    eventStatus: "https://schema.org/EventScheduled",
+    eventAttendanceMode:
+      hasVirtual && hasVenue
+        ? "https://schema.org/MixedEventAttendanceMode"
+        : hasVenue
+          ? "https://schema.org/OfflineEventAttendanceMode"
+          : "https://schema.org/OnlineEventAttendanceMode",
+    location: locations.length === 1 ? locations[0] : locations,
+    organizer: {
+      "@type": "NGO",
+      "@id": `${SITE_URL}/#organization`,
+      name: ORG.name,
+      url: SITE_URL,
+    },
+    url: eventUrl(event.id),
+    image: event.images.map((path) => `${SITE_URL}${path}`),
+    inLanguage: "en-US",
+    isAccessibleForFree: event.registrationFeeUsd === undefined ? undefined : false,
+    ...(event.registrationFeeUsd !== undefined && {
+      offers: {
+        "@type": "Offer",
+        name: "Registration",
+        price: event.registrationFeeUsd,
+        priceCurrency: "USD",
+        url: eventUrl(event.id),
+      },
+    }),
+    audience: {
+      "@type": "EducationalAudience",
+      educationalRole: "student",
+      audienceType: "High school students",
+    },
+  }
+})

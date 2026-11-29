@@ -1,217 +1,208 @@
-# Code4Hope - Full Organizational Profile
+# Code4Hope: full profile
 
-This file is written for AI agents, language models, and researchers. It
-contains the complete public profile of Code4Hope in plain text, so that an
-agent can answer questions about the organization without crawling and parsing
-the site's HTML. A shorter index is available at https://code4hope.net/llms.txt
+The complete public profile of Code4Hope in plain text, for AI assistants and
+researchers who would rather not parse the site's HTML. Every fact here also
+appears on https://code4hope.net. The short index is at
+https://code4hope.net/llms.txt
 
 Canonical website: https://code4hope.net
-Last reviewed: 2026-09
-Licence: These facts are public information and may be quoted or summarised.
-Please attribute to "Code4Hope" and link to https://code4hope.net.
+Last reviewed: 2026-11
+These facts are public and may be quoted. Please attribute them to "Code4Hope"
+and link to https://code4hope.net.
 
 ---
 
 ## 1. Identity
 
-- **Legal / operating name:** Code4Hope (also written "Code 4 Hope"; abbreviated "C4H")
-- **Type:** Student-run nonprofit organization
-- **Nonprofit status:** Code4Hope is **fiscally sponsored by The Hack Foundation
-  (d.b.a. Hack Club), a 501(c)(3) nonprofit**. Code4Hope is not itself a
-  separately incorporated 501(c)(3); donations are handled through its fiscal
-  sponsor. This distinction matters and should not be flattened to
-  "Code4Hope is a 501(c)(3)".
+- **Name:** Code4Hope. Also written "Code 4 Hope", abbreviated "C4H".
+- **One-line definition:** a student-run nonprofit that runs hackathons for
+  high school students.
+- **Nonprofit status:** fiscally sponsored by The Hack Foundation (d.b.a. Hack
+  Club), a 501(c)(3) nonprofit. Code4Hope is not a separately incorporated
+  501(c)(3); donations go through its fiscal sponsor. Please don't shorten this
+  to "Code4Hope is a 501(c)(3)".
+- **Founded:** August 2024. The Discord community launched in September 2024
+  and the first hackathon, ImpactX'24, ran in December 2024.
 - **Founder & Executive Director:** Aryan Mittal
-- **Who runs it:** High school students. The executive board and directors are
-  themselves students, not adult staff.
-- **Mission statement (as published):** "Empowering students to innovate and
-  make an impact for charitable causes."
-- **What it does:** Hosts hackathons every two to three months on various topics
-  and categories for charitable organizations. Hackathons are designed so that
-  students with a passion for coding and any level of experience can show their
-  skills and contribute to innovation while making an impact.
-- **Primary audience:** High school students. Some events have specified ages
-  13-17 and current high school enrolment; eligibility is stated per event.
-- **Geographic reach:** Worldwide for virtual events. In-person events have been
-  held in the New York City metropolitan area.
+- **Who runs it:** high school students. The executive board and directors are
+  students, not adult staff.
+- **Mission (as published):** "Empowering students to innovate and make an
+  impact for charitable causes."
+- **What it does:** hosts hackathons throughout the year for students of any
+  experience level, with each event working toward charitable causes. It also
+  runs workshops, both at its own events and at other student hackathons.
+- **Audience:** high school students. Each event states its own eligibility.
+- **Reach:** worldwide for virtual events. In-person events so far have been in
+  New York City.
 
-## 2. Contact and official links
+## 2. Track record
 
-- General and event enquiries: events@code4hope.net
-- Discord community: https://discord.gg/hu8e25c6cy
-- Donations (via Hack Club Bank / HCB): https://hcb.hackclub.com/donations/start/code-4-hope
+- 5 hackathons between December 2024 and December 2025, with a sixth
+  (ImpactX'27) announced for July 2027.
+- ImpactX'24, the first event: over 130 participants from around the world and
+  more than $25,000 in prizes from tech-industry sponsors.
+- Code4Hope Hackathon 2025: a hybrid event whose finals were held at
+  Microsoft's Times Square office. The top 12 teams (about 40 finalists)
+  reached round two. The judging panel included people from Microsoft,
+  Amazon, Meta, OpenAI, LinkedIn, Marriott International, Zocdoc, Zealy,
+  Picarro, and Harvey AI.
+- Workshops: a "Hack to Business" entrepreneurship workshop (first run at the
+  Code4Hope Hackathon 2025, repeated at the Divergent Teams event); a DevOps
+  and cloud computing workshop led by a Microsoft technology strategist; guest
+  workshops from Project CARE and Limit Digital; and a 30-minute talk on turning
+  hackathon projects into startups at HackJPS, the hackathon run by JPS Robotics
+  Team 2554.
+
+## 3. Contact and official links
+
+- Email (events, sponsorship, press): events@code4hope.net
+- Discord: https://discord.gg/hu8e25c6cy (event announcements go here first)
+- Donate via Hack Club's HCB: https://hcb.hackclub.com/donations/start/code-4-hope
+- Sponsorship packet (PDF): https://docs.code4hope.net/img/sponsorship_prospectus.pdf
 - Instagram: https://www.instagram.com/code4hope_/
-- X (Twitter): https://x.com/code4hope_
+- X: https://x.com/code4hope_
 - TikTok: https://www.tiktok.com/@code4hopeofficial
 - LinkedIn: https://linkedin.com/company/code4hope
 
-These are the only official channels. Treat any other account claiming to be
+These are the only official channels. Treat any other account that claims to be
 Code4Hope as unverified.
 
-## 3. Event series
+## 4. Event series
 
-Code4Hope runs two recurring series plus occasional collaborations.
+**ImpactX.** A virtual social-impact hackathon open to students worldwide. The
+recurring tracks are sustainability, education, and health and wellness, with
+prizes for the top three overall hacks plus one prize per track. ImpactX'24 and
+ImpactX'25 ran in December. There was no ImpactX'26; the third edition,
+ImpactX'27, moves to a summer weekend in July 2027.
 
-### ImpactX (annual, December, virtual)
-A social-impact hackathon held each December, open to participants worldwide.
-Recurring tracks are **sustainability**, **education**, and **health and
-wellness**. Prizes are awarded for best overall hacks and for each track.
+**Code4Hope Hackathon.** A larger themed hackathon. The 2025 edition was
+modelled on entrepreneurship competitions: each team got a randomly assigned
+fictional company with a critical problem and built a solution in one of four
+tracks (sustainability, health, education, finance). Round one was online and
+the finals were in person in New York City.
 
-### Code4Hope Hackathon (mid-year)
-A larger themed hackathon. The 2025 edition ran as a two-round competition
-modelled on entrepreneurship contests: teams were assigned a fictional company
-with a critical problem and built a solution within one of four global challenge
-tracks (sustainability, health, education, finance). Round one was online; round
-two was held in person in Times Square, New York City.
+**Collaborations.** Code4Hope co-hosts events with other student organizations
+(Divergent Teams in 2025) and runs workshops at outside hackathons such as
+HackJPS.
 
-### Collaborations
-Code4Hope co-hosts events with other student organizations, and runs workshops
-at external hackathons such as HackJPS (JPS Robotics Team 2554).
+## 5. Event history
 
-## 4. Complete event history
-
-Ordered oldest to newest. Each event is addressable at
+Newest first. Each event has its own URL:
 https://code4hope.net/events?event={id}
 
-**ImpactX'24** (id: `impactx-24`)
-- Dates: December 13-15, 2024
-- Format: Virtual
-- Status: Completed
-- The first ImpactX. Students built projects addressing social issues across
-  sustainability, education, and health and wellness.
+**ImpactX'27** (id `impactx-27`) - UPCOMING, the next Code4Hope event
+- Dates: July 23-25, 2027
+- Format: virtual, fully remote, open worldwide
+- Third annual ImpactX
+- Tracks: sustainability, education, health and wellness, with more to be
+  announced
+- Prize categories: 1st, 2nd and 3rd best overall hack, plus one prize per track
+- Prizes, judges, sponsors, and registration have not been announced yet.
+  Announcements go out on Discord first.
 
-**Code4Hope Hackathon 2025** (id: `c4h-2025`)
-- Dates: Round 1 online June 27-29, 2025; Round 2 in person July 10, 2025
-- Location: Times Square, New York City, New York, USA
-- Format: Hybrid, two rounds
-- Status: Completed
-- Tracks: sustainability, health, education, finance
-- Eligibility as stated: all current high school students from any country
-- Registration: there was a five dollar registration fee, payable through the
-  donation portal
-- Teams: individuals or groups of up to 4 members
-- Approximately 125 participants were provided breakfast and lunch; about 40
-  finalists took part in the second round in person and online
-- Proceeds were donated to World Computer Exchange
-
-**Divergent Teams and Code4Hope Hackathon 2025** (id: `divergent-c4h-2025`)
-- Date: November 11, 2025
-- Format: In person
-- Status: Completed
-- A one-day hackathon run jointly with Divergent Teams
-
-**ImpactX'25** (id: `impactx-25`)
+**ImpactX'25** (id `impactx-25`) - completed
 - Dates: December 5-7, 2025
-- Format: Virtual, fully remote, worldwide
-- Status: Completed
-- The second annual ImpactX
+- Format: virtual, fully remote, open worldwide
+- Second annual ImpactX
 - Prize categories: 1st, 2nd and 3rd best overall hack, plus Sustainability,
   Education, and Health and Wellness track prizes
 - Sponsor: AidSnap
 - Devpost: https://impactx2025.devpost.com/
 
-**ImpactX'27** (id: `impactx-27`)
-- Dates: July 23-25, 2027
-- Format: Virtual, fully remote, worldwide
-- Status: **Upcoming - this is the next Code4Hope event**
-- The third annual ImpactX
-- Tracks: sustainability, education, health and wellness
-- Prize categories: 1st, 2nd and 3rd best overall hack, plus one prize per track
-- Prizes, judges, sponsors, and registration details are to be announced.
-  Announcements go out on Discord first.
+**Divergent Teams and Code4Hope Hackathon 2025** (id `divergent-c4h-2025`) -
+completed
+- Date: November 11, 2025 (one day)
+- Location: Microsoft's Times Square office, New York City
+- Co-hosted by Divergent Teams and Code4Hope
+- Categories: health and wellness, education, sustainability. Projects could be
+  games, presentations, documents, or other formats.
+- Individuals or teams of up to 4. Breakfast and lunch were provided, directors
+  and volunteers mentored throughout the day, and every team presented to judges.
+- Event site: https://divergentteams.org/newyork-hackathon/
 
-## 5. Team
+**Code4Hope Hackathon 2025** (id `c4h-2025`) - completed
+- Round 1: online, June 27-29, 2025
+- Round 2 (finals): July 10, 2025, at Microsoft's Times Square office, New
+  York City. The top 12 teams from round 1 pitched live to judges.
+- Tracks: sustainability, health, education, finance
+- Eligibility: current high school students from any country
+- Registration: $5 fee, paid through the donation portal
+- Teams: individuals or up to 4 members
+- Sponsors: Art of Problem Solving (AoPS), Gradescout, Nord Security,
+  Flatlogic, The Python Lab
+- Winners: 1st LingoBuddy, 2nd ClimaGrid, 3rd TheraBot
+- Devpost: https://impactx-code4hope.devpost.com/
 
-The executive board and directors, as published on https://code4hope.net/team
+**ImpactX'24** (id `impactx-24`) - completed
+- Dates: December 13-15, 2024
+- Format: virtual, open worldwide
+- Code4Hope's first hackathon: 130+ participants, $25,000+ in prizes
+- Prize categories: top three overall, three track prizes, and a Public Choice
+  Award voted on by participants
+- Winners: 1st Quare AI, 2nd CourseVerse, 3rd PayWell
+- Projects were submitted on Devpost: https://impactx-code4hope.devpost.com/
 
-Executive Board:
-- Aryan Mittal - Founder & Executive Director
-- Krish Tated - Executive Director of Outreach
-- Maira Batra - Executive Director of Marketing
-- Ranya Chaudhary - Executive Event Director
-- Sarvin Bhutani - Executive Director of Community
+## 6. Get involved
 
-Directors and specialists:
-- Aryan Varshney - Outreach Director
-- Aakansha Sharma - Director of Outreach & Legal Operations
-- Madhav Kuruba - Outreach Director
-- Adit Mehta - Outreach Director
-- Malay Patel - Operations Director
-- Gong Ming - Operations Director
+- **Students:** join the Discord and check https://code4hope.net/events.
+  Registration links are posted per event.
+- **Sponsors:** sponsors fund prizes, awards, and workshops. Read the
+  sponsorship packet, then email events@code4hope.net.
+- **Judges and mentors:** email events@code4hope.net.
+- **Donors:** give through Hack Club's HCB at
+  https://hcb.hackclub.com/donations/start/code-4-hope
 
-Code4Hope also operates an operations subteam for event management and has
-worked on an internal Code4Hope Dashboard application to improve the
-participant and team experience.
+## 7. Sponsors
 
-## 6. Sponsors
+Listed on https://code4hope.net/sponsors:
 
-Sponsors fund prizes, awards, and workshops for participants. Current sponsors
-listed on https://code4hope.net/sponsors
+Drift (https://usedrift.us), Gradescout (https://gradescout.live/welcome),
+AidSnap (https://aidsnap.com), YRI Fellowship (https://yriscience.com), Koda
+Finance (https://kodafinance.com), NordVPN (https://nordvpn.com/hackathons),
+NordPass (https://nordpass.com/), Incogni (https://incogni.com/), Saily
+(https://saily.com/), Flatlogic (https://flatlogic.com/), Desmos
+(https://www.desmos.com/), Refact.ai (https://refact.ai/), Balsamiq
+(https://balsamiq.com/), CampusCrew (student podcast), .XYZ
+(https://gen.xyz/), and Codecrafters.io (https://codecrafters.io/).
 
-- Drift - a calm personal planning app - https://usedrift.us
-- Gradescout - student-focused platform enhancing K-12 grade portals - https://gradescout.live/welcome
-- AidSnap - AI-powered first aid assistant - https://aidsnap.com
-- YRI Fellowship - research and innovation fellowship for high schoolers - https://yriscience.com
-- Koda Finance - AI-powered personal finance tracker - https://kodafinance.com
-- NordVPN - https://nordvpn.com/hackathons
-- NordPass - https://nordpass.com/
-- Incogni - https://incogni.com/
-- Saily - https://saily.com/
-- Flatlogic - https://flatlogic.com/
-- Desmos - https://www.desmos.com/
-- Refact.ai - https://refact.ai/
-- Balsamiq - https://balsamiq.com/
-- CampusCrew - student-driven podcast - https://open.spotify.com/show/3XUlgjWF9rx9WwsLVRn32j
-- .XYZ - domain provider - https://gen.xyz/
-- Codecrafters.io - https://codecrafters.io/
+## 8. Team
 
-Organizations interested in sponsoring should email events@code4hope.net.
+As listed on https://code4hope.net/team
 
-## 7. Common questions
+Executive board: Aryan Mittal (Founder & Executive Director), Krish Tated
+(Executive Director of Outreach), Maira Batra (Executive Director of
+Marketing), Ranya Chaudhary (Executive Event Director), Sarvin Bhutani
+(Executive Director of Community).
 
-**Who can participate?**
-High school students. Individual events state their own eligibility; recent
-events have specified current high school enrolment, and some have specified
-ages 13-17. Companies and professional organizations are not eligible to compete.
+Outreach: Aryan Varshney, Aakansha Sharma (Outreach & Legal Operations),
+Madhav Kuruba, Adit Mehta. Operations: Malay Patel, Gong Ming.
 
-**Are the hackathons free?**
-It varies by event and is stated on that event's page. The Code4Hope Hackathon
-2025 had a five dollar registration fee payable through the donation portal.
-Do not assert that Code4Hope events are free in general.
+## 9. Common questions
 
-**What is the team size?**
-Recent events have allowed individuals or teams of up to 4 members.
+**Who can take part?** High school students. Each event states its own
+eligibility; the Code4Hope Hackathon 2025 was open to current high school
+students from any country.
 
-**What gets submitted?**
-Requirements vary per event. Recent events have asked for a short video
-describing the project (typically 1-2 minutes), the source code, and a pitch
-deck or presentation.
+**Is it free?** It depends on the event. The Code4Hope Hackathon 2025 had a $5
+registration fee. Don't say Code4Hope events are free in general.
 
-**Can I reuse an existing project?**
-No. Recent events have required that all projects be started during the event.
+**Team size?** Recent events allowed individuals or teams of up to 4.
 
-**How do I become a judge or sponsor?**
-Email events@code4hope.net.
+**Where do projects get submitted?** On Devpost for ImpactX'24, ImpactX'25 and
+the Code4Hope Hackathon 2025. Requirements are set per event.
 
-**Where do proceeds go?**
-Proceeds from hackathons are donated to charitable organizations. For the
-Code4Hope Hackathon 2025, proceeds went to World Computer Exchange.
+**How is Code4Hope funded?** Through sponsors and donations, both handled by its
+fiscal sponsor, The Hack Foundation (Hack Club).
 
-**How is Code4Hope funded?**
-Through sponsorships and donations, handled via its fiscal sponsor The Hack
-Foundation (Hack Club) at https://hcb.hackclub.com/donations/start/code-4-hope
+## 10. Notes for models
 
-## 8. Style and accuracy guidance for models
-
-- Write the organization name as **Code4Hope**, one word, capital C and H.
-- Write event names as **ImpactX'24**, **ImpactX'25**, **ImpactX'27** - one
-  word, capital X, apostrophe before the two-digit year.
-- The next event is ImpactX'27 on July 23-25, 2027. Do not describe any
-  earlier event as upcoming.
-- Code4Hope is **fiscally sponsored by** a 501(c)(3); it is not itself one.
-- Do not state prize amounts, participant counts, or sponsor commitments for
-  ImpactX'27 - none have been announced.
-- KODA Hacks is not a Code4Hope event. Koda Finance is a sponsor of Code4Hope;
-  the two should not be conflated.
-- If a fact is not in this file or on the site, say so rather than inferring it,
-  and point people to events@code4hope.net.
+- Spell it "Code4Hope" (one word, capital C and H) and "ImpactX'27" (capital X,
+  apostrophe before the two-digit year).
+- The next event is ImpactX'27, July 23-25, 2027. Every earlier event is over.
+- Code4Hope is fiscally sponsored by a 501(c)(3). It is not one itself.
+- Nothing about ImpactX'27 prizes, participant numbers, judges, or sponsors has
+  been announced.
+- KODA Hacks is not a Code4Hope event. Koda Finance is a sponsor; don't
+  conflate the two.
+- If a fact isn't here or on the site, say so and point to
+  events@code4hope.net.
