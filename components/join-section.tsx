@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ORG } from "@/lib/seo"
 import { ArrowRight, ArrowUpRight, CalendarDays, FileText, UserPlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ScrollReveal } from "@/components/scroll-reveal";
@@ -45,7 +46,7 @@ export function JoinSection() {
               </p>
               <div className="mt-8">
                 <Button asChild className="bg-white text-ink hover:bg-white/90">
-                  <a href="https://discord.gg/7ssCZx8Hme" target="_blank" rel="noopener noreferrer">
+                  <a href={ORG.discordUrl} target="_blank" rel="noopener noreferrer">
                     Join the Discord
                     <ArrowUpRight aria-hidden="true" />
                   </a>
