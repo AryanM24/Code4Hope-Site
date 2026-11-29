@@ -95,7 +95,7 @@ const events: EventType[] = [
       "The second ImpactX, held online December 5 to 7, 2025. Participants from around the world built technology aimed at social issues in sustainability, education, and health and wellness.",
     logo: impactx25Cover,
     fullDescription:
-      "ImpactX'25 was the second ImpactX, a year after our first hackathon, ImpactX'24. It ran fully online from December 5 to 7, 2025, and again asked participants from around the world to build technology that addresses social issues. Projects competed for three overall prizes and three track prizes in sustainability, education, and health and wellness. AidSnap sponsored the event, and the event page is still up on Devpost.",
+      "ImpactX'25 was the second ImpactX, a year after our first hackathon, ImpactX'24. It ran fully online from December 5 to 7, 2025, and again asked participants from around the world to build technology that addresses social issues. Projects competed for three overall prizes and three track prizes in sustainability, education, and health and wellness. AidSnap sponsored the event, and the event page is on Devpost.",
     prizes: [
       { tier: "1st Best Overall Hack", value: "The best overall hack submitted to ImpactX 2025." },
       { tier: "2nd Best Overall Hack", value: "The second best overall hack submitted to ImpactX 2025." },

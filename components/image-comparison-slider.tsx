@@ -1,99 +1,98 @@
 "use client"
 
 import type React from "react"
-
-import { useState, useRef, useEffect } from "react"
+import { useRef, useState } from "react"
 import Image from "next/image"
+import { cn } from "@/lib/utils"
 
 interface ImageComparisonSliderProps {
   beforeImage: string
   afterImage: string
   beforeAlt: string
   afterAlt: string
+  /** Accessible name for the slider handle. */
+  label?: string
+  className?: string
 }
+
+const KEY_STEP = 5
 
 export default function ImageComparisonSlider({
   beforeImage,
   afterImage,
   beforeAlt,
   afterAlt,
+  label = "Compare images",
+  className,
 }: ImageComparisonSliderProps) {
-  const [sliderPosition, setSliderPosition] = useState(50)
+  const [position, setPosition] = useState(50)
   const containerRef = useRef<HTMLDivElement>(null)
-  const isDragging = useRef(false)
 
-  const handleMouseDown = () => {
-    isDragging.current = true
+  const moveTo = (clientX: number) => {
+    const rect = containerRef.current?.getBoundingClientRect()
+    if (!rect) return
+    setPosition(Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100)))
   }
 
-  const handleMouseUp = () => {
-    isDragging.current = false
+  // Pointer events cover mouse, touch, and pen; capture keeps the drag going outside the box.
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    e.currentTarget.setPointerCapture(e.pointerId)
+    moveTo(e.clientX)
   }
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement> | MouseEvent) => {
-    if (!isDragging.current || !containerRef.current) return
-
-    const rect = containerRef.current.getBoundingClientRect()
-    const x = e.clientX - rect.left
-    const containerWidth = rect.width
-
-    const newPosition = Math.max(0, Math.min(100, (x / containerWidth) * 100))
-    setSliderPosition(newPosition)
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) moveTo(e.clientX)
   }
 
-  const handleTouchMove = (e: React.TouchEvent<HTMLDivElement> | TouchEvent) => {
-    if (!containerRef.current) return
-
-    const rect = containerRef.current.getBoundingClientRect()
-    const x = e.touches[0].clientX - rect.left
-    const containerWidth = rect.width
-
-    const newPosition = Math.max(0, Math.min(100, (x / containerWidth) * 100))
-    setSliderPosition(newPosition)
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    const next =
+      e.key === "ArrowLeft" || e.key === "ArrowDown"
+        ? position - KEY_STEP
+        : e.key === "ArrowRight" || e.key === "ArrowUp"
+          ? position + KEY_STEP
+          : e.key === "Home"
+            ? 0
+            : e.key === "End"
+              ? 100
+              : null
+    if (next === null) return
+    e.preventDefault()
+    setPosition(Math.max(0, Math.min(100, next)))
   }
-
-  useEffect(() => {
-    const handleGlobalMouseUp = () => {
-      isDragging.current = false
-    }
-
-    window.addEventListener("mouseup", handleGlobalMouseUp)
-    return () => {
-      window.removeEventListener("mouseup", handleGlobalMouseUp)
-    }
-  }, [])
 
   return (
     <div
       ref={containerRef}
-      className="relative w-full h-[400px] overflow-hidden rounded-xl shadow-lg cursor-ew-resize"
-      onMouseDown={handleMouseDown}
-      onMouseUp={handleMouseUp}
-      onMouseMove={handleMouseMove}
-      onTouchMove={handleTouchMove}
-      onTouchStart={handleMouseDown}
-      onTouchEnd={handleMouseUp}
+      className={cn(
+        "relative h-[280px] w-full cursor-ew-resize touch-pan-y select-none overflow-hidden rounded-xl bg-surface outline outline-1 -outline-offset-1 outline-black/10 sm:h-[400px]",
+        className,
+      )}
+      onPointerDown={handlePointerDown}
+      onPointerMove={handlePointerMove}
     >
-      {/* Before Image (Mountain) */}
-      <div className="absolute inset-0 w-full h-full">
-        <Image src={beforeImage || "/placeholder.svg"} alt={beforeAlt} fill className="object-cover" />
+      <Image src={beforeImage} alt={beforeAlt} fill sizes="(max-width: 768px) 100vw, 800px" className="object-cover" draggable={false} />
+
+      {/* Revealed from the left as the handle moves right */}
+      <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}>
+        <Image src={afterImage} alt={afterAlt} fill sizes="(max-width: 768px) 100vw, 800px" className="object-cover" draggable={false} />
       </div>
 
-      {/* After Image (Landfill) */}
-      <div className="absolute inset-0 h-full overflow-hidden" style={{ width: `${sliderPosition}%` }}>
-        <Image src={afterImage || "/placeholder.svg"} alt={afterAlt} fill className="object-cover" />
-      </div>
-
-      {/* Slider Control */}
       <div
-        className="absolute top-0 bottom-0 w-1 bg-canvas cursor-ew-resize"
-        style={{ left: `${sliderPosition}%`, transform: "translateX(-50%)" }}
+        role="slider"
+        tabIndex={0}
+        aria-label={label}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={Math.round(position)}
+        aria-valuetext={`${Math.round(position)}% ${afterAlt}`}
+        onKeyDown={handleKeyDown}
+        className="absolute inset-y-0 w-0.5 -translate-x-1/2 bg-canvas focus-visible:outline-none [&:focus-visible>span]:ring-2 [&:focus-visible>span]:ring-brand-blue-deep"
+        style={{ left: `${position}%` }}
       >
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-8 h-8 bg-canvas rounded-full shadow-lg flex items-center justify-center">
-          <div className="w-6 h-6 bg-brand-blue-700 rounded-full"></div>
-        </div>
+        <span className="absolute left-1/2 top-1/2 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-canvas shadow-md">
+          <span className="h-3 w-3 rounded-full bg-brand-blue-700" />
+        </span>
       </div>
     </div>
   )
 }
-
