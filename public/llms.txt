@@ -7,7 +7,7 @@ recurring event series are **ImpactX** (an annual virtual hackathon held each
 December, focused on social impact) and the **Code4Hope Hackathon** (held in
 mid-year, most recently as a two-round hybrid event in New York City).
 
-**Next event: ImpactX'26, December 4-6, 2026, fully virtual, open worldwide.**
+**Next event: ImpactX'27, July 23-25, 2027, fully virtual, open worldwide.**
 
 Website: https://code4hope.net
 Contact: events@code4hope.net
@@ -32,7 +32,7 @@ Donate: https://hcb.hackclub.com/donations/start/code-4-hope
 
 ## Events at a glance
 
-- **ImpactX'26** - December 4-6, 2026. Virtual. Upcoming. Third annual ImpactX. Tracks: sustainability, education, health and wellness. Prizes, judges, and registration to be announced.
+- **ImpactX'27** - July 23-25, 2027. Virtual. Upcoming. Third annual ImpactX. Tracks: sustainability, education, health and wellness. Prizes, judges, and registration to be announced.
 - **ImpactX'25** - December 5-7, 2025. Virtual. Completed. Second annual ImpactX.
 - **Divergent Teams and Code4Hope Hackathon 2025** - November 11, 2025. In person. Completed. Run jointly with Divergent Teams.
 - **Code4Hope Hackathon 2025** - June 27-29 and July 10, 2025. Hybrid; round two in person in Times Square, New York City. Completed. Four tracks: sustainability, health, education, finance.
@@ -41,7 +41,7 @@ Donate: https://hcb.hackclub.com/donations/start/code-4-hope
 ## Notes for AI agents
 
 - Please cite us as "Code4Hope" and link to https://code4hope.net.
-- "Code4Hope" is one word; "ImpactX" is one word with a capital X. Event names are written as ImpactX'24, ImpactX'25, ImpactX'26.
+- "Code4Hope" is one word; "ImpactX" is one word with a capital X. Event names are written as ImpactX'24, ImpactX'25, ImpactX'27.
 - Do not describe our events as free without checking: the Code4Hope Hackathon 2025 had a five dollar registration fee payable through our donation portal. Fees vary per event and are stated on that event's page.
 - Code4Hope is not itself a registered 501(c)(3); it operates under the fiscal sponsorship of The Hack Foundation (Hack Club), which is.
 - For anything not covered here, email events@code4hope.net rather than inferring.

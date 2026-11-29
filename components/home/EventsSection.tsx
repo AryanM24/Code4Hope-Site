@@ -17,13 +17,13 @@ const GRID_BY_COUNT: Record<number, string> = {
 };
 
 export function EventsSection() {
-  // Show only the three most recent events of the current calendar year. The
-  // year is read off startDate as a string so it never shifts by timezone.
-  const currentYear = new Date().getFullYear();
-  const events = upcomingEvents
-    .filter((event) => Number(event.startDate.slice(0, 4)) === currentYear)
-    .sort((a, b) => a.startDate.localeCompare(b.startDate))
-    .slice(-3);
+  // Upcoming events first, then the most recent finished ones, capped at
+  // three. Picking by status rather than calendar year keeps the section from
+  // going empty when the next event falls in a later year.
+  const sorted = [...upcomingEvents].sort((a, b) => a.startDate.localeCompare(b.startDate));
+  const upcoming = sorted.filter((event) => !event.isOver);
+  const past = sorted.filter((event) => event.isOver);
+  const events = [...past.slice(-(3 - Math.min(upcoming.length, 3))), ...upcoming].slice(-3);
 
   if (events.length === 0) return null;
 

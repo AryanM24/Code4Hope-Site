@@ -136,12 +136,12 @@ export const upcomingEvents: EventData[] = [
   },
   {
     image: "/impactx26-cover.png",
-    title: "ImpactX '26",
-    date: "Dec 4-6, 2026",
-    startDate: "2026-12-04",
+    title: "ImpactX '27",
+    date: "July 23-25, 2027",
+    startDate: "2027-07-23",
     location: "Virtual Event",
-    description: "The third annual ImpactX by Code4Hope. Build projects for a better world across sustainability, education, and health and wellness in a fully virtual weekend hackathon open to students worldwide.",
-    link: "/events?event=impactx-26",
+    description: "The third annual ImpactX by Code4Hope. Build projects for a better world across sustainability, education, and health and wellness in a fully virtual summer weekend hackathon open to students worldwide.",
+    link: "/events?event=impactx-27",
     isOver: false,
   },
 ];

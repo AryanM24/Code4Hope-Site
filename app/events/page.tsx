@@ -19,19 +19,19 @@ import { isRemoteImage } from "@/lib/utils"
 // --- DATA POPULATED WITH ACCURATE, DETAILED CONTENT ---
 const events = [
   {
-    id: "impactx-26",
-    name: "ImpactX'26",
+    id: "impactx-27",
+    name: "ImpactX'27",
     status: "Upcoming",
-    startDate: "2026-12-04",
-    endDate: "2026-12-06",
+    startDate: "2027-07-23",
+    endDate: "2027-07-25",
     tagline: "A third year of building technology for a better world.",
     cardDescription: "Following ImpactX'24 and ImpactX'25, the third annual ImpactX returns as a global virtual hackathon challenging students to build technology that addresses real social issues.",
     logo: impactx26Cover,
-    fullDescription: "ImpactX'26 is the third annual ImpactX hackathon by Code4Hope. Building on ImpactX'24 and ImpactX'25, participants from around the world will spend a weekend building projects that solve real-world problems across sustainability, education, and health and wellness. The event is fully virtual and open to high school students of any experience level. Details on prizes, judges, and registration will be announced ahead of the event.",
+    fullDescription: "ImpactX'27 is the third annual ImpactX hackathon by Code4Hope. Building on ImpactX'24 and ImpactX'25, participants from around the world will spend a weekend building projects that solve real-world problems across sustainability, education, and health and wellness. The event is fully virtual and open to high school students of any experience level. Details on prizes, judges, and registration will be announced ahead of the event.",
     prizes: [
-        { tier: "\ud83c\udfc6 1st Best Overall Hack", value: "The best overall hack submitted to ImpactX 2026." },
-        { tier: "\ud83e\udd48 2nd Best Overall Hack", value: "The second best overall hack submitted to ImpactX 2026." },
-        { tier: "\ud83e\udd49 3rd Best Overall Hack", value: "The third best overall hack submitted to ImpactX 2026." },
+        { tier: "\ud83c\udfc6 1st Best Overall Hack", value: "The best overall hack submitted to ImpactX 2027." },
+        { tier: "\ud83e\udd48 2nd Best Overall Hack", value: "The second best overall hack submitted to ImpactX 2027." },
+        { tier: "\ud83e\udd49 3rd Best Overall Hack", value: "The third best overall hack submitted to ImpactX 2027." },
         { tier: "\ud83c\udf31 Sustainability Track Prize", value: "The best project submitted for the Sustainability Track." },
         { tier: "\ud83e\uddd1\u200d\ud83c\udfeb Education Track Prize", value: "The best project submitted for the Education Track." },
         { tier: "\ud83d\udc8a Health and Wellness Prize", value: "The best project submitted for the Health and Wellness Track." },
@@ -42,7 +42,7 @@ const events = [
     ],
     faq: [
         { question: "When will registration open?", answer: "Registration details will be announced soon. Join our Discord for the latest updates!" },
-        { question: "Will this event be virtual?", answer: "Yes, ImpactX'26 will be a fully remote, virtual hackathon accessible to participants worldwide." },
+        { question: "Will this event be virtual?", answer: "Yes, ImpactX'27 will be a fully remote, virtual hackathon accessible to participants worldwide." },
         { question: "What tracks will be available?", answer: "We'll have multiple tracks including Sustainability, Education, Health and Wellness, and more to be announced." },
     ],
   },
@@ -542,7 +542,9 @@ function EventsPageContent() {
 
   // Handle URL-based modal opening
   useEffect(() => {
-    const eventId = searchParams.get('event');
+    const rawId = searchParams.get('event');
+    // Old links to the event before it moved to summer 2027 still resolve.
+    const eventId = rawId === 'impactx-26' ? 'impactx-27' : rawId;
     if (eventId) {
       const event = events.find(e => e.id === eventId);
       if (event) {

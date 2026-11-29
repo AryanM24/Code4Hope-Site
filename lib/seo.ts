@@ -151,14 +151,14 @@ export const EVENTS = [
       "The second annual ImpactX. A global virtual hackathon with tracks in sustainability, education, and health and wellness.",
   },
   {
-    id: "impactx-26",
-    name: "ImpactX'26",
-    startDate: "2026-12-04",
-    endDate: "2026-12-06",
+    id: "impactx-27",
+    name: "ImpactX'27",
+    startDate: "2027-07-23",
+    endDate: "2027-07-25",
     status: "Upcoming",
     mode: "Virtual",
     summary:
-      "The third annual ImpactX. A fully virtual weekend hackathon open to high school students worldwide, with tracks in sustainability, education, and health and wellness. Prizes, judges, and registration to be announced.",
+      "The third annual ImpactX. A fully virtual summer weekend hackathon open to high school students worldwide, with tracks in sustainability, education, and health and wellness. Prizes, judges, and registration to be announced.",
   },
 ] as const
 

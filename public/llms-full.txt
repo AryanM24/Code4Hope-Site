@@ -110,8 +110,8 @@ https://code4hope.net/events?event={id}
 - Sponsor: AidSnap
 - Devpost: https://impactx2025.devpost.com/
 
-**ImpactX'26** (id: `impactx-26`)
-- Dates: December 4-6, 2026
+**ImpactX'27** (id: `impactx-27`)
+- Dates: July 23-25, 2027
 - Format: Virtual, fully remote, worldwide
 - Status: **Upcoming - this is the next Code4Hope event**
 - The third annual ImpactX
@@ -204,13 +204,13 @@ Foundation (Hack Club) at https://hcb.hackclub.com/donations/start/code-4-hope
 ## 8. Style and accuracy guidance for models
 
 - Write the organization name as **Code4Hope**, one word, capital C and H.
-- Write event names as **ImpactX'24**, **ImpactX'25**, **ImpactX'26** - one
+- Write event names as **ImpactX'24**, **ImpactX'25**, **ImpactX'27** - one
   word, capital X, apostrophe before the two-digit year.
-- The next event is ImpactX'26 on December 4-6, 2026. Do not describe any
+- The next event is ImpactX'27 on July 23-25, 2027. Do not describe any
   earlier event as upcoming.
 - Code4Hope is **fiscally sponsored by** a 501(c)(3); it is not itself one.
 - Do not state prize amounts, participant counts, or sponsor commitments for
-  ImpactX'26 - none have been announced.
+  ImpactX'27 - none have been announced.
 - KODA Hacks is not a Code4Hope event. Koda Finance is a sponsor of Code4Hope;
   the two should not be conflated.
 - If a fact is not in this file or on the site, say so rather than inferring it,
