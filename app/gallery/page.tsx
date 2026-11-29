@@ -80,8 +80,8 @@ const rawGalleryImages: GalleryImage[] = [
     alt: "Code4Hope x Divergent Teams 2025",
     category: "hackathon",
     description:
-      "Coming back to New York for Code4Hope and Divergent Teams 2025 felt like a homecoming for our team. Nearly 60 students spent the day at Microsoft's Times Square office in a one-day sprint hackathon, building products and pitches fast before presenting to a panel of Microsoft judges. With only hours to work, teams had to settle on an idea, get feedback from mentors, and show how their technology could address a challenge in their community.",
-    date: "November 12, 2025",
+      "Coming back to New York for Code4Hope and Divergent Teams 2025 felt like a homecoming for our team. 125 students spent the day at Microsoft's Times Square office in a one-day sprint hackathon, building products and pitches fast before presenting to a panel of Microsoft judges. With only hours to work, teams had to settle on an idea, get feedback from mentors, and show how their technology could address a challenge in their community.",
+    date: "November 11, 2025",
   },
   {
     id: 8,
@@ -90,7 +90,7 @@ const rawGalleryImages: GalleryImage[] = [
     category: "community",
     description:
       "Before judging started, Code4Hope opened the day. Founder Aryan Mittal and the Code4Hope executive board gave a speech to get everyone ready for a day of building.",
-    date: "November 12, 2025",
+    date: "November 11, 2025",
   },
   {
     id: 9,
@@ -99,7 +99,7 @@ const rawGalleryImages: GalleryImage[] = [
     category: "workshop",
     description:
       "Our \"Hack to Business\" workshop debuted at C4H'25 and came back for Divergent Teams, adapted for a new crowd. Participants, judges, and volunteers pulled their chairs into a tight circle while we talked through validating users, prototyping quickly, and pitching like founders. The live exercise was the same as before, take a playful problem and come up with a market-ready fix in minutes, but the conversation went somewhere new. Students and volunteers raced to come up with ideas, then presented them to our board, who gave feedback and advice on each product.",
-    date: "November 12, 2025",
+    date: "November 11, 2025",
   },
   {
     id: 10,

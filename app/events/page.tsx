@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { motion, AnimatePresence, MotionConfig } from "framer-motion";
 import { Button } from "@/components/ui/button";
+import { SectionHeader } from "@/components/home/SectionHeader";
 import { X, ExternalLink, Search, CalendarDays, MapPin, Users, Monitor } from "lucide-react";
 
 import c4h2025 from "@/public/c4h25-cover.png";
@@ -191,14 +192,14 @@ const events: EventType[] = [
       },
       { tier: "2nd Place (Round 2)", value: "$25 Amazon Gift Card (4), 1 year Nord Security Bundle (4)" },
       { tier: "3rd Place (Round 2)", value: "$15 Amazon Gift Card (4), AOPS Coupons (4)" },
-      { tier: "Round 1: Top 15 Finalists", value: "The 15 teams that advanced to Round 2 of Code4Hope 2025" },
+      { tier: "Round 1: Top 12 Finalists", value: "The 12 teams that advanced to Round 2 of Code4Hope 2025" },
     ],
     judges: [
       { name: "Rajesh Mittal", title: "Customer Success Leader at Microsoft", image: "https://d112y698adiu2z.cloudfront.net/photos/production/judge_photos/003/226/841/datas/large.png" },
       { name: "Harpreet Kaur Chawla", title: "Senior Software Engineer at Amazon", image: "https://d2dmyh35ffsxbl.cloudfront.net/assets/defaults/no-avatar-100-b164b29ca37cbce6b6dbcf4d61d40ba7a3081dfd121a32e2a773eb8f018f0a1f.png" },
       { name: "Nitin Kumar", title: "Director of Data Science at Marriott International", image: "https://d112y698adiu2z.cloudfront.net/photos/production/judge_photos/003/486/971/datas/large.png" },
       { name: "Vipin Kataria", title: "Lead Architect at Picarro", image: "https://lh3.googleusercontent.com/a/ACg8ocJ6BUj03xe-PuFJUuL3HIMkqLOc4jUYhm_EDnrWryadE-onCZzM=s96-c?type=normal" },
-      { name: "Ahmed Ibrahim", title: "Technical Staff at OpenAI", image: "https://media.licdn.com/dms/image/v2/C5603AQEJctR3Fg0bEg/profile-displaypho" },
+      { name: "Ahmed Ibrahim", title: "Technical Staff at OpenAI", image: "https://d2dmyh35ffsxbl.cloudfront.net/assets/defaults/no-avatar-100-b164b29ca37cbce6b6dbcf4d61d40ba7a3081dfd121a32e2a773eb8f018f0a1f.png" },
       { name: "Louis Demeslay", title: "CTO at Zealy", image: "https://d112y698adiu2z.cloudfront.net/photos/production/judge_photos/003/521/315/datas/large.png" },
       { name: "Anand Desai", title: "Senior Software Engineer at Microsoft", image: "https://d112y698adiu2z.cloudfront.net/photos/production/judge_photos/003/488/497/datas/large.png" },
       { name: "Prankur Gupta", title: "Software Engineer at Meta", image: "https://d112y698adiu2z.cloudfront.net/photos/production/judge_photos/003/486/972/datas/large.png" },
@@ -352,7 +353,7 @@ function FeaturedEvent({ event, onDetails }: { event: EventType; onDetails: (eve
         </div>
         <div className="flex flex-col gap-6 p-6 md:p-10">
           <div className="space-y-3">
-            <p className="text-sm font-medium text-brand-blue-deep">Next event</p>
+            <p className="eyebrow">Next event</p>
             <h2 id={`${event.id}-title`} className="text-3xl font-semibold tracking-tight text-ink md:text-4xl">
               {event.name}
             </h2>
@@ -819,14 +820,13 @@ function EventsPageContent() {
           {/* Past events */}
           <section aria-labelledby="past-events-heading" className="pb-20 md:pb-24">
             <div className="container mx-auto max-w-5xl px-4">
-              <div className="mb-8 space-y-2">
-                <h2 id="past-events-heading" className="text-3xl font-semibold tracking-tight text-ink">
-                  Past events
-                </h2>
-                <p className="text-slate">
-                  Every hackathon we&apos;ve run so far, with dates, format, and where each one happened.
-                </p>
-              </div>
+              <SectionHeader
+                id="past-events-heading"
+                eyebrow="Track record"
+                title="Past events"
+                description="Every hackathon we've run so far, with dates, format, and where each one happened."
+                className="mb-8 md:mb-8"
+              />
 
               <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
                 <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by event series">

@@ -1,21 +1,36 @@
 "use client";
 
-import { useState, useMemo, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { Suspense, useEffect, useId, useMemo, useRef, useState } from "react";
+import { motion, AnimatePresence, MotionConfig } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ScrollReveal } from "@/components/scroll-reveal";
-import { X, FileText, Shield, Scale } from "lucide-react";
-import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense } from "react";
+import { X, Shield, Scale, Search } from "lucide-react";
+import { useSearchParams } from "next/navigation";
+import { cn } from "@/lib/utils";
 
-// Legal policies data
-const legalPolicies = [
+// Motion tokens shared by everything on this page.
+const EASE_OUT = [0.22, 1, 0.36, 1] as const;
+
+type ListBlock = { type: "list"; items: string[] };
+type ContactBlock = { type: "contact"; text: string; email: string };
+type ContentBlock = string | ListBlock | ContactBlock;
+
+interface Policy {
+  id: string;
+  title: string;
+  category: string;
+  lastUpdated: string;
+  description: string;
+  content: { sections: { title: string; content: ContentBlock[] }[] };
+}
+
+// Policy text. Wording here is legal copy: change the meaning only on purpose.
+const legalPolicies: Policy[] = [
   {
     id: "privacy",
     title: "Privacy Policy",
     category: "Privacy",
     lastUpdated: "January 1, 2025",
-    description: "Our commitment to protecting your personal information and data privacy.",
+    description: "What personal information we collect, how we use it, and how we protect it.",
     content: {
       sections: [
         {
@@ -28,11 +43,11 @@ const legalPolicies = [
                 "Register for our hackathons and events",
                 "Subscribe to our newsletter",
                 "Contact us through our website or social media",
-                "Participate in our surveys or feedback forms"
-              ]
+                "Participate in our surveys or feedback forms",
+              ],
             },
-            "This may include your name, email address, school information, and any other information you choose to provide."
-          ]
+            "This may include your name, email address, school information, and any other information you choose to provide.",
+          ],
         },
         {
           title: "2. How We Use Your Information",
@@ -45,10 +60,10 @@ const legalPolicies = [
                 "Send you updates about upcoming events and opportunities",
                 "Communicate with you about your participation in our programs",
                 "Improve our services and develop new programs",
-                "Comply with legal obligations"
-              ]
-            }
-          ]
+                "Comply with legal obligations",
+              ],
+            },
+          ],
         },
         {
           title: "3. Information Sharing",
@@ -59,16 +74,16 @@ const legalPolicies = [
               items: [
                 "To our trusted partners who help us operate our events (subject to confidentiality agreements)",
                 "When required by law or to protect our rights and safety",
-                "In connection with a merger, acquisition, or sale of assets (with notice to you)"
-              ]
-            }
-          ]
+                "In connection with a merger, acquisition, or sale of assets (with notice to you)",
+              ],
+            },
+          ],
         },
         {
           title: "4. Data Security",
           content: [
-            "We implement appropriate security measures to protect your personal information against unauthorized access, alteration, disclosure, or destruction. However, no method of transmission over the Internet is 100% secure."
-          ]
+            "We use appropriate security measures to protect your personal information against unauthorized access, alteration, disclosure, or destruction. However, no method of transmission over the Internet is 100% secure.",
+          ],
         },
         {
           title: "5. Your Rights",
@@ -79,48 +94,44 @@ const legalPolicies = [
               items: [
                 "Access, update, or delete your personal information",
                 "Opt out of marketing communications",
-                "Request information about how we use your data"
-              ]
+                "Request information about how we use your data",
+              ],
             },
-            {
-              type: "contact",
-              text: "To exercise these rights, please contact us at",
-              email: "events@code4hope.net"
-            }
-          ]
+            { type: "contact", text: "To exercise these rights, contact us at", email: "events@code4hope.net" },
+          ],
         },
         {
           title: "6. Contact Us",
           content: [
             {
               type: "contact",
-              text: "If you have questions about this Privacy Policy, please contact us at",
-              email: "events@code4hope.net"
-            }
-          ]
-        }
-      ]
-    }
+              text: "If you have questions about this Privacy Policy, contact us at",
+              email: "events@code4hope.net",
+            },
+          ],
+        },
+      ],
+    },
   },
   {
     id: "terms",
     title: "Terms of Service",
     category: "Terms",
     lastUpdated: "January 1, 2025",
-    description: "The terms and conditions governing your use of our services and participation in our events.",
+    description: "The rules for using our website and taking part in our events.",
     content: {
       sections: [
         {
           title: "1. Acceptance of Terms",
           content: [
-            "By accessing and using Code4Hope's website and participating in our events, you accept and agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use our services."
-          ]
+            "By accessing and using Code4Hope's website and participating in our events, you accept and agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use our services.",
+          ],
         },
         {
           title: "2. Description of Service",
           content: [
-            "Code4Hope is a not-for-profit organization that hosts hackathons and educational events for students. Our services include event organization, educational resources, and community building activities."
-          ]
+            "Code4Hope is a not-for-profit organization that hosts hackathons and educational events for students. Our services include event organization, educational resources, and community building activities.",
+          ],
         },
         {
           title: "3. User Conduct",
@@ -133,11 +144,11 @@ const legalPolicies = [
                 "Follow all event rules and guidelines",
                 "Not engage in harassment, discrimination, or inappropriate behavior",
                 "Respect intellectual property rights",
-                "Not disrupt or interfere with our events or services"
-              ]
+                "Not disrupt or interfere with our events or services",
+              ],
             },
-            "We reserve the right to remove participants who violate these guidelines."
-          ]
+            "We reserve the right to remove participants who violate these guidelines.",
+          ],
         },
         {
           title: "4. Intellectual Property",
@@ -148,10 +159,10 @@ const legalPolicies = [
               items: [
                 "Display your project information for promotional purposes",
                 "Use your project as an example in educational materials",
-                "Share information about winning projects with sponsors and partners"
-              ]
-            }
-          ]
+                "Share information about winning projects with sponsors and partners",
+              ],
+            },
+          ],
         },
         {
           title: "5. Liability and Disclaimers",
@@ -163,174 +174,202 @@ const legalPolicies = [
                 "Technical issues or service interruptions",
                 "Loss of data or projects",
                 "Indirect or consequential damages",
-                "Actions of other participants or third parties"
-              ]
-            }
-          ]
+                "Actions of other participants or third parties",
+              ],
+            },
+          ],
         },
         {
           title: "6. Privacy",
           content: [
-            "Your privacy is important to us. Please review our Privacy Policy to understand how we collect, use, and protect your information."
-          ]
+            "Please read our Privacy Policy to understand how we collect, use, and protect your information.",
+          ],
         },
         {
           title: "7. Changes to Terms",
           content: [
-            "We may update these Terms of Service from time to time. We will notify you of any material changes by posting the new terms on our website. Your continued use of our services after such changes constitutes acceptance of the new terms."
-          ]
+            "We may update these Terms of Service from time to time. We will notify you of any material changes by posting the new terms on our website. Your continued use of our services after such changes constitutes acceptance of the new terms.",
+          ],
         },
         {
           title: "8. Contact Information",
           content: [
             {
               type: "contact",
-              text: "If you have questions about these Terms of Service, please contact us at",
-              email: "events@code4hope.net"
-            }
-          ]
-        }
-      ]
-    }
-  }
+              text: "If you have questions about these Terms of Service, contact us at",
+              email: "events@code4hope.net",
+            },
+          ],
+        },
+      ],
+    },
+  },
 ];
 
-// Helper function to render content
-const renderContent = (content: any) => {
-  if (typeof content === 'string') {
-    return <p className="mb-4">{content}</p>;
-  }
-  
-  if (content.type === 'list') {
+function blockText(block: ContentBlock) {
+  if (typeof block === "string") return block;
+  if (block.type === "list") return block.items.join(" ");
+  return `${block.text} ${block.email}`;
+}
+
+function renderContent(block: ContentBlock) {
+  if (typeof block === "string") return <p>{block}</p>;
+  if (block.type === "list") {
     return (
-      <ul className="list-disc pl-6 space-y-2 mb-4">
-        {content.items.map((item: string, index: number) => (
-          <li key={index}>{item}</li>
+      <ul className="list-disc space-y-2 pl-6">
+        {block.items.map((item) => (
+          <li key={item}>{item}</li>
         ))}
       </ul>
     );
   }
-  
-  if (content.type === 'contact') {
-    return (
-      <p className="mb-4">
-        {content.text}{" "}
-        <a href={`mailto:${content.email}`} className="text-primary hover:underline">
-          {content.email}
-        </a>
-      </p>
-    );
-  }
-  
-  return null;
-};
+  return (
+    <p>
+      {block.text}{" "}
+      <a
+        href={`mailto:${block.email}`}
+        className="text-ink underline underline-offset-4 transition-colors duration-150 hover:text-brand-blue-deep"
+      >
+        {block.email}
+      </a>
+      .
+    </p>
+  );
+}
 
-// Policy Card Component
-function PolicyCard({ policy, onReadMore }: { policy: typeof legalPolicies[0]; onReadMore: (policy: typeof legalPolicies[0]) => void }) {
+// --- Policy card ---
+function PolicyCard({ policy, onReadMore }: { policy: Policy; onReadMore: (policy: Policy) => void }) {
   const Icon = policy.id === "privacy" ? Shield : Scale;
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
-      className="bg-canvas border rounded-lg overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+    <article
+      id={policy.id}
+      aria-labelledby={`${policy.id}-title`}
+      className="scroll-mt-24 overflow-hidden rounded-2xl border border-hairline bg-canvas transition-colors duration-150 hover:border-stone"
     >
       <div className="flex flex-col md:flex-row">
-        <div className="flex-shrink-0 w-full md:w-52 h-48 md:h-52 relative bg-surface flex items-center justify-center">
-          <div className="bg-canvas p-6 rounded-2xl shadow-sm border border-brand-blue-100">
-            <Icon size={64} className="text-primary" />
-          </div>
+        <div className="flex h-40 w-full flex-shrink-0 items-center justify-center bg-surface md:h-auto md:w-52">
+          <Icon aria-hidden size={48} strokeWidth={1.5} className="text-slate" />
         </div>
-        <div className="p-4 md:p-6 flex flex-col justify-between flex-grow">
-          <div className="space-y-3">
-            <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2">
-              <h3 className="text-lg md:text-xl font-bold text-ink line-clamp-2">{policy.title}</h3>
-              <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-surface text-slate whitespace-nowrap self-start sm:self-auto">
-                {policy.category}
-              </span>
-            </div>
-
-            <div className="text-sm">
-              <p className="font-semibold text-primary">Last Updated: {policy.lastUpdated}</p>
-            </div>
-
-            <p className="text-slate text-sm leading-relaxed line-clamp-3">{policy.description}</p>
+        <div className="flex flex-grow flex-col gap-4 p-5 md:p-6">
+          <div className="space-y-1">
+            <h2 id={`${policy.id}-title`} className="text-lg font-semibold text-ink md:text-xl">
+              {policy.title}
+            </h2>
+            <p className="text-sm text-slate tabular-nums">Last updated {policy.lastUpdated}</p>
           </div>
-
-          <div className="mt-4 pt-4">
-            <Button
-              onClick={() => onReadMore(policy)}
-              className="w-full sm:w-auto text-sm"
-              size="sm"
-            >
-              Read Policy
+          <p className="text-sm leading-relaxed text-slate">{policy.description}</p>
+          <div className="mt-auto">
+            <Button variant="secondary" size="sm" onClick={() => onReadMore(policy)}>
+              Read the {policy.title}
             </Button>
           </div>
         </div>
       </div>
-    </motion.div>
+    </article>
   );
 }
 
-// Detailed Policy Modal Component
-function PolicyDetailModal({ policy, onClose }: { policy: typeof legalPolicies[0] | null; onClose: () => void }) {
-  if (!policy) return null;
+// --- Policy modal: Escape closes, focus moves in and stays in, body scroll locks ---
+function PolicyDetailModal({ policy, onClose }: { policy: Policy; onClose: () => void }) {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const onCloseRef = useRef(onClose);
+  const titleId = useId();
+  const descId = useId();
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
+  useEffect(() => {
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeRef.current?.focus();
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        onCloseRef.current();
+        return;
+      }
+      if (e.key !== "Tab" || !dialogRef.current) return;
+      const focusable = dialogRef.current.querySelectorAll<HTMLElement>("a[href], button:not([disabled])");
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = previousOverflow;
+      previouslyFocused?.focus?.();
+    };
+  }, []);
 
   return (
     <motion.div
       initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex justify-center items-stretch p-2 md:p-4 overflow-y-auto"
-      style={{ maxHeight: '100vh' }}
-      onClick={onClose}
+      animate={{ opacity: 1, transition: { duration: 0.25, ease: EASE_OUT } }}
+      exit={{ opacity: 0, transition: { duration: 0.15, ease: EASE_OUT } }}
+      className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 sm:items-center sm:p-4"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
     >
       <motion.div
-        initial={{ scale: 0.9, y: 50 }}
-        animate={{ scale: 1, y: 0 }}
-        exit={{ scale: 0.9, y: 50 }}
-        transition={{ type: "spring", stiffness: 300, damping: 30 }}
-        className="bg-canvas rounded-lg md:rounded-xl shadow-2xl w-full max-w-4xl flex flex-col max-h-full overflow-hidden relative"
-        style={{ maxHeight: '100%', minHeight: 0 }}
-        onClick={(e) => e.stopPropagation()}
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        aria-describedby={descId}
+        initial={{ opacity: 0, y: 8, scale: 0.96 }}
+        animate={{ opacity: 1, y: 0, scale: 1, transition: { duration: 0.25, ease: EASE_OUT } }}
+        exit={{ opacity: 0, y: 8, scale: 0.96, transition: { duration: 0.15, ease: EASE_OUT } }}
+        className="flex max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-t-2xl bg-canvas shadow-2xl sm:max-h-[calc(100dvh-2rem)] sm:rounded-2xl"
       >
-        {/* Fixed Header */}
-        <div className="sticky top-0 bg-canvas p-4 md:p-6 border-b flex justify-between items-start">
-          <div className="flex-1 mr-4">
-            <h2 className="text-xl md:text-2xl lg:text-3xl font-bold mb-2 pr-8">{policy.title}</h2>
-            <div className="text-sm md:text-base">
-              <p className="text-primary font-semibold">Last Updated: {policy.lastUpdated}</p>
-            </div>
-            <p className="text-slate mt-2 text-sm md:text-base">{policy.description}</p>
+        <div className="flex items-start justify-between gap-4 border-b border-hairline p-5 md:p-6">
+          <div className="min-w-0 space-y-1">
+            <h2 id={titleId} className="text-2xl font-semibold tracking-tight text-ink md:text-3xl">
+              {policy.title}
+            </h2>
+            <p className="text-sm text-slate tabular-nums">Last updated {policy.lastUpdated}</p>
+            <p id={descId} className="pt-1 text-sm text-slate md:text-base">
+              {policy.description}
+            </p>
           </div>
           <button
+            ref={closeRef}
+            type="button"
             onClick={onClose}
-            className="flex-shrink-0 text-slate hover:text-ink p-1"
+            aria-label={`Close ${policy.title}`}
+            className="-mr-2 -mt-1 flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full text-slate transition-colors duration-150 hover:bg-surface hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue-deep"
           >
-            <X size={20} className="md:w-6 md:h-6" />
+            <X aria-hidden className="h-5 w-5" strokeWidth={1.5} />
           </button>
         </div>
 
-        {/* Scrollable Content */}
-        <div className="flex-1 overflow-y-auto min-h-0">
-          <div className="p-4 md:p-6">
-            <div className="max-w-none space-y-8">
-              {policy.content.sections.map((section, index) => (
-                <section key={index}>
-                  <h3 className="text-lg md:text-xl lg:text-2xl font-bold border-l-4 border-brand-blue-700 pl-4 mb-4">
-                    {section.title}
-                  </h3>
-                  <div className="text-slate text-sm md:text-base leading-relaxed space-y-4">
-                    {section.content.map((content, contentIndex) => (
-                      <div key={contentIndex}>
-                        {renderContent(content)}
-                      </div>
-                    ))}
-                  </div>
-                </section>
-              ))}
-            </div>
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+          <div className="space-y-8 p-5 md:p-6">
+            {policy.content.sections.map((section) => (
+              <section key={section.title}>
+                <h3 className="mb-3 text-lg font-semibold text-ink">{section.title}</h3>
+                <div className="max-w-prose space-y-4 text-sm leading-relaxed text-slate md:text-base">
+                  {section.content.map((block, index) => (
+                    <div key={index}>{renderContent(block)}</div>
+                  ))}
+                </div>
+              </section>
+            ))}
           </div>
         </div>
       </motion.div>
@@ -339,211 +378,175 @@ function PolicyDetailModal({ policy, onClose }: { policy: typeof legalPolicies[0
 }
 
 function LegalPageContent() {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const [activeTab, setActiveTab] = useState("All");
-  const [selectedPolicy, setSelectedPolicy] = useState<typeof legalPolicies[0] | null>(null);
+  const [selectedPolicy, setSelectedPolicy] = useState<Policy | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
 
-  const policyCategories = useMemo(() => {
-    const categories = new Set(legalPolicies.map(policy => policy.category));
-    return ["All", ...Array.from(categories)];
-  }, []);
+  const policyCategories = useMemo(
+    () => ["All", ...Array.from(new Set(legalPolicies.map((policy) => policy.category)))],
+    []
+  );
 
   const filteredPolicies = useMemo(() => {
     let result = legalPolicies;
-    
-    // Filter by tab
     if (activeTab !== "All") {
-      result = result.filter(policy => policy.category === activeTab);
+      result = result.filter((policy) => policy.category === activeTab);
     }
-    
-    // Filter by search query
     if (searchQuery) {
       const query = searchQuery.toLowerCase();
       result = result.filter(
         (policy) =>
           policy.title.toLowerCase().includes(query) ||
           policy.description.toLowerCase().includes(query) ||
-          policy.content.sections.some(section => 
-            section.title.toLowerCase().includes(query) ||
-            section.content.some(content => {
-              if (typeof content === 'string') {
-                return content.toLowerCase().includes(query);
-              }
-              if (content.type === 'list') {
-                return Array.isArray(content.items) && content.items.some((item: string) => item.toLowerCase().includes(query));
-              }
-              if (content.type === 'contact') {
-                return Boolean(
-                  content.text?.toLowerCase().includes(query) ||
-                  content.email?.toLowerCase().includes(query)
-                );
-              }
-              return false;
-            })
+          policy.content.sections.some(
+            (section) =>
+              section.title.toLowerCase().includes(query) ||
+              section.content.some((block) => blockText(block).toLowerCase().includes(query))
           )
       );
     }
-    
     return result;
   }, [activeTab, searchQuery]);
 
-  // Handle URL-based modal opening
+  // Handle URL-based modal opening (?policy=privacy)
   useEffect(() => {
-    const policyId = searchParams.get('policy');
+    const policyId = searchParams.get("policy");
     if (policyId) {
-      const policy = legalPolicies.find(p => p.id === policyId);
-      if (policy) {
-        setSelectedPolicy(policy);
-      }
+      const policy = legalPolicies.find((p) => p.id === policyId);
+      if (policy) setSelectedPolicy(policy);
     } else {
       setSelectedPolicy(null);
     }
   }, [searchParams]);
 
-  const handleReadMore = (policy: typeof legalPolicies[0]) => {
+  const handleReadMore = (policy: Policy) => {
     const url = new URL(window.location.href);
-    url.searchParams.set('policy', policy.id);
-    window.history.pushState({}, '', url.toString());
+    url.searchParams.set("policy", policy.id);
+    window.history.pushState({}, "", url.toString());
     setSelectedPolicy(policy);
   };
 
   const handleCloseModal = () => {
     const url = new URL(window.location.href);
-    url.searchParams.delete('policy');
-    window.history.pushState({}, '', url.toString());
+    url.searchParams.delete("policy");
+    window.history.pushState({}, "", url.toString());
     setSelectedPolicy(null);
   };
+
+  // Footer links point at /legal#privacy and /legal#terms. The cards render on the
+  // client, so scroll to the anchor once they exist.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (id && legalPolicies.some((p) => p.id === id)) {
+      document.getElementById(id)?.scrollIntoView({ block: "start" });
+    }
+  }, []);
 
   // Handle browser back/forward buttons
   useEffect(() => {
     const handlePopState = () => {
-      const policyId = new URLSearchParams(window.location.search).get('policy');
-      if (policyId) {
-        const policy = legalPolicies.find(p => p.id === policyId);
-        setSelectedPolicy(policy || null);
-      } else {
-        setSelectedPolicy(null);
-      }
+      const policyId = new URLSearchParams(window.location.search).get("policy");
+      setSelectedPolicy(policyId ? legalPolicies.find((p) => p.id === policyId) ?? null : null);
     };
-
-    window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
   }, []);
 
+  const resetFilters = () => {
+    setActiveTab("All");
+    setSearchQuery("");
+  };
+
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <AnimatePresence>
-        {selectedPolicy && <PolicyDetailModal policy={selectedPolicy} onClose={handleCloseModal} />}
+        {selectedPolicy && (
+          <PolicyDetailModal key={selectedPolicy.id} policy={selectedPolicy} onClose={handleCloseModal} />
+        )}
       </AnimatePresence>
 
-      <div className="flex flex-col min-h-screen">
+      <div className="flex min-h-screen flex-col">
         <main className="flex-grow">
-          {/* Hero Section */}
-          <section className="py-20 md:py-24">
+          {/* Page header */}
+          <section className="pb-12 pt-20 md:pb-16 md:pt-24">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              className="container mx-auto px-4 text-center"
+              transition={{ duration: 0.4, ease: EASE_OUT }}
+              className="container mx-auto max-w-3xl px-4 text-center"
             >
-              <h1 className="text-5xl font-semibold leading-[1.1] tracking-[-0.05em] text-ink md:text-6xl lg:text-[80px] mb-4">
+              <h1 className="mb-6 text-5xl font-semibold leading-[1.1] tracking-[-0.05em] text-ink md:text-6xl lg:text-[80px]">
                 Legal Policies
               </h1>
-              <p className="text-slate text-lg max-w-2xl mx-auto">
-                Our commitment to transparency and your rights. Learn more about how we protect your data and the terms of participating in our events.
+              <p className="text-lg text-slate">
+                How we handle your personal information, and the rules for using our site and taking part in our events.
               </p>
             </motion.div>
           </section>
 
-          {/* Policies Content */}
-          <ScrollReveal>
-            <section className="py-8 md:py-12">
-              <div className="container mx-auto px-4">
-                {/* Controls Section */}
-                <div className="max-w-4xl mx-auto mb-8">
-                  <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-                    {/* Tab Navigation */}
-                    <div className="flex flex-wrap gap-2 w-full md:w-auto justify-center md:justify-start">
-                      {policyCategories.map(category => (
-                        <button
-                          key={category}
-                          onClick={() => setActiveTab(category)}
-                          className={`px-3 md:px-4 py-2 text-sm font-semibold rounded-full transition-all duration-300 flex-shrink-0 ${
-                            activeTab === category 
-                              ? "bg-primary text-primary-foreground shadow-md" 
-                              : "text-slate hover:bg-canvas/50 hover:text-ink"
-                          }`}
-                        >
-                          {category}
-                        </button>
-                      ))}
-                    </div>
-                    
-                    {/* Search Bar */}
-                    <div className="relative w-full md:w-auto md:min-w-[250px]">
-                      <input
-                        type="text"
-                        placeholder="Search policies..."
-                        value={searchQuery}
-                        onChange={(e) => setSearchQuery(e.target.value)}
-                        className="pl-10 pr-4 py-2 border rounded-full w-full text-sm focus:outline-none focus:ring-2 focus:ring-primary bg-canvas"
-                      />
-                      <svg
-                        className="absolute left-3 top-2.5 h-4 w-4 md:h-5 md:w-5 text-slate"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-                        />
-                      </svg>
-                    </div>
-                  </div>
-                </div>
-                
-                {/* Policies List */}
-                {filteredPolicies.length === 0 ? (
-                  <div className="text-center py-12">
-                    <svg className="mx-auto h-12 w-12 text-slate" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-                      />
-                    </svg>
-                    <h3 className="mt-2 text-lg font-medium text-ink">No policies found</h3>
-                    <p className="mt-1 text-slate">Try adjusting your search or filter criteria.</p>
+          <section className="pb-20 md:pb-24">
+            <div className="container mx-auto max-w-4xl px-4">
+              <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+                <div className="flex flex-wrap gap-2" role="group" aria-label="Filter policies">
+                  {policyCategories.map((category) => (
                     <button
-                      onClick={() => {
-                        setActiveTab("All")
-                        setSearchQuery("")
-                      }}
-                      className="mt-4 px-4 py-2 bg-primary text-primary-foreground rounded-md hover:bg-charcoal transition"
+                      key={category}
+                      type="button"
+                      onClick={() => setActiveTab(category)}
+                      aria-pressed={activeTab === category}
+                      className={cn(
+                        "h-9 rounded-full px-4 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue-deep",
+                        activeTab === category
+                          ? "bg-primary text-primary-foreground"
+                          : "border border-hairline bg-canvas text-slate hover:bg-surface hover:text-ink"
+                      )}
                     >
-                      Reset filters
+                      {category}
                     </button>
-                  </div>
-                ) : (
-                  <div className="max-w-4xl mx-auto space-y-6 md:space-y-8">
-                    {filteredPolicies.map(policy => (
-                      <PolicyCard key={policy.id} policy={policy} onReadMore={handleReadMore} />
-                    ))}
-                  </div>
-                )}
+                  ))}
+                </div>
+
+                <div className="relative w-full md:w-64">
+                  <label htmlFor="policy-search" className="sr-only">
+                    Search policies
+                  </label>
+                  <Search
+                    aria-hidden
+                    strokeWidth={1.5}
+                    className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate"
+                  />
+                  <input
+                    id="policy-search"
+                    type="search"
+                    placeholder="Search"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className="h-9 w-full rounded-full border border-hairline bg-canvas pl-9 pr-4 text-sm text-ink placeholder:text-slate focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue-deep"
+                  />
+                </div>
               </div>
-            </section>
-          </ScrollReveal>
+
+              {filteredPolicies.length === 0 ? (
+                <div className="rounded-2xl border border-dashed border-hairline py-12 text-center">
+                  <h2 className="text-lg font-medium text-ink">No policies match that</h2>
+                  <p className="mt-1 text-slate">Try a different search or filter.</p>
+                  <Button variant="secondary" size="sm" className="mt-4" onClick={resetFilters}>
+                    Reset filters
+                  </Button>
+                </div>
+              ) : (
+                <div className="space-y-6">
+                  {filteredPolicies.map((policy) => (
+                    <PolicyCard key={policy.id} policy={policy} onReadMore={handleReadMore} />
+                  ))}
+                </div>
+              )}
+            </div>
+          </section>
         </main>
       </div>
-    </>
+    </MotionConfig>
   );
 }
 
