@@ -149,7 +149,14 @@ completed
 - **Chapters:** students can start a local or national Code4Hope chapter.
   Current chapters: New Jersey (led by founder Aryan Mittal), India (led by
   Malay Patel) and Singapore (led by Gong Ming). Details at
-  https://code4hope.net/chapters; apply by emailing events@code4hope.net.
+  https://code4hope.net/chapters. Apply by emailing aryan.mittal@code4hope.net
+  with the subject "Code4Hope chapter application – <city or country>". The
+  chapter guide (https://code4hope.net/chapter-guide.pdf) lists what to include
+  and what chapters are asked to do: a high school lead with at least one
+  co-lead, an adult advisor before the first in-person event, at least one
+  event per semester, and a monthly check-in with the core team. Chapters
+  don't hold their own funds; donations and sponsorships are coordinated with
+  the core team through Code4Hope's fiscal sponsor, Hack Club.
 - **Sponsors:** sponsors fund prizes, awards, and workshops. Read the
   sponsorship packet, then email events@code4hope.net.
 - **Judges and mentors:** email events@code4hope.net.
