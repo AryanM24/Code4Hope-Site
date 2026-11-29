@@ -20,6 +20,7 @@ const columns: { title: string; links: FooterLink[] }[] = [
     links: [
       { label: "About us", href: "/about" },
       { label: "Our team", href: "/team" },
+      { label: "Chapters", href: "/chapters" },
       { label: "Become a sponsor", href: "/sponsors" },
       { label: "Contact", href: "mailto:events@code4hope.net" },
     ],

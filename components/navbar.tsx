@@ -14,6 +14,7 @@ const navLinks = [
   { name: "About", href: "/about" },
   { name: "Events", href: "/events" },
   { name: "Team", href: "/team" },
+  { name: "Chapters", href: "/chapters" },
   { name: "Gallery", href: "/gallery" },
   { name: "Sponsors", href: "/sponsors" },
   { name: "Blog", href: "https://blogs.code4hope.net/" },

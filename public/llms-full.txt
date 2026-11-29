@@ -146,6 +146,10 @@ completed
 
 - **Students:** join the Discord and check https://code4hope.net/events.
   Registration links are posted per event.
+- **Chapters:** students can start a local or national Code4Hope chapter.
+  Current chapters: New Jersey (led by founder Aryan Mittal), India (led by
+  Malay Patel) and Singapore (led by Gong Ming). Details at
+  https://code4hope.net/chapters; apply by emailing events@code4hope.net.
 - **Sponsors:** sponsors fund prizes, awards, and workshops. Read the
   sponsorship packet, then email events@code4hope.net.
 - **Judges and mentors:** email events@code4hope.net.
@@ -175,7 +179,7 @@ Marketing), Ranya Chaudhary (Executive Event Director), Sarvin Bhutani
 (Executive Director of Community).
 
 Outreach: Aryan Varshney, Aakansha Sharma (Outreach & Legal Operations),
-Madhav Kuruba. Operations: Malay Patel, Gong Ming.
+Madhav Kuruba. Chapter leads: Malay Patel (India), Gong Ming (Singapore).
 
 ## 9. Common questions
 
