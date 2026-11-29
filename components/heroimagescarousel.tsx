@@ -1,119 +1,102 @@
-import React, { useState } from 'react';
-import Image from 'next/image';
+"use client";
 
+import React, { useState } from "react";
+import Image from "next/image";
+
+const images = [
+  "/story1.JPG",
+  "/story2.JPG",
+  "/story3.JPG",
+  "/story4.JPG",
+  "/story5.JPG",
+];
+
+// A stacked photo deck: the current photo in front, its neighbours peeking
+// out behind it. Only transform and opacity animate.
 const ImageCarousel = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
 
-  const images = [
-    '/story1.JPG',
-    '/story2.JPG',
-    '/story3.JPG',
-    '/story4.JPG',
-    '/story5.JPG'
-  ];
+  const goToNext = () => setCurrentIndex((prev) => (prev + 1) % images.length);
 
-  const goToSlide = (index: number) => {
-    setCurrentIndex(index);
-  };
-
-  const goToNext = () => {
-    setCurrentIndex((prev) => (prev + 1) % images.length);
-  };
-
-  const getImageStyle = (index: number) => {
+  const getImageStyle = (index: number): React.CSSProperties => {
     const diff = index - currentIndex;
-    const isActive = diff === 0;
-    
-    // Only show current image and 2 behind (left and right)
+    const last = images.length - 1;
+
     let translateX = 0;
-    let translateZ = 0;
     let scale = 1;
     let opacity = 1;
     let zIndex = 10;
-    
-    if (diff === 0) {
-      // Active image - front and center
-      translateX = 0;
-      translateZ = 0;
-      scale = 1;
-      opacity = 1;
-      zIndex = 10;
-    } else if (diff === 1 || (diff === -(images.length - 1))) {
-      // Next image - right side behind
-      translateX = 120;
-      translateZ = -150;
-      scale = 0.7;
-      opacity = 0.4;
+
+    if (diff === 1 || diff === -last) {
+      translateX = 22; // percent of the card width
+      scale = 0.82;
+      opacity = 0.45;
       zIndex = 5;
-    } else if (diff === -1 || (diff === images.length - 1)) {
-      // Previous image - left side behind
-      translateX = -120;
-      translateZ = -150;
-      scale = 0.7;
-      opacity = 0.4;
+    } else if (diff === -1 || diff === last) {
+      translateX = -22;
+      scale = 0.82;
+      opacity = 0.45;
       zIndex = 5;
-    } else {
-      // Hide other images
-      translateX = 0;
-      translateZ = -300;
-      scale = 0.5;
+    } else if (diff !== 0) {
+      scale = 0.7;
       opacity = 0;
       zIndex = 1;
     }
 
     return {
-      transform: `translateX(${translateX}px) translateZ(${translateZ}px) scale(${scale})`,
+      transform: `translateX(${translateX}%) scale(${scale})`,
       opacity,
       zIndex,
-      transition: 'all 0.8s cubic-bezier(0.25, 1, 0.5, 1)'
+      transitionProperty: "transform, opacity",
+      transitionDuration: "500ms",
+      transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
     };
   };
 
   return (
     <div className="flex flex-col items-center">
-      {/* Main carousel container */}
-      <div 
-        className="relative w-96 h-96 mx-auto"
-        style={{ perspective: '1000px' }}
+      <button
+        type="button"
+        onClick={goToNext}
+        aria-label={`Show next photo (photo ${currentIndex + 1} of ${images.length})`}
+        className="relative mx-auto aspect-square w-full max-w-sm rounded-2xl"
       >
-        {/* Images */}
         {images.map((image, index) => (
           <div
-            key={index}
-            className="absolute inset-0 cursor-pointer"
+            key={image}
+            className="absolute inset-0"
             style={getImageStyle(index)}
-            onClick={goToNext}
+            aria-hidden={index !== currentIndex}
           >
             <Image
               src={image}
-              alt={`Slide ${index + 1}`}
-              width={384}
-              height={384}
-              sizes="384px"
+              alt={index === currentIndex ? `Code4Hope event photo ${index + 1} of ${images.length}` : ""}
+              fill
+              sizes="(min-width: 1024px) 384px, 50vw"
               priority={index === 0}
-              className="w-full h-full object-cover rounded-lg shadow-2xl"
+              className="rounded-2xl object-cover shadow-card outline outline-1 -outline-offset-1 outline-black/10"
               draggable={false}
             />
-            {/* Overlay for non-active images */}
-            {index !== currentIndex && (
-              <div className="absolute inset-0 rounded-lg transition-opacity duration-300" />
-            )}
           </div>
         ))}
-      </div>
+      </button>
 
-      {/* Dot indicators at the bottom, outside carousel */}
-      <div className="flex space-x-2 mt-6">
-        {images.map((_, index) => (
+      <div className="mt-6 flex items-center gap-1" role="group" aria-label="Choose a photo">
+        {images.map((image, index) => (
           <button
-            key={index}
-            onClick={() => goToSlide(index)}
-            className={`h-2 rounded-full transition-all duration-300 ${
-              index === currentIndex
-                ? 'bg-primary w-6'
-                : 'bg-brand-blue-200 w-2'
-            }`}
-          />
+            key={image}
+            type="button"
+            onClick={() => setCurrentIndex(index)}
+            aria-label={`Show photo ${index + 1}`}
+            aria-current={index === currentIndex}
+            className="grid h-6 w-6 place-items-center rounded-full"
+          >
+            <span
+              className={`block h-2 w-2 rounded-full transition-colors duration-150 ${
+                index === currentIndex ? "bg-ink" : "bg-hairline hover:bg-stone"
+              }`}
+            />
+          </button>
         ))}
       </div>
     </div>

@@ -1,31 +1,21 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
+import { MotionConfig } from "framer-motion";
 import LoadingScreen from "./loading-screen";
 
+// The page is always rendered (and server-rendered), so its content is in the
+// HTML for visitors and crawlers. The loading screen is a brief overlay on the
+// very first load that fades itself out with CSS and is then removed. Client
+// navigations never show it again because this provider lives in the root
+// layout and keeps its state.
 export default function LoadingProvider({ children }: { children: React.ReactNode }) {
-  const [isLoading, setIsLoading] = useState(true);
-  const [hasLoadedOnce, setHasLoadedOnce] = useState(false);
+  const [showOverlay, setShowOverlay] = useState(true);
 
-  // Only show loading on the very first page load
-  useEffect(() => {
-    if (!hasLoadedOnce) {
-      // Simulate initial page load time
-      const timer = setTimeout(() => {
-        setIsLoading(false);
-        setHasLoadedOnce(true);
-      }, 500);
-      
-      return () => clearTimeout(timer);
-    }
-  }, [hasLoadedOnce]);
-
-  // For subsequent navigations, don't show loading unless explicitly needed
-  // This can be extended in the future to listen for slow API calls or heavy data loading
-
-  if (isLoading && !hasLoadedOnce) {
-    return <LoadingScreen />;
-  }
-
-  return <>{children}</>;
+  return (
+    <MotionConfig reducedMotion="user">
+      {children}
+      {showOverlay && <LoadingScreen onDone={() => setShowOverlay(false)} />}
+    </MotionConfig>
+  );
 }

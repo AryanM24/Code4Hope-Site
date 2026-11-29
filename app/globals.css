@@ -45,6 +45,12 @@
     --success-bg: 136 58% 93%;
     --success-text: 145 58% 28%;
     --radius: 16px;
+
+    /* Motion: one easing curve and a few durations for the whole site. */
+    --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --duration-quick: 150ms;
+    --duration-fast: 250ms;
+    --duration-slow: 400ms;
   }
 
   .dark {
@@ -73,6 +79,7 @@
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
   }
 
   body {
@@ -97,6 +104,23 @@
 
   a {
     text-underline-offset: 4px;
+  }
+
+  /* One visible focus ring for keyboard users on every interactive element.
+     Components that draw their own ring (Button) keep theirs. */
+  :where(a, button, [role="button"], summary, input, select, textarea):focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+
+  /* Quick colour/press feedback for controls. Lives in the base layer so a
+     Tailwind transition-* utility on the element still wins. */
+  button,
+  [role="button"],
+  .inline-flex {
+    transition-property: color, background-color, border-color, opacity, transform;
+    transition-duration: var(--duration-quick);
+    transition-timing-function: var(--ease-smooth-out);
   }
 }
 
@@ -134,12 +158,23 @@
       linear-gradient(135deg, hsl(var(--brand-purple)), #8b5cff);
   }
 
+  /* Section header pattern used across the site:
+     .eyebrow (small label) -> .section-heading (h2) -> .section-copy (lede). */
+  .eyebrow {
+    @apply text-sm font-medium text-brand-blue-700;
+  }
+
   .section-heading {
-    @apply text-4xl font-semibold leading-tight md:text-5xl;
+    @apply text-balance text-3xl font-semibold leading-[1.15] text-ink md:text-4xl;
   }
 
   .section-copy {
-    @apply text-base leading-7 text-slate md:text-lg;
+    @apply text-pretty text-base leading-7 text-slate md:text-lg md:leading-8;
+  }
+
+  /* Vertical rhythm for top-level page sections. */
+  .section-y {
+    @apply py-16 md:py-24;
   }
 
   .surface-card {
@@ -177,8 +212,7 @@
 
 .dynamic-bg {
   background:
-    radial-gradient(circle at 8% 6%, hsl(var(--brand-blue-200) / 0.5), transparent 28rem),
-    radial-gradient(circle at 88% 12%, hsl(var(--brand-coral) / 0.08), transparent 24rem),
+    radial-gradient(circle at 8% 6%, hsl(var(--brand-blue-200) / 0.35), transparent 28rem),
     hsl(var(--canvas));
 }
 
@@ -186,7 +220,9 @@
   color: hsl(var(--brand-blue-700)) !important;
 }
 
-.bg-primary {
+/* :not(:hover) lets a hover:bg-* utility (e.g. the Button's hover:bg-charcoal)
+   show through; at rest bg-primary still wins over everything. */
+.bg-primary:not(:hover) {
   background-color: hsl(var(--primary)) !important;
 }
 
@@ -207,16 +243,6 @@
   border-radius: 16px;
 }
 
-button,
-[role="button"],
-.inline-flex {
-  transition:
-    background-color 180ms ease,
-    border-color 180ms ease,
-    color 180ms ease,
-    transform 180ms ease;
-}
-
 ::selection {
   background: hsl(var(--brand-blue-200));
   color: hsl(var(--ink));
@@ -231,4 +257,21 @@ button,
 
 .no-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+/* Respect the OS "reduce motion" setting everywhere: no smooth scrolling,
+   no looping marquees, transitions effectively instant. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
