@@ -157,8 +157,8 @@ completed
 Listed on https://code4hope.net/sponsors:
 
 Drift (https://usedrift.us), Gradescout (https://gradescout.live/welcome),
-AidSnap (https://aidsnap.com), YRI Fellowship (https://yriscience.com), Koda
-Finance (https://kodafinance.com), NordVPN (https://nordvpn.com/hackathons),
+AidSnap (https://aidsnap.com), Koda Finance (https://kodafinance.com),
+NordVPN (https://nordvpn.com/hackathons),
 NordPass (https://nordpass.com/), Incogni (https://incogni.com/), Saily
 (https://saily.com/), Flatlogic (https://flatlogic.com/), Desmos
 (https://www.desmos.com/), Refact.ai (https://refact.ai/), Balsamiq
@@ -175,7 +175,7 @@ Marketing), Ranya Chaudhary (Executive Event Director), Sarvin Bhutani
 (Executive Director of Community).
 
 Outreach: Aryan Varshney, Aakansha Sharma (Outreach & Legal Operations),
-Madhav Kuruba, Adit Mehta. Operations: Malay Patel, Gong Ming.
+Madhav Kuruba. Operations: Malay Patel, Gong Ming.
 
 ## 9. Common questions
 

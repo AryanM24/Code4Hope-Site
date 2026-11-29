@@ -84,7 +84,6 @@ export function SponsorSlider({ sponsors, initialIndex = 0 }: SponsorSliderProps
                   className={cn(
                     "h-full max-h-[240px] w-full object-contain",
                     sponsor.invertColors && "invert",
-                    sponsor.name === "YRI Fellowship" && "scale-125",
                   )}
                 />
               </div>

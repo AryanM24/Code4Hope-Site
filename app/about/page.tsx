@@ -202,9 +202,8 @@ export default function AboutPage() {
           transition={{ duration: 0.4, ease: EASE }}
           className="container mx-auto px-4 pb-12 pt-20 text-center md:px-6 md:pb-16 md:pt-24"
         >
-          <p className="mb-4 text-sm font-medium text-brand-blue-deep">About Code4Hope</p>
           <h1 className="mb-6 text-balance text-5xl font-semibold leading-[1.1] tracking-[-0.05em] text-ink md:text-6xl lg:text-[80px]">
-            About us
+            About Code4Hope
           </h1>
           <p className="mx-auto max-w-2xl text-pretty text-lg text-slate">
             A student-run nonprofit that has hosted hackathons for high school students since 2024, online and in
@@ -242,7 +241,7 @@ export default function AboutPage() {
                     role="tablist"
                     aria-label="About Code4Hope"
                     aria-orientation="vertical"
-                    className="-mx-1 flex gap-1 overflow-x-auto px-1 pb-1 md:mx-0 md:flex-col md:overflow-visible md:px-0 md:pb-0"
+                    className="no-scrollbar -mx-1 flex gap-1 overflow-x-auto px-1 pb-1 md:mx-0 md:flex-col md:overflow-visible md:px-0 md:pb-0"
                   >
                     {tabs.map((tab, index) => {
                       const selected = tab.id === activeId
@@ -333,9 +332,8 @@ export default function AboutPage() {
             <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-12 md:gap-12">
               <motion.div {...reveal} className="md:col-span-4">
                 <div className="md:sticky md:top-24">
-                  <p className="mb-4 text-sm font-medium text-brand-blue-deep">Track record</p>
                   <h2 className="mb-4 text-3xl font-semibold tracking-tight text-ink md:text-4xl">
-                    What we have run so far
+                    Hackathons we&apos;ve run
                   </h2>
                   <p className="text-pretty text-slate">
                     {completedEvents} hackathons since August 2024, from weekends online to finals at the Microsoft

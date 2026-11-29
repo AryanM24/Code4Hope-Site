@@ -94,8 +94,7 @@ const EventPopup: React.FC<EventPopupProps> = ({
             <X className="h-4 w-4" strokeWidth={1.75} />
           </button>
 
-          <p className="eyebrow">Next hackathon</p>
-          <h2 id="event-popup-title" className="mt-1 pr-8 text-xl font-semibold text-ink">
+          <h2 id="event-popup-title" className="pr-8 text-xl font-semibold text-ink">
             {eventName}
           </h2>
           {eventDate ? (
@@ -106,8 +105,8 @@ const EventPopup: React.FC<EventPopupProps> = ({
             </p>
           ) : null}
           <p id="event-popup-description" className="mt-3 text-sm leading-6 text-slate">
-            Open to high school students at any experience level. Details and registration are on
-            the event page.
+            Our next hackathon, open to high school students at any experience level. Details and
+            registration are on the event page.
           </p>
           <div className="mt-5 flex gap-2">
             <Button asChild>

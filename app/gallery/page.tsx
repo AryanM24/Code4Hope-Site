@@ -407,6 +407,7 @@ function Lightbox({
       initial={{ opacity: 0 }}
       animate={{ opacity: 1, transition: { duration: 0.25, ease: EASE_OUT } }}
       exit={{ opacity: 0, transition: { duration: 0.15, ease: EASE_OUT } }}
+      data-lenis-prevent
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-2 md:p-4"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose()

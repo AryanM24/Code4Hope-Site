@@ -45,28 +45,10 @@ export function HeroSection() {
           animate="show"
           variants={{ show: { transition: { staggerChildren: 0.06 } } }}
         >
-          {nextEvent ? (
-            <motion.div variants={item}>
-              <Link
-                href={nextEvent.link}
-                className="group inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 py-1.5 pl-3 pr-2.5 text-sm text-white backdrop-blur-sm transition-colors hover:bg-white/15"
-              >
-                <span className="h-1.5 w-1.5 rounded-full bg-brand-cyan" aria-hidden="true" />
-                <span>
-                  <span className="font-semibold">Next up:</span> {nextEvent.title}, {nextEvent.date}
-                </span>
-                <ArrowRight
-                  className="h-3.5 w-3.5 text-white/70 transition-transform duration-150 group-hover:translate-x-0.5"
-                  aria-hidden="true"
-                />
-              </Link>
-            </motion.div>
-          ) : null}
-
           <motion.h1
             id="hero-heading"
             variants={item}
-            className="mt-6 text-balance text-4xl font-semibold leading-[1.08] tracking-[-0.035em] text-white sm:text-5xl lg:text-6xl"
+            className="text-balance text-4xl font-semibold leading-[1.08] tracking-[-0.035em] text-white sm:text-5xl lg:text-6xl"
           >
             Hackathons for high school students, run by students
           </motion.h1>
@@ -96,6 +78,25 @@ export function HeroSection() {
               <Link href="/about">About Code4Hope</Link>
             </Button>
           </motion.div>
+
+          {nextEvent ? (
+            <motion.p variants={item} className="mt-6 text-sm text-white/75">
+              <Link
+                href={nextEvent.link}
+                className="group inline-flex items-center gap-2 rounded-sm transition-colors hover:text-white"
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-brand-cyan" aria-hidden="true" />
+                <span>
+                  <span className="font-medium text-white">Next up:</span> {nextEvent.title},{" "}
+                  {nextEvent.date}
+                </span>
+                <ArrowRight
+                  className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </Link>
+            </motion.p>
+          ) : null}
         </motion.div>
       </div>
 

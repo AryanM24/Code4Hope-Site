@@ -321,6 +321,7 @@ function PolicyDetailModal({ policy, onClose }: { policy: Policy; onClose: () =>
       initial={{ opacity: 0 }}
       animate={{ opacity: 1, transition: { duration: 0.25, ease: EASE_OUT } }}
       exit={{ opacity: 0, transition: { duration: 0.15, ease: EASE_OUT } }}
+      data-lenis-prevent
       className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 sm:items-center sm:p-4"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
@@ -477,7 +478,7 @@ function LegalPageContent() {
               className="container mx-auto max-w-3xl px-4 text-center"
             >
               <h1 className="mb-6 text-5xl font-semibold leading-[1.1] tracking-[-0.05em] text-ink md:text-6xl lg:text-[80px]">
-                Legal Policies
+                Legal policies
               </h1>
               <p className="text-lg text-slate">
                 How we handle your personal information, and the rules for using our site and taking part in our events.

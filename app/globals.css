@@ -77,8 +77,9 @@
     @apply border-border;
   }
 
+  /* Smooth scrolling comes from Lenis (components/smooth-scroll.tsx), which
+     also reads this padding so #anchor targets clear the 64px navbar. */
   html {
-    scroll-behavior: smooth;
     scroll-padding-top: 5rem;
   }
 
@@ -159,10 +160,7 @@
   }
 
   /* Section header pattern used across the site:
-     .eyebrow (small label) -> .section-heading (h2) -> .section-copy (lede). */
-  .eyebrow {
-    @apply text-sm font-medium text-brand-blue-700;
-  }
+     .section-heading (h2 that names the section) -> .section-copy (lede). */
 
   .section-heading {
     @apply text-balance text-3xl font-semibold leading-[1.15] text-ink md:text-4xl;
@@ -246,6 +244,44 @@
 ::selection {
   background: hsl(var(--brand-blue-200));
   color: hsl(var(--ink));
+}
+
+/* Scrollbars: a slim, rounded thumb from the neutral ramp on a clear track,
+   for the page and every inner scroll area (modals, menus, long lists).
+   Chrome and Safari get the ::-webkit-scrollbar rules; Firefox, which has no
+   such pseudo-elements, gets the standard properties (it has no thumb hover
+   state, so the thumb stays one shade there). The standard ones are
+   gated because Chrome 121+ ignores ::-webkit-scrollbar once they are set. */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 9999px;
+  background-color: hsl(var(--stone) / 0.55);
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: hsl(var(--steel));
+}
+
+::-webkit-scrollbar-thumb:active {
+  background-color: hsl(var(--slate));
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--stone) / 0.55) transparent;
+  }
 }
 
 /* Horizontal card scrollers (e.g. the mobile gallery) are swiped, not dragged

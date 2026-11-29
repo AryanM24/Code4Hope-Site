@@ -2,8 +2,6 @@ import type React from "react";
 import { cn } from "@/lib/utils";
 
 interface SectionHeaderProps {
-  /** Short label above the heading, e.g. "Events". */
-  eyebrow: string;
   title: React.ReactNode;
   description?: React.ReactNode;
   /** Optional link or button shown on the right on wide screens. */
@@ -13,10 +11,11 @@ interface SectionHeaderProps {
   className?: string;
 }
 
-// The one header pattern every homepage section uses: eyebrow, h2, lede,
+// The one header pattern every homepage section uses: an h2 that names the
+// section, an optional lede,
 // left-aligned on the container's text line, with an optional action that
 // sits on the trailing edge and lines up with the bottom of the text.
-export function SectionHeader({ eyebrow, title, description, action, id, className }: SectionHeaderProps) {
+export function SectionHeader({ title, description, action, id, className }: SectionHeaderProps) {
   return (
     <div
       className={cn(
@@ -25,8 +24,7 @@ export function SectionHeader({ eyebrow, title, description, action, id, classNa
       )}
     >
       <div className="max-w-2xl">
-        <p className="eyebrow">{eyebrow}</p>
-        <h2 id={id} className="section-heading mt-3">
+        <h2 id={id} className="section-heading">
           {title}
         </h2>
         {description ? <p className="section-copy mt-4">{description}</p> : null}
