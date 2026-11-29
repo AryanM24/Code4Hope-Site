@@ -23,7 +23,7 @@ const groups: Group[] = [
   {
     id: "executive-board",
     name: "Executive board",
-    summary: "The 2024–2025 board sets direction for Code4Hope and leads outreach, marketing, events and community.",
+    summary: "The executive board sets direction for Code4Hope and leads outreach, marketing, events and community.",
     members: [
       {
         name: "Aryan Mittal",

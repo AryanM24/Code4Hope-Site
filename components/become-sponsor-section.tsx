@@ -13,7 +13,7 @@ export function BecomeSponsorSection() {
         How to become a sponsor
       </h2>
       <p className="section-copy mx-auto mt-4 max-w-xl">
-        The sponsorship packet for the 2024–2025 season has the details. Questions can go to{" "}
+        Our sponsorship packet has the details. Questions can go to{" "}
         <a href="mailto:events@code4hope.net" className="font-medium text-ink underline underline-offset-4">
           events@code4hope.net
         </a>
