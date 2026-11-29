@@ -74,19 +74,19 @@ const groups: Group[] = [
     ],
   },
   {
-    id: "operations",
-    name: "Operations team",
-    summary: "Builds and runs the technical infrastructure behind our events.",
+    id: "chapters",
+    name: "Chapter leads",
+    summary: "Run Code4Hope chapters outside New Jersey, where our founder leads the original chapter.",
     members: [
       {
         name: "Malay Patel",
-        title: "Operations Director",
+        title: "India Chapter Lead",
         image: "/team/malay-patel.png",
         linkedin: "https://www.linkedin.com/in/malay-patel-dev/",
       },
       {
         name: "Gong Ming",
-        title: "Operations Director",
+        title: "Singapore Chapter Lead",
         image: "/team/gong-ming.jpg",
       },
     ],
@@ -110,7 +110,7 @@ export default function TeamPage() {
         </h1>
         <p className="mx-auto max-w-2xl text-pretty text-lg text-slate">
           Code4Hope is planned and run by {totalMembers} student volunteers, organized into an executive board, an
-          outreach team and an operations team.
+          outreach team and chapter leads.
         </p>
       </header>
 

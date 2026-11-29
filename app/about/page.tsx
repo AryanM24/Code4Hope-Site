@@ -99,7 +99,7 @@ const tabs: Tab[] = [
       <>
         <p>
           Code4Hope is run entirely by student volunteers. The team is split three ways: an executive board that
-          leads each area, an outreach team, and an operations team that looks after the technical side.
+          leads each area, an outreach team, and chapter leads who run Code4Hope in New Jersey, India and Singapore.
         </p>
         <p>
           We are fiscally sponsored by {ORG.fiscalSponsor}.
