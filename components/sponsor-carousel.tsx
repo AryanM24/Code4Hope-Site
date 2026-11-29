@@ -13,22 +13,24 @@ const SponsorCarousel = () => {
 
   const renderSet = (copy: boolean) =>
     sponsors.map((sponsor) => (
-      <li key={`${copy ? "copy-" : ""}${sponsor.name}`} className="shrink-0 px-2">
+      <li key={`${copy ? "copy-" : ""}${sponsor.name}`} className="shrink-0 px-3">
         <a
           href={sponsor.devpostLink}
           target="_blank"
           rel="noopener noreferrer"
           tabIndex={copy ? -1 : undefined}
-          className="flex h-20 w-40 items-center justify-center rounded-xl border border-hairline bg-canvas px-5 py-4 transition-colors duration-150 hover:border-stone md:w-44"
+          className="flex h-24 w-48 items-center justify-center px-4 opacity-80 transition-opacity duration-150 hover:opacity-100 focus-visible:opacity-100 md:h-28 md:w-56"
         >
           <Image
-            src={sponsor.logo}
-            unoptimized={isRemoteImage(sponsor.logo)}
+            src={sponsor.featuredLogo ?? sponsor.logo}
+            unoptimized={isRemoteImage(sponsor.featuredLogo ?? sponsor.logo)}
             alt={copy ? "" : sponsor.name}
             width={200}
             height={100}
-            className={`max-h-12 w-auto object-contain ${sponsor.invertColors ? "invert" : ""} ${
-              sponsor.name === "YRI Fellowship" ? "scale-125" : ""
+            // multiply drops the white boxes baked into JPG/PNG logos so each
+            // one floats on the page background.
+            className={`max-h-14 w-auto max-w-full object-contain mix-blend-multiply md:max-h-16 ${
+              sponsor.invertColors ? "invert" : ""
             }`}
           />
         </a>
