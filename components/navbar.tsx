@@ -1,11 +1,9 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react"
-import { createPortal } from "react-dom"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { motion, AnimatePresence } from "framer-motion"
-import { Button } from "@/components/ui/button"
+import { Button } from "@/components/button-client"
 import { Menu, X } from "lucide-react"
 import Image from "next/image"
 
@@ -21,18 +19,11 @@ const navLinks = [
   { name: "Blog", href: "https://blogs.code4hope.net/" },
 ]
 
-const EASE = [0.22, 1, 0.36, 1] as const
-
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const [mounted, setMounted] = useState(false)
   const pathname = usePathname()
   const closeButtonRef = useRef<HTMLButtonElement>(null)
   const toggleButtonRef = useRef<HTMLButtonElement>(null)
-
-  useEffect(() => {
-    setMounted(true)
-  }, [])
 
   // Close the menu whenever the route changes.
   useEffect(() => {
@@ -63,136 +54,129 @@ export default function Navbar() {
     pathname === href || (href !== "/" && !href.startsWith("http") && pathname?.startsWith(href))
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-hairline bg-canvas/90 backdrop-blur-md supports-[backdrop-filter]:bg-canvas/80">
-      <div className="container mx-auto px-4 md:px-6">
-        <div className="flex h-16 items-center justify-between gap-6">
-          <Link href="/" className="flex shrink-0 items-center rounded-md" aria-label="Code4Hope home">
-            <Image
-              src="/c4h_logo1.png"
-              alt="Code4Hope"
-              width={404}
-              height={74}
-              className="h-6 w-auto md:h-7"
-              priority
-            />
-          </Link>
+    <>
+      <header className="sticky top-0 z-40 w-full border-b border-hairline bg-canvas/90 backdrop-blur-md supports-[backdrop-filter]:bg-canvas/80">
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="flex h-16 items-center justify-between gap-6">
+            <Link href="/" className="flex shrink-0 items-center rounded-md" aria-label="Code4Hope home">
+              <Image
+                src="/c4h_logo1.png"
+                alt="Code4Hope"
+                // Intrinsic size at the largest rendered height (28px), so the
+                // optimizer serves a ~150px-wide file instead of an 800px one.
+                width={153}
+                height={28}
+                className="h-6 w-auto md:h-7"
+                loading="eager"
+              />
+            </Link>
 
-          {/* Desktop navigation. Links carry their own 12px padding so the
-              hover surface is comfortable; the row is pulled in by the same
-              amount so the last item still ends on the container edge. */}
-          <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+            {/* Desktop navigation. Links carry their own 12px padding so the
+                hover surface is comfortable; the row is pulled in by the same
+                amount so the last item still ends on the container edge. */}
+            <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+              {navLinks.map((link) => {
+                const active = isActive(link.href)
+                return (
+                  <Link
+                    key={link.name}
+                    href={link.href}
+                    aria-current={active ? "page" : undefined}
+                    className={`rounded-full px-3 py-2 text-sm font-medium transition-colors duration-150 ${
+                      active ? "bg-surface text-ink" : "text-slate hover:bg-surface hover:text-ink"
+                    }`}
+                  >
+                    {link.name}
+                  </Link>
+                )
+              })}
+              <Button asChild size="sm" className="ml-3">
+                <a href={DONATE_URL}>Donate</a>
+              </Button>
+            </nav>
+
+            <button
+              ref={toggleButtonRef}
+              type="button"
+              onClick={() => setIsMenuOpen((open) => !open)}
+              className="-mr-2 grid h-11 w-11 place-items-center rounded-full text-ink transition-colors hover:bg-surface lg:hidden"
+              aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={isMenuOpen}
+              aria-controls="mobile-menu"
+            >
+              <Menu className="h-5 w-5" strokeWidth={1.75} />
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Mobile menu. Rendered beside the header rather than inside it: the
+          header's backdrop-filter would otherwise trap these fixed layers inside
+          its 64px box. It stays mounted and slides with a CSS transition, so
+          the close animation plays without a motion library; `inert` and
+          `invisible` keep it out of the tab order and away from clicks while
+          it is closed. */}
+      <div
+        className={`fixed inset-0 z-[60] bg-black/40 transition-opacity ease-smooth-out lg:hidden ${
+          isMenuOpen ? "opacity-100 duration-[250ms]" : "pointer-events-none opacity-0 duration-150"
+        }`}
+        onClick={() => setIsMenuOpen(false)}
+        aria-hidden="true"
+      />
+
+      <div
+        id="mobile-menu"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menu"
+        inert={!isMenuOpen}
+        data-lenis-prevent
+        className={`fixed right-0 top-0 z-[61] flex h-full w-[85%] max-w-xs flex-col bg-canvas shadow-modal transition-[transform,visibility] ease-smooth-out lg:hidden ${
+          isMenuOpen ? "visible translate-x-0 duration-300" : "invisible translate-x-full duration-200"
+        }`}
+      >
+        <div className="flex h-16 items-center justify-end border-b border-hairline px-4">
+          <button
+            ref={closeButtonRef}
+            type="button"
+            onClick={() => setIsMenuOpen(false)}
+            className="-mr-2 grid h-11 w-11 place-items-center rounded-full text-ink transition-colors hover:bg-surface"
+            aria-label="Close menu"
+          >
+            <X className="h-5 w-5" strokeWidth={1.75} />
+          </button>
+        </div>
+
+        <nav aria-label="Main" className="flex-1 overflow-y-auto p-2">
+          <ul className="flex flex-col gap-1">
             {navLinks.map((link) => {
               const active = isActive(link.href)
               return (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  aria-current={active ? "page" : undefined}
-                  className={`rounded-full px-3 py-2 text-sm font-medium transition-colors duration-150 ${
-                    active ? "bg-surface text-ink" : "text-slate hover:bg-surface hover:text-ink"
-                  }`}
-                >
-                  {link.name}
-                </Link>
+                <li key={link.name}>
+                  <Link
+                    href={link.href}
+                    onClick={() => setIsMenuOpen(false)}
+                    aria-current={active ? "page" : undefined}
+                    className={`flex h-11 items-center rounded-xl px-3 text-base font-medium transition-colors duration-150 ${
+                      active ? "bg-surface text-ink" : "text-charcoal hover:bg-surface hover:text-ink"
+                    }`}
+                  >
+                    {link.name}
+                  </Link>
+                </li>
               )
             })}
-            <Button asChild size="sm" className="ml-3">
-              <a href={DONATE_URL}>Donate</a>
-            </Button>
-          </nav>
+          </ul>
+        </nav>
 
-          <button
-            ref={toggleButtonRef}
-            type="button"
-            onClick={() => setIsMenuOpen((open) => !open)}
-            className="-mr-2 grid h-11 w-11 place-items-center rounded-full text-ink transition-colors hover:bg-surface lg:hidden"
-            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={isMenuOpen}
-            aria-controls="mobile-menu"
-          >
-            <Menu className="h-5 w-5" strokeWidth={1.75} />
-          </button>
+        <div className="border-t border-hairline p-4">
+          <Button asChild className="w-full">
+            <a href={DONATE_URL} onClick={() => setIsMenuOpen(false)}>
+              Donate
+            </a>
+          </Button>
         </div>
       </div>
-
-      {/* Mobile menu. AnimatePresence stays mounted inside the portal so the
-          close animation actually plays. */}
-      {mounted &&
-        createPortal(
-          <AnimatePresence>
-            {isMenuOpen && (
-              <>
-                <motion.div
-                  key="backdrop"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0, transition: { duration: 0.15 } }}
-                  transition={{ duration: 0.25, ease: EASE }}
-                  className="fixed inset-0 z-[60] bg-black/40 lg:hidden"
-                  onClick={() => setIsMenuOpen(false)}
-                  aria-hidden="true"
-                />
-
-                <motion.div
-                  key="panel"
-                  id="mobile-menu"
-                  role="dialog"
-                  aria-modal="true"
-                  aria-label="Menu"
-                  initial={{ x: "100%" }}
-                  animate={{ x: 0 }}
-                  exit={{ x: "100%", transition: { duration: 0.2, ease: EASE } }}
-                  transition={{ duration: 0.3, ease: EASE }}
-                  data-lenis-prevent
-                  className="fixed right-0 top-0 z-[61] flex h-full w-[85%] max-w-xs flex-col bg-canvas shadow-modal lg:hidden"
-                >
-                  <div className="flex h-16 items-center justify-end border-b border-hairline px-4">
-                    <button
-                      ref={closeButtonRef}
-                      type="button"
-                      onClick={() => setIsMenuOpen(false)}
-                      className="-mr-2 grid h-11 w-11 place-items-center rounded-full text-ink transition-colors hover:bg-surface"
-                      aria-label="Close menu"
-                    >
-                      <X className="h-5 w-5" strokeWidth={1.75} />
-                    </button>
-                  </div>
-
-                  <nav aria-label="Main" className="flex-1 overflow-y-auto p-2">
-                    <ul className="flex flex-col gap-1">
-                      {navLinks.map((link) => {
-                        const active = isActive(link.href)
-                        return (
-                          <li key={link.name}>
-                            <Link
-                              href={link.href}
-                              onClick={() => setIsMenuOpen(false)}
-                              aria-current={active ? "page" : undefined}
-                              className={`flex h-11 items-center rounded-xl px-3 text-base font-medium transition-colors duration-150 ${
-                                active ? "bg-surface text-ink" : "text-charcoal hover:bg-surface hover:text-ink"
-                              }`}
-                            >
-                              {link.name}
-                            </Link>
-                          </li>
-                        )
-                      })}
-                    </ul>
-                  </nav>
-
-                  <div className="border-t border-hairline p-4">
-                    <Button asChild className="w-full">
-                      <a href={DONATE_URL} onClick={() => setIsMenuOpen(false)}>
-                        Donate
-                      </a>
-                    </Button>
-                  </div>
-                </motion.div>
-              </>
-            )}
-          </AnimatePresence>,
-          document.body
-        )}
-    </header>
+    </>
   )
 }

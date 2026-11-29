@@ -295,6 +295,90 @@
   display: none;
 }
 
+/* Scroll reveal: one short fade-and-rise as a block scrolls into view.
+   Pure CSS, driven by the scroll position, so it needs no JavaScript and the
+   content is in the server HTML at full opacity. Browsers without scroll-driven
+   animations, and visitors who ask for reduced motion, just see the content.
+   The effect finishes within the first 120px of the block entering the screen,
+   so anything already on screen at load is fully shown. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0px entry 120px;
+    }
+  }
+}
+
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Overlays (event and policy dialogs, the gallery lightbox): the backdrop
+   fades, the panel fades and rises from 0.96 scale. Exits are quicker than
+   entrances. */
+@keyframes overlay-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes overlay-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+}
+
+@keyframes dialog-out {
+  to {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+}
+
+.overlay-enter {
+  animation: overlay-in var(--duration-fast) var(--ease-smooth-out) both;
+}
+
+.overlay-exit {
+  animation: overlay-out var(--duration-quick) var(--ease-smooth-out) both;
+}
+
+.dialog-enter {
+  animation: dialog-in var(--duration-fast) var(--ease-smooth-out) both;
+}
+
+.dialog-exit {
+  animation: dialog-out var(--duration-quick) var(--ease-smooth-out) both;
+}
+
+/* Content swap inside the About tabs: the new panel fades and rises 4px. */
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+.panel-enter {
+  animation: panel-in var(--duration-fast) var(--ease-smooth-out) both;
+}
+
 /* Respect the OS "reduce motion" setting everywhere: no smooth scrolling,
    no looping marquees, transitions effectively instant. */
 @media (prefers-reduced-motion: reduce) {

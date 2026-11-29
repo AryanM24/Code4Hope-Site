@@ -4,7 +4,7 @@ import "@/app/globals.css"
 import { DM_Sans } from "next/font/google"
 import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
-import LoadingProvider from "@/components/loading-provider"
+import SmoothScroll from "@/components/smooth-scroll"
 import { OG_IMAGE, SITE_URL, eventsJsonLd, organizationJsonLd, websiteJsonLd } from "@/lib/seo"
 
 const dmSans = DM_Sans({
@@ -113,13 +113,12 @@ export default function RootLayout({
         />
       </head>
       <body className={`${dmSans.className} ${dmSans.variable} min-h-screen flex flex-col dynamic-bg`}>
-        <LoadingProvider>
-          <Navbar />
-          <main className="flex-grow">
-            {children}
-          </main>
-          <Footer />
-        </LoadingProvider>
+        <SmoothScroll />
+        <Navbar />
+        <main className="flex-grow">
+          {children}
+        </main>
+        <Footer />
       </body>
     </html>
   )

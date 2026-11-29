@@ -1,5 +1,3 @@
-"use client";
-
 import SponsorCarousel from "@/components/sponsor-carousel";
 
 import { HeroSection } from "@/components/home/HeroSection";

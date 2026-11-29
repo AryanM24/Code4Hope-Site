@@ -1,5 +1,3 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -7,7 +5,6 @@ import { Button } from "@/components/ui/button";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { SectionHeader } from "@/components/home/SectionHeader";
 import { galleryImages } from "@/lib/data/home-data";
-import { isRemoteImage } from "@/lib/utils";
 
 export function GallerySection() {
   return (
@@ -42,7 +39,6 @@ export function GallerySection() {
                     <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-surface outline outline-1 -outline-offset-1 outline-black/10">
                       <Image
                         src={image.src}
-                        unoptimized={isRemoteImage(image.src)}
                         alt=""
                         fill
                         sizes="(max-width: 640px) 78vw, (max-width: 1024px) 50vw, 25vw"

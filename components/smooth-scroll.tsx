@@ -2,11 +2,15 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import Lenis from "lenis";
+import type Lenis from "lenis";
 import "lenis/dist/lenis.css";
 
-// Site-wide smooth scrolling with Lenis. Mounted once from LoadingProvider.
+// Site-wide smooth scrolling with Lenis. Mounted once from the root layout.
 //
+// - Lenis is loaded with a dynamic import once the browser is idle after the
+//   first load, so it is not part of the initial JavaScript and never competes
+//   with the first paint. Until then the page scrolls natively.
+// - It drives itself from a single requestAnimationFrame loop (autoRaf).
 // - Off entirely when the visitor asks for reduced motion (and switches
 //   on/off live if that setting changes).
 // - Same-page #hash links glide to their target. Lenis reads the html
@@ -26,6 +30,8 @@ export default function SmoothScroll() {
   useEffect(() => {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let observer: MutationObserver | null = null;
+    let cancelled = false;
+    let loading = false;
 
     const syncWithBodyLock = () => {
       const lenis = lenisRef.current;
@@ -55,11 +61,16 @@ export default function SmoothScroll() {
     };
 
     const start = () => {
-      if (lenisRef.current) return;
-      lenisRef.current = new Lenis({ autoRaf: true, stopInertiaOnNavigate: true });
-      observer = new MutationObserver(syncWithBodyLock);
-      observer.observe(document.body, { attributes: true, attributeFilter: ["style"] });
-      syncWithBodyLock();
+      if (lenisRef.current || loading) return;
+      loading = true;
+      import("lenis").then(({ default: LenisClass }) => {
+        loading = false;
+        if (cancelled || reduceMotion.matches || lenisRef.current) return;
+        lenisRef.current = new LenisClass({ autoRaf: true, stopInertiaOnNavigate: true });
+        observer = new MutationObserver(syncWithBodyLock);
+        observer.observe(document.body, { attributes: true, attributeFilter: ["style"] });
+        syncWithBodyLock();
+      });
     };
 
     const stop = () => {
@@ -71,12 +82,20 @@ export default function SmoothScroll() {
 
     const onPreferenceChange = () => (reduceMotion.matches ? stop() : start());
 
-    onPreferenceChange();
+    // Wait for the page to settle before pulling Lenis in.
+    const hasIdle = typeof window.requestIdleCallback === "function";
+    const idle = hasIdle
+      ? window.requestIdleCallback(onPreferenceChange, { timeout: 3000 })
+      : setTimeout(onPreferenceChange, 1500);
+
     reduceMotion.addEventListener("change", onPreferenceChange);
     // Capture phase, so this runs before React's handlers and Next's Link.
     document.addEventListener("click", onClick, true);
 
     return () => {
+      cancelled = true;
+      if (hasIdle) window.cancelIdleCallback(idle as number);
+      else clearTimeout(idle);
       reduceMotion.removeEventListener("change", onPreferenceChange);
       document.removeEventListener("click", onClick, true);
       stop();
