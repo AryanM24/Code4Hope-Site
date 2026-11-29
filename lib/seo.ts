@@ -20,6 +20,10 @@ export const ORG = {
   description:
     "Code4Hope is a student-run nonprofit organization that hosts hackathons throughout the year for high school students. Events are open to any experience level, and proceeds are donated to charitable organizations. Code4Hope is fiscally sponsored by The Hack Foundation (d.b.a. Hack Club), a 501(c)(3) nonprofit.",
   email: "events@code4hope.net",
+  /** Chapter applications go to the founder, not the events inbox. */
+  chapterEmail: "aryan.mittal@code4hope.net",
+  /** Built from docs/chapter-guide.html by docs/render-chapter-guide.mjs. */
+  chapterGuideUrl: "/chapter-guide.pdf",
   /** From the timeline on /about: "August 2024 - Code4Hope Founded". */
   foundingDate: "2024-08",
   founder: "Aryan Mittal",

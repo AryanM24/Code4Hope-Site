@@ -27,7 +27,7 @@ There was no ImpactX'26. The series went from ImpactX'25 (December 2025) to Impa
 ## How to get involved
 
 - **Compete:** high school students can join the Discord and watch the [Events page](https://code4hope.net/events). Recent events allowed solo entrants or teams of up to 4.
-- **Start a chapter:** students anywhere can start a local or national Code4Hope chapter. Current chapters: New Jersey (led by founder Aryan Mittal), India (Malay Patel) and Singapore (Gong Ming). See the [Chapters page](https://code4hope.net/chapters) or email events@code4hope.net.
+- **Start a chapter:** students anywhere can start a local or national Code4Hope chapter. Current chapters: New Jersey (led by founder Aryan Mittal), India (Malay Patel) and Singapore (Gong Ming). To apply, email aryan.mittal@code4hope.net with the subject "Code4Hope chapter application – <city or country>". Requirements and the full process are in the [chapter guide (PDF)](https://code4hope.net/chapter-guide.pdf) and on the [Chapters page](https://code4hope.net/chapters).
 - **Sponsor, judge, or mentor:** email events@code4hope.net. Sponsors fund prizes, awards, and workshops.
 - **Donate:** donations go through the fiscal sponsor, Hack Club, at the HCB link above.
 
@@ -38,6 +38,7 @@ There was no ImpactX'26. The series went from ImpactX'25 (December 2025) to Impa
 - [Events](https://code4hope.net/events): every hackathon with dates, prizes, sponsors, judges, and FAQs.
 - [Team](https://code4hope.net/team): the student executive board, directors and chapter leads.
 - [Chapters](https://code4hope.net/chapters): current chapters and how to start one.
+- [Chapter guide (PDF)](https://code4hope.net/chapter-guide.pdf): how to start a chapter, what chapters are expected to do, and how to apply.
 - [Sponsors](https://code4hope.net/sponsors): current sponsors and how to become one.
 - [Gallery](https://code4hope.net/gallery): photos from hackathons and workshops.
 - [Privacy Policy](https://code4hope.net/legal)
