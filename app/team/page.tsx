@@ -1,276 +1,226 @@
-"use client";
+"use client"
 
-import { TeamMemberCard } from "@/components/team-member-card"
-import { JoinSection } from "@/components/join-section"
-import { ScrollReveal } from "@/components/scroll-reveal"
-import { motion } from "framer-motion";
+import { MotionConfig, motion } from "framer-motion"
+import { ArrowRight } from "lucide-react"
+import { TeamMemberCard, type TeamMemberCardProps } from "@/components/team-member-card"
+import { Button } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
+
+const EASE = [0.22, 1, 0.36, 1] as const
+
+type Member = Pick<TeamMemberCardProps, "name" | "title" | "image" | "linkedin">
+
+type Group = {
+  id: string
+  name: string
+  summary: string
+  note?: string
+  members: Member[]
+}
+
+// Only names, roles, photos and public LinkedIn profiles are shown here. Do not add
+// personal emails, phone numbers, schools, ages or personal social accounts.
+const groups: Group[] = [
+  {
+    id: "executive-board",
+    name: "Executive board",
+    summary: "Sets direction for Code4Hope and leads outreach, marketing, events and community.",
+    note: "2024-2025 executive board",
+    members: [
+      {
+        name: "Aryan Mittal",
+        title: "Founder & Executive Director",
+        image: "https://docs.code4hope.net/img/team-1.jpg",
+        linkedin: "https://www.linkedin.com/in/aryan-mittal11/",
+      },
+      {
+        name: "Krish Tated",
+        title: "Executive Director of Outreach",
+        image: "https://docs.code4hope.net/img/team-2.jpg",
+        linkedin: "https://www.linkedin.com/in/krish-tated-388198293/",
+      },
+      {
+        name: "Maira Batra",
+        title: "Executive Director of Marketing",
+        image: "https://docs.code4hope.net/img/team-3.jpg",
+        linkedin: "https://www.linkedin.com/in/maira-batra-054746352/",
+      },
+      {
+        name: "Ranya Chaudhary",
+        title: "Executive Event Director",
+        image: "/team1.jpeg",
+        linkedin: "https://www.linkedin.com/in/ranya-chaudhary-b41169375/",
+      },
+      {
+        name: "Sarvin Bhutani",
+        title: "Executive Director of Community",
+        image: "/exec_director_community.jpeg",
+      },
+    ],
+  },
+  {
+    id: "outreach",
+    name: "Outreach team",
+    summary: "Connects with students, educational institutions and charitable organizations.",
+    members: [
+      {
+        name: "Aryan Varshney",
+        title: "Outreach Director",
+        image: "https://myainak.org/wp-content/uploads/2024/08/aryan.png",
+      },
+      {
+        name: "Aakansha Sharma",
+        title: "Director of Outreach & Legal Operations",
+        image: "/team5.JPG",
+      },
+      {
+        name: "Madhav Kuruba",
+        title: "Outreach Director",
+        image: "/madhav.jpeg",
+      },
+      {
+        name: "Adit Mehta",
+        title: "Outreach Director",
+        image:
+          "https://media.licdn.com/dms/image/v2/D4E03AQGHm4JluculWw/profile-displayphoto-shrink_200_200/B4EZdCv9xgH0AY-/0/1749171559832?e=1759363200&v=beta&t=rHHHj46VejKr_VjRYpawpxT643gCx8D_GKmHulC4DQw",
+      },
+    ],
+  },
+  {
+    id: "operations",
+    name: "Operations team",
+    summary: "Builds and runs the technical infrastructure behind our events.",
+    members: [
+      {
+        name: "Malay Patel",
+        title: "Operations Director",
+        image: "https://avatars.githubusercontent.com/u/56907997?v=4",
+        linkedin: "https://www.linkedin.com/in/malay-patel-dev/",
+      },
+      {
+        name: "Gong Ming",
+        title: "Operations Director",
+        image: "https://avatars.githubusercontent.com/u/137864516?v=4",
+      },
+    ],
+  },
+]
+
+const totalMembers = groups.reduce((sum, group) => sum + group.members.length, 0)
+
+const focusRing =
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue-deep focus-visible:ring-offset-2"
+
+const reveal = {
+  initial: { opacity: 0, y: 12 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, amount: 0.15 },
+  transition: { duration: 0.4, ease: EASE },
+}
 
 export default function TeamPage() {
-  const executiveBoard = [
-    {
-      name: "Aryan Mittal",
-      title: "Founder & Executive Director",
-      image: "https://docs.code4hope.net/img/team-1.jpg",
-      socials: {
-        linkedin: "https://www.linkedin.com/in/aryan-mittal11/",
-        instagram: "#",
-        tiktok: "#"
-      }
-    },
-    {
-      name: "Krish Tated",
-      title: "Executive Director of Outreach",
-      image: "https://docs.code4hope.net/img/team-2.jpg",
-      socials: {
-        linkedin: "https://www.linkedin.com/in/krish-tated-388198293/",
-        instagram: "#",
-        tiktok: "#"
-      }
-    },
-    {
-      name: "Maira Batra",
-      title: "Executive Director of Marketing",
-      image: "https://docs.code4hope.net/img/team-3.jpg",
-      socials: {
-        linkedin: "https://www.linkedin.com/in/maira-batra-054746352/",
-        instagram: "#",
-        tiktok: "#"
-      }
-    },
-    {
-      name: "Ranya Chaudhary",
-      title: "Executive Event Director",
-      image: "/team1.jpeg",
-      socials: {
-        linkedin: "https://www.linkedin.com/in/ranya-chaudhary-b41169375/",
-        instagram: "#",
-        tiktok: "#"
-      }
-    },
-    {
-      name: "Sarvin Bhutani",
-      title: "Executive Director of Community",
-      image: "/exec_director_community.jpeg",
-      socials: {
-        linkedin: "#",
-        instagram: "#",
-        tiktok: "#"
-      }
-    },
-  ]
-
-  const generalTeam = [
-    {
-      name: "Aryan Varshney",
-      title: "Outreach Director",
-      image: "https://myainak.org/wp-content/uploads/2024/08/aryan.png",
-      socials: {
-        linkedin: "#",
-        instagram: "#",
-        tiktok: "#"
-      }
-    },
-    {
-      name: "Aakansha Sharma",
-      title: " Director of Outreach & Legal Operations",
-      image: "/team5.JPG",
-      socials: {
-        linkedin: "#",
-        instagram: "#",
-        tiktok: "#"
-      }
-    },
-    {
-      name: "Madhav Kuruba",
-      title: "Outreach Director",
-      image: "/madhav.jpeg",
-      socials: {
-        linkedin: "#",
-        instagram: "#",
-        tiktok: "#"
-      }
-    },
-    {
-      name: "Adit Mehta",
-      title: "Outreach Director",
-      image: "https://media.licdn.com/dms/image/v2/D4E03AQGHm4JluculWw/profile-displayphoto-shrink_200_200/B4EZdCv9xgH0AY-/0/1749171559832?e=1759363200&v=beta&t=rHHHj46VejKr_VjRYpawpxT643gCx8D_GKmHulC4DQw",
-      socials: {
-        linkedin: "#",
-        instagram: "#",
-        tiktok: "#"
-      }
-    }
-  ]
-
-  const operationsTeam = [
-    {
-      name: "Malay Patel",
-      title: "Operations Director",
-      image: "https://avatars.githubusercontent.com/u/56907997?v=4",
-      socials: {
-        linkedin: "https://www.linkedin.com/in/malay-patel-dev/",
-        instagram: "https://instagram.com/malayyy.p",
-        tiktok: "#",
-      }
-    },
-    {
-      name: "Gong Ming",
-      title: "Operations Director",
-      image: "https://avatars.githubusercontent.com/u/137864516?v=4",
-      socials: {
-        linkedin: "#",
-        instagram: "#",
-        tiktok: "#"
-      }
-    }
-  ]
-
-
-  // Animation variants
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.05
-      }
-    }
-  }
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.4
-      }
-    }
-  }
-
-  const headingVariants = {
-    hidden: { opacity: 0, y: -20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.6
-      }
-    }
-  }
-
-  // Common layout for all team sections - switching from grid to flex for better centering
-  const teamLayoutClass = "flex flex-wrap justify-center gap-4 sm:gap-6";
-
   return (
-    <div className="flex flex-col min-h-screen">
-      <main className="flex-grow">
-        {/* Parallax Hero Section */}
-        <section className="py-20 md:py-24">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="max-w-3xl mx-auto text-center mb-8"
+    <MotionConfig reducedMotion="user">
+      <main className="flex min-h-screen flex-col">
+        {/* Page header */}
+        <motion.header
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, ease: EASE }}
+          className="container mx-auto px-4 pb-12 pt-20 text-center md:px-6 md:pb-16 md:pt-24"
+        >
+          <p className="mb-4 text-sm font-medium text-brand-blue-deep">Team</p>
+          <h1 className="mb-6 text-balance text-5xl font-semibold leading-[1.1] tracking-[-0.05em] text-ink md:text-6xl lg:text-[80px]">
+            Our team
+          </h1>
+          <p className="mx-auto max-w-2xl text-pretty text-lg text-slate">
+            Code4Hope is planned and run by {totalMembers} student volunteers, organized into an executive board, an
+            outreach team and an operations team.
+          </p>
+        </motion.header>
+
+        {/* Structure overview */}
+        <nav aria-label="Team groups" className="container mx-auto px-4 md:px-6">
+          <motion.ul
+            {...reveal}
+            className="mx-auto grid max-w-6xl gap-px overflow-hidden rounded-2xl border border-hairline bg-hairline md:grid-cols-3"
           >
-            <h1 className="text-5xl font-semibold leading-[1.1] tracking-[-0.05em] text-ink md:text-6xl lg:text-[80px] mb-6">Our Team</h1>
-            <p className="text-slate">
-            Meet the dedicated team behind Code4Hope! We are a group of passionate individuals committed to driving social change through technology and innovation.
-            </p>
-          </motion.div>
+            {groups.map((group) => (
+              <li key={group.id} className="bg-canvas">
+                <a
+                  href={`#${group.id}`}
+                  className={cn(
+                    "group flex h-full flex-col gap-2 p-5 transition-colors duration-150 hover:bg-surface md:p-6",
+                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-blue-deep",
+                  )}
+                >
+                  <span className="flex items-baseline justify-between gap-4">
+                    <span className="font-semibold text-ink">{group.name}</span>
+                    <span className="text-sm tabular-nums text-slate">
+                      {group.members.length} {group.members.length === 1 ? "person" : "people"}
+                    </span>
+                  </span>
+                  <span className="text-pretty text-sm leading-relaxed text-slate">{group.summary}</span>
+                </a>
+              </li>
+            ))}
+          </motion.ul>
+        </nav>
+
+        {/* Groups */}
+        <div className="container mx-auto px-4 py-16 md:px-6 md:py-20">
+          <div className="mx-auto flex max-w-6xl flex-col gap-16 md:gap-20">
+            {groups.map((group) => (
+              <section key={group.id} id={group.id} aria-labelledby={`${group.id}-heading`} className="scroll-mt-24">
+                <motion.div {...reveal} className="mb-6 flex flex-col gap-2 md:mb-8">
+                  {group.note && <p className="text-sm font-medium text-brand-blue-deep">{group.note}</p>}
+                  <h2 id={`${group.id}-heading`} className="text-3xl font-semibold tracking-tight text-ink">
+                    {group.name}
+                  </h2>
+                  <p className="max-w-2xl text-pretty text-slate">{group.summary}</p>
+                </motion.div>
+                <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:gap-6 lg:grid-cols-5">
+                  {group.members.map((member, index) => (
+                    <motion.li
+                      key={member.name}
+                      initial={{ opacity: 0, y: 12 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 0.2 }}
+                      transition={{ duration: 0.4, ease: EASE, delay: Math.min(index, 4) * 0.04 }}
+                    >
+                      <TeamMemberCard {...member} />
+                    </motion.li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
+        </div>
+
+        {/* Join */}
+        <section className="pb-20 md:pb-24">
+          <div className="container mx-auto px-4 md:px-6">
+            <motion.div
+              {...reveal}
+              className="mx-auto flex max-w-6xl flex-col gap-6 rounded-3xl bg-surface p-8 md:flex-row md:items-center md:justify-between md:p-12"
+            >
+              <div className="max-w-xl">
+                <h2 className="mb-3 text-3xl font-semibold tracking-tight text-ink">Join the team</h2>
+                <p className="text-pretty text-slate">
+                  We take applications from students who want to help run our hackathons. The application is on our
+                  docs site.
+                </p>
+              </div>
+              <Button asChild size="lg" className={cn("transition-[background-color,transform] active:scale-[0.96]", focusRing)}>
+                <a href="https://docs.code4hope.net/get-started/join" target="_blank" rel="noopener noreferrer">
+                  Apply to join
+                  <ArrowRight aria-hidden="true" />
+                </a>
+              </Button>
+            </motion.div>
+          </div>
         </section>
-        
-        <ScrollReveal>
-          <section className="py-6 md:py-8">
-            <div className="container mx-auto px-4">
-              <motion.div 
-                className="mb-8 text-center"
-                variants={headingVariants}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-              >
-                <h2 className="text-2xl font-bold text-ink mb-4">The Executive Board</h2>
-                <p className="text-slate">Our 2024-2025 Code4Hope Executive Board</p>
-              </motion.div>
-              <motion.div 
-                className={teamLayoutClass}
-                variants={containerVariants}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-              >
-                {executiveBoard.map((member, index) => (
-                  <motion.div key={member.name} variants={itemVariants} custom={index} className="w-[160px] sm:w-[180px] md:w-[200px]">
-                    <TeamMemberCard {...member} />
-                  </motion.div>
-                ))}
-              </motion.div>
-            </div>
-          </section>
-        </ScrollReveal>
-
-        <ScrollReveal>
-          <section className="py-8 md:py-12">
-            <div className="container mx-auto px-4">
-              <motion.div 
-                className="mb-8 text-center"
-                variants={headingVariants}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-              >
-                <h2 className="text-2xl font-bold text-ink mb-4">General Team</h2>
-                <p className="text-slate">Our dedicated event organizers and creative minds</p>
-              </motion.div>
-              <motion.div 
-                className={teamLayoutClass}
-                variants={containerVariants}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                transition={{ staggerChildren: 0.08 }}
-              >
-                {generalTeam.map((member, index) => (
-                  <motion.div key={member.name} variants={itemVariants} custom={index} className="w-[160px] sm:w-[180px] md:w-[200px]">
-                    <TeamMemberCard {...member} />
-                  </motion.div>
-                ))}
-              </motion.div>
-            </div>
-          </section>
-        </ScrollReveal>
-
-        <ScrollReveal>
-          <section className="py-8 md:py-12">
-            <div className="container mx-auto px-4">
-              <motion.div 
-                className="mb-8 text-center"
-                variants={headingVariants}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-              >
-                <h2 className="text-2xl font-bold text-ink mb-4">Operations Team</h2>
-                <p className="text-slate">The backbone of our technical infrastructure</p>
-              </motion.div>
-              <motion.div 
-                className={teamLayoutClass}
-                variants={containerVariants}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-              >
-                {operationsTeam.map((member, index) => (
-                  <motion.div key={member.name} variants={itemVariants} custom={index} className="w-[160px] sm:w-[180px] md:w-[200px]">
-                    <TeamMemberCard {...member} />
-                  </motion.div>
-                ))}
-              </motion.div>
-            </div>
-          </section>
-        </ScrollReveal>
       </main>
-    </div>
+    </MotionConfig>
   )
 }
