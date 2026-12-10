@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { events, formatEventDate, nextEvent, type EventLocation } from "@/lib/data/events-data"
 
 /**
  * Canonical site facts and schema.org structured data.
@@ -6,9 +7,6 @@ import type { Metadata } from "next"
  * This is the single source of truth for the organisation's public identity:
  * the metadata in app/layout.tsx, the per-route metadata, the sitemap and the
  * JSON-LD blocks all read from here, so there is one place to correct a fact.
- *
- * Keep this in sync with public/llms.txt and public/llms-full.txt, which carry
- * the same facts in prose for AI agents that do not parse JSON-LD.
  */
 
 export const SITE_URL = "https://code4hope.net"
@@ -32,10 +30,11 @@ export const ORG = {
   discordUrl: "https://discord.gg/hu8e25c6cy",
   sponsorshipPacketUrl: "https://docs.code4hope.net/img/sponsorship_prospectus.pdf",
   socials: [
-    "https://www.instagram.com/code4hope_/",
-    "https://x.com/code4hope_",
-    "https://www.tiktok.com/@code4hopeofficial",
-    "https://linkedin.com/company/code4hope",
+    { name: "Instagram", url: "https://www.instagram.com/code4hope_/" },
+    { name: "LinkedIn", url: "https://linkedin.com/company/code4hope" },
+    { name: "TikTok", url: "https://www.tiktok.com/@code4hopeofficial" },
+    { name: "X", url: "https://x.com/code4hope_" },
+    { name: "GitHub", url: "https://github.com/Code4Hope" },
   ],
 } as const
 
@@ -75,14 +74,14 @@ export const CHAPTERS = [
  * `new Date()`, which would tell crawlers every page changed on every deploy.
  */
 export const ROUTES = [
-  { path: "/", changeFrequency: "weekly", priority: 1.0, title: "Home", lastModified: "2026-11-29" },
-  { path: "/about", changeFrequency: "monthly", priority: 0.8, title: "About", lastModified: "2026-11-29" },
-  { path: "/events", changeFrequency: "weekly", priority: 0.9, title: "Events", lastModified: "2026-11-29" },
-  { path: "/team", changeFrequency: "monthly", priority: 0.7, title: "Team", lastModified: "2026-11-30" },
-  { path: "/chapters", changeFrequency: "monthly", priority: 0.7, title: "Chapters", lastModified: "2026-11-30" },
-  { path: "/gallery", changeFrequency: "monthly", priority: 0.6, title: "Gallery", lastModified: "2026-11-29" },
-  { path: "/sponsors", changeFrequency: "monthly", priority: 0.7, title: "Sponsors", lastModified: "2026-11-29" },
-  { path: "/legal", changeFrequency: "yearly", priority: 0.3, title: "Privacy Policy", lastModified: "2026-11-29" },
+  { path: "/", changeFrequency: "weekly", priority: 1.0, title: "Home", description: "overview, upcoming events, sponsors, photos.", lastModified: "2026-11-29" },
+  { path: "/about", changeFrequency: "monthly", priority: 0.8, title: "About", description: "mission and the founding timeline.", lastModified: "2026-11-29" },
+  { path: "/events", changeFrequency: "weekly", priority: 0.9, title: "Events", description: "every hackathon with dates, prizes, sponsors, judges, and FAQs.", lastModified: "2026-11-29" },
+  { path: "/team", changeFrequency: "monthly", priority: 0.7, title: "Team", description: "the student executive board, directors and chapter leads.", lastModified: "2026-11-30" },
+  { path: "/chapters", changeFrequency: "monthly", priority: 0.7, title: "Chapters", description: "current chapters and how to start one.", lastModified: "2026-11-30" },
+  { path: "/gallery", changeFrequency: "monthly", priority: 0.6, title: "Gallery", description: "photos from hackathons and workshops.", lastModified: "2026-11-29" },
+  { path: "/sponsors", changeFrequency: "monthly", priority: 0.7, title: "Sponsors", description: "current sponsors and how to become one.", lastModified: "2026-11-29" },
+  { path: "/legal", changeFrequency: "yearly", priority: 0.3, title: "Privacy Policy", description: "privacy policy, terms and code of conduct.", lastModified: "2026-11-29" },
 ] as const
 
 /** Default social preview image (1200x630). */
@@ -189,7 +188,7 @@ export const organizationJsonLd = {
     ...CHAPTERS.map((chapter) => chapter.area),
   ],
   subOrganization: CHAPTERS.map((chapter) => ({ "@id": `${SITE_URL}/chapters#${chapter.id}` })),
-  sameAs: [...ORG.socials],
+  sameAs: ORG.socials.map((social) => social.url),
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "General enquiries and event questions",
@@ -213,112 +212,6 @@ export const websiteJsonLd = {
   inLanguage: "en-US",
 }
 
-type EventLocation =
-  | { kind: "virtual" }
-  | { kind: "venue"; name: string; locality: string; region: string; country: string }
-
-/**
- * Summary of every Code4Hope hackathon, oldest first.
- *
- * Mirrors the detailed `events` array in app/events/page.tsx - keep both in
- * sync when an event is added. This compact form feeds the Event structured
- * data and the event history published for AI agents. Only facts shown on
- * the site belong here; leave a field out rather than guess.
- */
-export const EVENTS: readonly {
-  id: string
-  name: string
-  startDate: string
-  endDate: string
-  status: "Completed" | "Upcoming"
-  mode: string
-  locations: readonly EventLocation[]
-  /** Site-relative image paths, best first. */
-  images: readonly string[]
-  /** Registration fee in USD, only where the event page states one. */
-  registrationFeeUsd?: number
-  summary: string
-}[] = [
-  {
-    id: "impactx-24",
-    name: "ImpactX'24",
-    startDate: "2024-12-13",
-    endDate: "2024-12-15",
-    status: "Completed",
-    mode: "Virtual",
-    locations: [{ kind: "virtual" }],
-    images: ["/og-image.png"],
-    summary:
-      "Code4Hope's first hackathon: a virtual, worldwide event with over 130 participants and more than $25,000 in prizes. Students built projects addressing social issues across sustainability, education, and health and wellness.",
-  },
-  {
-    id: "c4h-2025",
-    name: "Code4Hope Hackathon 2025",
-    startDate: "2025-06-27",
-    endDate: "2025-07-10",
-    status: "Completed",
-    mode: "Hybrid: online round 1 (June 27-29, 2025), in-person finals (July 10, 2025) at the Microsoft office in Times Square, New York City",
-    locations: [
-      { kind: "virtual" },
-      {
-        kind: "venue",
-        name: "Microsoft office, Times Square",
-        locality: "New York",
-        region: "NY",
-        country: "US",
-      },
-    ],
-    images: ["/c4h25-cover.png", "/og-image.png"],
-    registrationFeeUsd: 5,
-    summary:
-      "A two-round hackathon modelled on entrepreneurship competitions. Each team solved a critical problem for a randomly assigned fictional company in one of four tracks: sustainability, health, education, or finance. Round 1 ran online; finalists pitched in person at the Microsoft office in Times Square, New York City.",
-  },
-  {
-    id: "divergent-c4h-2025",
-    name: "Divergent Teams and Code4Hope Hackathon 2025",
-    startDate: "2025-11-11",
-    endDate: "2025-11-11",
-    status: "Completed",
-    mode: "In person at Microsoft's Times Square office, New York City",
-    locations: [
-      {
-        kind: "venue",
-        name: "Microsoft office, Times Square",
-        locality: "New York",
-        region: "NY",
-        country: "US",
-      },
-    ],
-    images: ["/c4hxdivergent.png", "/og-image.png"],
-    summary:
-      "A one-day in-person hackathon co-hosted with Divergent Teams at Microsoft's Times Square office in New York City. Individuals and teams of up to four built projects in health and wellness, education, or sustainability and presented them to judges.",
-  },
-  {
-    id: "impactx-25",
-    name: "ImpactX'25",
-    startDate: "2025-12-05",
-    endDate: "2025-12-07",
-    status: "Completed",
-    mode: "Virtual",
-    locations: [{ kind: "virtual" }],
-    images: ["/impactx25-cover.png", "/og-image.png"],
-    summary:
-      "The second annual ImpactX: a global virtual hackathon with tracks in sustainability, education, and health and wellness.",
-  },
-  {
-    id: "impactx-27",
-    name: "ImpactX'27",
-    startDate: "2027-07-23",
-    endDate: "2027-07-25",
-    status: "Upcoming",
-    mode: "Virtual",
-    locations: [{ kind: "virtual" }],
-    images: ["/og-impactx27.png", "/impactx27-cover.png"],
-    summary:
-      "The third annual ImpactX: a fully virtual summer weekend hackathon open to high school students worldwide, with tracks in sustainability, education, and health and wellness. Prizes, judges, and registration to be announced.",
-  },
-]
-
 const eventUrl = (id: string) => `${SITE_URL}/events?event=${id}`
 
 function eventLocationJsonLd(location: EventLocation, id: string) {
@@ -337,6 +230,13 @@ function eventLocationJsonLd(location: EventLocation, id: string) {
   }
 }
 
+export function nextEventSentence() {
+  const next = nextEvent()
+  if (!next) return ""
+  const where = next.format === "Virtual" ? "online" : next.format === "Hybrid" ? "online and in person" : "in person"
+  return `Next up: ${next.name}, ${where}, ${formatEventDate(next.startDate, next.endDate, "long")}.`
+}
+
 /**
  * schema.org Event entries, one per hackathon.
  *
@@ -345,7 +245,7 @@ function eventLocationJsonLd(location: EventLocation, id: string) {
  * event that ran (or will run) as planned. Offers are only emitted where the
  * site states a price.
  */
-export const eventsJsonLd = EVENTS.map((event) => {
+export const eventsJsonLd = [...events].reverse().map((event) => {
   const hasVirtual = event.locations.some((l) => l.kind === "virtual")
   const hasVenue = event.locations.some((l) => l.kind === "venue")
   const locations = event.locations.map((l) => eventLocationJsonLd(l, event.id))
@@ -373,7 +273,7 @@ export const eventsJsonLd = EVENTS.map((event) => {
       url: SITE_URL,
     },
     url: eventUrl(event.id),
-    image: event.images.map((path) => `${SITE_URL}${path}`),
+    image: event.socialImages.map((path) => `${SITE_URL}${path}`),
     inLanguage: "en-US",
     isAccessibleForFree: event.registrationFeeUsd === undefined ? undefined : false,
     ...(event.registrationFeeUsd !== undefined && {

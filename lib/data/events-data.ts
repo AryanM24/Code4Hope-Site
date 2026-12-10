@@ -1,5 +1,6 @@
 import type { StaticImageData } from "next/image";
 
+import c4h2025Thumbnail from "@/public/c4h2025.png";
 import c4h2025 from "@/public/c4h25-cover.png";
 import c4hxdivergent from "@/public/c4hxdivergent.png";
 import impactx25Cover from "@/public/impactx25-cover.png";
@@ -8,23 +9,39 @@ import impactx27Cover from "@/public/impactx27-cover.png";
 // Every Code4Hope event shown on /events, newest first, plus the date helpers
 // the cards and the detail dialog share.
 
-// --- Types ---
+type IsoDate = `${number}-${number}-${number}`;
 type EventLink = { name: string; url: string; type: "primary" | "secondary" };
-type Round = { name: string; startDate: string; endDate: string };
+type Round = { name: string; startDate: IsoDate; endDate: IsoDate };
+export type EventLocation =
+  | { kind: "virtual" }
+  | { kind: "venue"; name: string; locality: string; region: string; country: string };
+
+const timesSquare: EventLocation = {
+  kind: "venue",
+  name: "Microsoft office, Times Square",
+  locality: "New York",
+  region: "NY",
+  country: "US",
+};
 
 export interface EventType {
-  id: string;
+  id: "impactx-27" | "impactx-25" | "divergent-c4h-2025" | "c4h-2025" | "impactx-24";
   name: string;
-  status: "Upcoming" | "Completed";
-  startDate?: string;
-  endDate?: string;
+  startDate: IsoDate;
+  endDate: IsoDate;
   rounds?: Round[];
   format: "Virtual" | "In person" | "Hybrid";
+  locations: EventLocation[];
   location?: string;
   participants?: string;
   tagline: string;
   cardDescription: string;
   logo: string | StaticImageData;
+  thumbnail?: string | StaticImageData;
+  socialImages: string[];
+  summary: string;
+  profile: string[];
+  registrationFeeUsd?: number;
   fullDescription: string;
   prizes: { tier: string; value: string }[];
   judges?: { name: string; title: string; image: string }[];
@@ -39,7 +56,16 @@ export const events: EventType[] = [
   {
     id: "impactx-27",
     name: "ImpactX'27",
-    status: "Upcoming",
+    locations: [{ kind: "virtual" }],
+    socialImages: ["/og-impactx27.png", "/impactx27-cover.png"],
+    summary:
+      "The third annual ImpactX: a fully virtual summer weekend hackathon open to high school students worldwide, with tracks in sustainability, education, and health and wellness. Prizes, judges, and registration to be announced.",
+    profile: [
+      "Third annual ImpactX",
+      "Tracks: sustainability, education, health and wellness, with more to be announced",
+      "Prize categories: 1st, 2nd and 3rd best overall hack, plus one prize per track",
+      "Prizes, judges, sponsors, and registration have not been announced yet. Announcements go out on Discord first.",
+    ],
     startDate: "2027-07-23",
     endDate: "2027-07-25",
     format: "Virtual",
@@ -77,7 +103,17 @@ export const events: EventType[] = [
   {
     id: "impactx-25",
     name: "ImpactX'25",
-    status: "Completed",
+    locations: [{ kind: "virtual" }],
+    thumbnail: "/impactx25-thumbnail.png",
+    socialImages: ["/impactx25-cover.png", "/og-image.png"],
+    summary:
+      "The second annual ImpactX: a global virtual hackathon with tracks in sustainability, education, and health and wellness.",
+    profile: [
+      "Second annual ImpactX",
+      "Prize categories: 1st, 2nd and 3rd best overall hack, plus Sustainability, Education, and Health and Wellness track prizes",
+      "Sponsor: AidSnap",
+      "Devpost: https://impactx2025.devpost.com/",
+    ],
     startDate: "2025-12-05",
     endDate: "2025-12-07",
     format: "Virtual",
@@ -120,7 +156,16 @@ export const events: EventType[] = [
   {
     id: "divergent-c4h-2025",
     name: "Divergent Teams and Code4Hope Hackathon 2025",
-    status: "Completed",
+    locations: [timesSquare],
+    socialImages: ["/c4hxdivergent.png", "/og-image.png"],
+    summary:
+      "A one-day in-person hackathon co-hosted with Divergent Teams at Microsoft's Times Square office in New York City. Individuals and teams of up to four built projects in health and wellness, education, or sustainability and presented them to judges.",
+    profile: [
+      "Co-hosted by Divergent Teams and Code4Hope",
+      "Categories: health and wellness, education, sustainability. Projects could be games, presentations, documents, or other formats.",
+      "Individuals or teams of up to 4. Breakfast and lunch were provided, directors and volunteers mentored throughout the day, and every team presented to judges.",
+      "Event site: https://divergentteams.org/newyork-hackathon/",
+    ],
     startDate: "2025-11-11",
     endDate: "2025-11-11",
     format: "In person",
@@ -162,7 +207,24 @@ export const events: EventType[] = [
   {
     id: "c4h-2025",
     name: "Code4Hope Hackathon 2025",
-    status: "Completed",
+    startDate: "2025-06-27",
+    endDate: "2025-07-10",
+    locations: [{ kind: "virtual" }, timesSquare],
+    thumbnail: c4h2025Thumbnail,
+    socialImages: ["/c4h25-cover.png", "/og-image.png"],
+    registrationFeeUsd: 5,
+    summary:
+      "A two-round hackathon modelled on entrepreneurship competitions. Each team solved a critical problem for a randomly assigned fictional company in one of four tracks: sustainability, health, education, or finance. Round 1 ran online; finalists pitched in person at the Microsoft office in Times Square, New York City.",
+    profile: [
+      "The top 12 teams from round 1 pitched live to judges at the finals.",
+      "Tracks: sustainability, health, education, finance",
+      "Eligibility: current high school students from any country",
+      "Registration: $5 fee, paid through the donation portal",
+      "Teams: individuals or up to 4 members",
+      "Sponsors: Art of Problem Solving (AoPS), Gradescout, Nord Security, Flatlogic, The Python Lab",
+      "Winners: 1st LingoBuddy, 2nd ClimaGrid, 3rd TheraBot",
+      "Devpost: https://impactx-code4hope.devpost.com/",
+    ],
     rounds: [
       { name: "Round 1 (Online)", startDate: "2025-06-27", endDate: "2025-06-29" },
       { name: "Round 2 (In-Person)", startDate: "2025-07-10", endDate: "2025-07-10" },
@@ -222,7 +284,16 @@ export const events: EventType[] = [
   {
     id: "impactx-24",
     name: "ImpactX'24",
-    status: "Completed",
+    locations: [{ kind: "virtual" }],
+    socialImages: ["/og-image.png"],
+    summary:
+      "Code4Hope's first hackathon: a virtual, worldwide event with over 130 participants and more than $25,000 in prizes. Students built projects addressing social issues across sustainability, education, and health and wellness.",
+    profile: [
+      "Code4Hope's first hackathon: 130+ participants, $25,000+ in prizes",
+      "Prize categories: top three overall, three track prizes, and a Public Choice Award voted on by participants",
+      "Winners: 1st Quare AI, 2nd CourseVerse, 3rd PayWell",
+      "Projects were submitted on Devpost: https://impactx-code4hope.devpost.com/",
+    ],
     startDate: "2024-12-13",
     endDate: "2024-12-15",
     format: "Virtual",
@@ -259,22 +330,76 @@ export const events: EventType[] = [
   },
 ];
 
-// --- Date helpers ---
-// Dates are stored as YYYY-MM-DD, so read and print them in UTC so a
-// viewer's timezone can't shift the day or month.
+export function formatMonthYear(iso: string) {
+  return new Date(iso).toLocaleString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
+}
+
 export function formatEventDate(start: string, end: string, month: "short" | "long" = "short") {
   const startDate = new Date(start);
   const endDate = new Date(end);
   const monthOf = (d: Date) => d.toLocaleString("en-US", { month, timeZone: "UTC" });
-  const year = endDate.getUTCFullYear();
+  const startYear = startDate.getUTCFullYear();
+  const endYear = endDate.getUTCFullYear();
 
   if (start === end) {
-    return `${monthOf(startDate)} ${startDate.getUTCDate()}, ${year}`;
+    return `${monthOf(startDate)} ${startDate.getUTCDate()}, ${endYear}`;
   }
-  if (monthOf(startDate) === monthOf(endDate)) {
-    return `${monthOf(startDate)} ${startDate.getUTCDate()}–${endDate.getUTCDate()}, ${year}`;
+  if (startYear !== endYear) {
+    return `${monthOf(startDate)} ${startDate.getUTCDate()}, ${startYear} – ${monthOf(endDate)} ${endDate.getUTCDate()}, ${endYear}`;
   }
-  return `${monthOf(startDate)} ${startDate.getUTCDate()} – ${monthOf(endDate)} ${endDate.getUTCDate()}, ${year}`;
+  if (startDate.getUTCMonth() === endDate.getUTCMonth()) {
+    return `${monthOf(startDate)} ${startDate.getUTCDate()}–${endDate.getUTCDate()}, ${endYear}`;
+  }
+  return `${monthOf(startDate)} ${startDate.getUTCDate()} – ${monthOf(endDate)} ${endDate.getUTCDate()}, ${endYear}`;
+}
+
+export function formatEventDates(event: EventType, month: "short" | "long" = "short") {
+  if (event.rounds) return event.rounds.map((round) => formatEventDate(round.startDate, round.endDate, month)).join(" and ");
+  return formatEventDate(event.startDate, event.endDate, month);
+}
+
+const today = () => new Date().toISOString().slice(0, 10);
+
+export function isUpcoming(event: EventType, on: string = today()) {
+  return event.endDate >= on;
+}
+
+export function validateEvents(list: readonly EventType[]) {
+  const problems: string[] = [];
+  const ids = new Set<string>();
+  for (const event of list) {
+    if (ids.has(event.id)) problems.push(`${event.id}: duplicate id`);
+    ids.add(event.id);
+    const dates = [event.startDate, event.endDate, ...(event.rounds ?? []).flatMap((r) => [r.startDate, r.endDate])];
+    for (const date of dates) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || new Date(`${date}T00:00:00Z`).toISOString().slice(0, 10) !== date) {
+        problems.push(`${event.id}: ${date} is not a real YYYY-MM-DD date`);
+      }
+    }
+    if (event.endDate < event.startDate) problems.push(`${event.id}: endDate is before startDate`);
+    for (const round of event.rounds ?? []) {
+      if (round.endDate < round.startDate) problems.push(`${event.id}: ${round.name} ends before it starts`);
+      if (round.startDate < event.startDate || round.endDate > event.endDate) {
+        problems.push(`${event.id}: ${round.name} falls outside ${event.startDate}..${event.endDate}`);
+      }
+    }
+    if (event.locations.length === 0) problems.push(`${event.id}: needs at least one location`);
+    if (event.socialImages.length === 0) problems.push(`${event.id}: needs at least one social image`);
+  }
+  for (let i = 1; i < list.length; i++) {
+    if (list[i].startDate > list[i - 1].startDate) problems.push(`${list[i].id}: events must be listed newest first`);
+  }
+  if (problems.length > 0) throw new Error(`Invalid events in lib/data/events-data.ts:\n- ${problems.join("\n- ")}`);
+}
+
+validateEvents(events);
+
+const upcomingEvents = () => events.filter((event) => isUpcoming(event));
+export const pastEvents = () => events.filter((event) => !isUpcoming(event));
+export const nextEvent = () => [...upcomingEvents()].sort((a, b) => a.startDate.localeCompare(b.startDate))[0];
+
+export function eventHref(event: EventType) {
+  return `/events?event=${event.id}`;
 }
 
 // Old links to the event before it moved to summer 2027 still resolve.

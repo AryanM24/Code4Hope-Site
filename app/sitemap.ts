@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next"
-import { EVENTS, ORG, ROUTES, SITE_URL } from "@/lib/seo"
+import { events } from "@/lib/data/events-data"
+import { ORG, ROUTES, SITE_URL } from "@/lib/seo"
 
 /**
  * lastModified comes from ROUTES in lib/seo.ts (bumped by hand when a page
@@ -7,7 +8,7 @@ import { EVENTS, ORG, ROUTES, SITE_URL } from "@/lib/seo"
  * page changed. The events page also lists its event artwork for image search.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const eventImages = [...new Set(EVENTS.flatMap((event) => event.images))].map(
+  const eventImages = [...new Set(events.flatMap((event) => event.socialImages))].map(
     (path) => `${SITE_URL}${path}`,
   )
 

@@ -1,8 +1,6 @@
 {
   "unreferencedPublicFiles": [
     { "path": "robots.txt", "reason": "Served at /robots.txt by convention" },
-    { "path": "llms.txt", "reason": "Served at /llms.txt by convention" },
-    { "path": "llms-full.txt", "reason": "Served at /llms-full.txt by convention" },
     { "path": "HighSchool_Data_Conversation.pdf", "reason": "Workshop slides once linked from the site and shared externally" },
     { "path": "Enhanced_Entrepreneurship_Presentation.pdf", "reason": "Workshop slides once linked from the site and shared externally" }
   ]

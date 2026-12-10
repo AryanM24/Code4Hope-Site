@@ -16,10 +16,7 @@ export function EventDates({ event, className = "" }: { event: EventType; classN
       </ul>
     );
   }
-  if (event.startDate && event.endDate) {
-    return <p className={className}>{formatEventDate(event.startDate, event.endDate)}</p>;
-  }
-  return null;
+  return <p className={className}>{formatEventDate(event.startDate, event.endDate)}</p>;
 }
 
 // Facts list used on cards and in the modal: when, how, where, how many.

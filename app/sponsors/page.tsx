@@ -4,13 +4,9 @@ import { Button } from "@/components/ui/button"
 import { ORG } from "@/lib/seo"
 import { sponsors } from "@/lib/data/sponsors"
 import { cn } from "@/lib/utils"
+import { capitalize, numberWord } from "@/lib/format"
 
 const SPONSORSHIP_PACKET = "https://docs.code4hope.net/img/sponsorship_prospectus.pdf"
-
-const NUMBER_WORDS = [
-  "Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten",
-  "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen", "Twenty",
-]
 
 const focusRing =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue-deep focus-visible:ring-offset-2"
@@ -18,7 +14,7 @@ const focusRing =
 export default function SponsorsPage() {
   const featured = sponsors.filter((sponsor) => sponsor.featured)
   const others = sponsors.filter((sponsor) => !sponsor.featured)
-  const count = NUMBER_WORDS[sponsors.length] ?? String(sponsors.length)
+  const count = capitalize(numberWord(sponsors.length))
 
   return (
     <main className="flex min-h-screen flex-col">

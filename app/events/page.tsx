@@ -7,7 +7,7 @@ import { EventFacts } from "@/components/events/event-facts";
 import { EventModal } from "@/components/events/event-modal";
 import { PastEventsFilter } from "@/components/events/past-events-filter";
 import { QueryParamButton } from "@/components/query-param-button";
-import { events, formatEventDate, type EventType } from "@/lib/data/events-data";
+import { events, formatEventDate, formatMonthYear, nextEvent, pastEvents, type EventType } from "@/lib/data/events-data";
 import { isRemoteImage } from "@/lib/remote-image";
 
 // The page is rendered on the server, so every card is in the HTML and the
@@ -44,11 +44,9 @@ function FeaturedEvent({ event }: { event: EventType }) {
             <h3 id={`${event.id}-title`} className="text-3xl font-semibold tracking-tight text-ink md:text-4xl">
               {event.name}
             </h3>
-            {event.startDate && event.endDate && (
-              <p className="text-xl text-ink tabular-nums md:text-2xl">
-                {formatEventDate(event.startDate, event.endDate, "long")}
-              </p>
-            )}
+            <p className="text-xl text-ink tabular-nums md:text-2xl">
+              {formatEventDate(event.startDate, event.endDate, "long")}
+            </p>
           </div>
 
           <p className="max-w-prose text-base leading-relaxed text-slate">{event.cardDescription}</p>
@@ -56,7 +54,7 @@ function FeaturedEvent({ event }: { event: EventType }) {
           <dl className="grid gap-4 border-t border-hairline pt-6 text-sm sm:grid-cols-3">
             <div>
               <dt className="text-slate">Format</dt>
-              <dd className="mt-1 text-ink">Fully virtual</dd>
+              <dd className="mt-1 text-ink">{event.format === "Virtual" ? "Fully virtual" : event.format}</dd>
             </div>
             <div>
               <dt className="text-slate">Who can join</dt>
@@ -126,8 +124,9 @@ function EventCard({ event }: { event: EventType }) {
 }
 
 export default function EventsPage() {
-  const upcomingEvent = events.find((e) => e.status === "Upcoming");
-  const pastEvents = events.filter((e) => e.status === "Completed");
+  const upcomingEvent = nextEvent();
+  const past = pastEvents();
+  const first = events[events.length - 1];
 
   return (
     <>
@@ -147,7 +146,8 @@ export default function EventsPage() {
                 Events
               </h1>
               <p className="text-lg text-slate">
-                Hackathons for high school students, from our first in December 2024 to the next one in July 2027.
+                Hackathons for high school students, from our first in {formatMonthYear(first.startDate)}
+                {upcomingEvent ? ` to the next one in ${formatMonthYear(upcomingEvent.startDate)}` : " to today"}.
               </p>
             </div>
           </section>
@@ -173,14 +173,14 @@ export default function EventsPage() {
               />
 
               <PastEventsFilter
-                events={pastEvents.map((event) => ({
+                events={past.map((event) => ({
                   id: event.id,
                   name: event.name,
                   searchText: [event.name, event.tagline, event.cardDescription, event.fullDescription]
                     .join(" ")
                     .toLowerCase(),
                 }))}
-                cards={Object.fromEntries(pastEvents.map((event) => [event.id, <EventCard key={event.id} event={event} />]))}
+                cards={Object.fromEntries(past.map((event) => [event.id, <EventCard key={event.id} event={event} />]))}
               />
             </div>
           </section>

@@ -5,7 +5,7 @@ import exceptions from "@/quality/exceptions.json"
 
 const root = path.resolve(__dirname, "..")
 const publicDir = path.join(root, "public")
-const sourceRoots = ["app", "components", "lib", "docs", "next.config.mjs", "public/llms.txt", "public/llms-full.txt"]
+const sourceRoots = ["app", "components", "lib", "docs", "next.config.mjs"]
 const sourceExtensions = /\.(tsx?|mjs|css|html|txt)$/
 
 function walk(dir: string): string[] {

@@ -2,7 +2,8 @@ import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { AboutTabs, type Tab } from "@/components/about-tabs"
 import { Button } from "@/components/ui/button"
-import { EVENTS, ORG } from "@/lib/seo"
+import { eventHref, events, formatEventDates, formatMonthYear, isUpcoming, pastEvents, type EventType } from "@/lib/data/events-data"
+import { ORG } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 
 const focusRing =
@@ -13,10 +14,11 @@ const textLink = cn(
   focusRing,
 )
 
-const completedEvents = EVENTS.filter((event) => event.status === "Completed").length
+const completedEvents = pastEvents().length
+const founded = formatMonthYear(ORG.foundingDate)
 
 const stats = [
-  { value: "August 2024", label: "Founded" },
+  { value: founded, label: "Founded" },
   { value: String(completedEvents), label: "Hackathons run so far" },
   { value: "130+", label: "Participants at ImpactX'24" },
   { value: "$25,000+", label: "In prizes at ImpactX'24" },
@@ -30,45 +32,56 @@ type Milestone = {
   href?: string
 }
 
+const eventById = (id: EventType["id"]) => {
+  const event = events.find((candidate) => candidate.id === id)
+  if (!event) throw new Error(`Unknown event id ${id} in app/about/page.tsx`)
+  return event
+}
+
+const eventMilestone = (id: EventType["id"], title: string, description: string): Milestone => {
+  const event = eventById(id)
+  const next = isUpcoming(event)
+  return {
+    date: formatEventDates(event, "long"),
+    title,
+    description,
+    next,
+    href: next ? eventHref(event) : undefined,
+  }
+}
+
 const milestones: Milestone[] = [
   {
-    date: "August 2024",
+    date: founded,
     title: "Code4Hope starts",
     description:
       "We picked the name, drew the logo and wrote down what we wanted to do. The Discord server opened the next month, and planning for a first hackathon began.",
   },
-  {
-    date: "December 13-15, 2024",
-    title: "ImpactX'24",
-    description:
-      "Our first hackathon, held online over a weekend. More than 130 students from around the world built projects on social issues, competing for over $25,000 in prizes from tech sponsors.",
-  },
-  {
-    date: "June 27 - July 10, 2025",
-    title: "Code4Hope Hackathon 2025",
-    description:
-      "Our first hybrid event, in two rounds. Each team was assigned a fictional company and a track: sustainability, health, education or finance. Round 1 ran online for three days, and the top 12 teams pitched live to judges at the finals at the Microsoft office in Times Square.",
-  },
-  {
-    date: "November 11, 2025",
-    title: "Divergent Teams x Code4Hope",
-    description:
-      "A one-day hackathon co-hosted with Divergent Teams at the Microsoft office in New York City. 125 students worked alone or in teams of up to four on health and wellness, education and sustainability.",
-  },
-  {
-    date: "December 5-7, 2025",
-    title: "ImpactX'25",
-    description:
-      "The second ImpactX, again a global virtual weekend, with tracks in sustainability, education, and health and wellness.",
-  },
-  {
-    date: "July 23-25, 2027",
-    title: "ImpactX'27",
-    description:
-      "The third ImpactX. Fully virtual and open to high school students anywhere, at any experience level. Prizes, judges and registration will be announced ahead of the event.",
-    next: true,
-    href: "/events?event=impactx-27",
-  },
+  eventMilestone(
+    "impactx-24",
+    "ImpactX'24",
+    "Our first hackathon, held online over a weekend. More than 130 students from around the world built projects on social issues, competing for over $25,000 in prizes from tech sponsors.",
+  ),
+  eventMilestone(
+    "c4h-2025",
+    "Code4Hope Hackathon 2025",
+    "Our first hybrid event, in two rounds. Each team was assigned a fictional company and a track: sustainability, health, education or finance. Round 1 ran online for three days, and the top 12 teams pitched live to judges at the finals at the Microsoft office in Times Square.",
+  ),
+  eventMilestone(
+    "divergent-c4h-2025",
+    "Divergent Teams x Code4Hope",
+    "A one-day hackathon co-hosted with Divergent Teams at the Microsoft office in New York City. 125 students worked alone or in teams of up to four on health and wellness, education and sustainability.",
+  ),
+  eventMilestone(
+    "impactx-25",
+    "ImpactX'25",
+    "The second ImpactX, again a global virtual weekend, with tracks in sustainability, education, and health and wellness.",
+  ),
+  eventMilestone(
+    "impactx-27",
+    "ImpactX'27",
+    "The third ImpactX. Fully virtual and open to high school students anywhere, at any experience level. Prizes, judges and registration will be announced ahead of the event.",
+  ),
 ]
 
 const tabs: Tab[] = [
@@ -157,7 +170,7 @@ export default function AboutPage() {
           About Code4Hope
         </h1>
         <p className="mx-auto max-w-2xl text-pretty text-lg text-slate">
-          A student-run nonprofit that has hosted hackathons for high school students since 2024, online and in
+          A student-run nonprofit that has hosted hackathons for high school students since {ORG.foundingDate.slice(0, 4)}, online and in
           New York City.
         </p>
       </header>
@@ -191,7 +204,7 @@ export default function AboutPage() {
                   Hackathons we&apos;ve run
                 </h2>
                 <p className="text-pretty text-slate">
-                  {completedEvents} hackathons since August 2024, from weekends online to finals at the Microsoft
+                  {completedEvents} hackathons since {founded}, from weekends online to finals at the Microsoft
                   office in Times Square.
                 </p>
               </div>

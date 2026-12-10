@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
+import { eventHref, formatEventDate, nextEvent } from "@/lib/data/events-data"
 
 export const metadata: Metadata = {
   title: "Page not found",
@@ -16,6 +17,7 @@ const LINKS = [
 ]
 
 export default function NotFound() {
+  const next = nextEvent()
   return (
     <section className="py-24 md:py-32">
       <div className="container mx-auto max-w-2xl px-4 text-center md:px-6">
@@ -23,16 +25,20 @@ export default function NotFound() {
           Page not found
         </h1>
         <p className="mb-8 text-slate">
-          The link may be old or mistyped. If you were looking for a hackathon, ImpactX&apos;27 runs
-          online July 23-25, 2027.
+          The link may be old or mistyped.
+          {next
+            ? ` If you were looking for a hackathon, ${next.name} runs ${next.format === "Virtual" ? "online" : "in person"} ${formatEventDate(next.startDate, next.endDate, "long")}.`
+            : null}
         </p>
         <div className="mb-10 flex flex-wrap justify-center gap-3">
           <Button asChild size="lg">
             <Link href="/">Go to the homepage</Link>
           </Button>
-          <Button asChild size="lg" variant="secondary">
-            <Link href="/events?event=impactx-27">See ImpactX&apos;27</Link>
-          </Button>
+          {next ? (
+            <Button asChild size="lg" variant="secondary">
+              <Link href={eventHref(next)}>See {next.name}</Link>
+            </Button>
+          ) : null}
         </div>
         <nav aria-label="Other pages" className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
           {LINKS.map((link) => (

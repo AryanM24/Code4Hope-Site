@@ -2,14 +2,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { upcomingEvents } from "@/lib/data/home-data";
+import { eventHref, formatEventDates, formatMonthYear, nextEvent, pastEvents } from "@/lib/data/events-data";
+import { numberWord } from "@/lib/format";
+import { ORG } from "@/lib/seo";
 
 // Server-rendered and visible in the HTML from the first paint: the hero is
 // the page's largest element, so it has no entrance animation to wait for.
 export function HeroSection() {
-  const nextEvent = [...upcomingEvents]
-    .filter((event) => !event.isOver)
-    .sort((a, b) => a.startDate.localeCompare(b.startDate))[0];
+  const next = nextEvent();
 
   return (
     <section
@@ -40,8 +40,8 @@ export function HeroSection() {
           </h1>
 
           <p className="mt-6 max-w-xl text-pretty text-lg leading-8 text-white/80">
-            Code4Hope is a student-run nonprofit. Since August 2024 we&apos;ve run four
-            hackathons, online and at the Microsoft office in Times Square. Events are open to
+            Code4Hope is a student-run nonprofit. Since {formatMonthYear(ORG.foundingDate)} we&apos;ve run{" "}
+            {numberWord(pastEvents().length)} hackathons, online and at the Microsoft office in Times Square. Events are open to
             any experience level, and proceeds go to charitable organizations.
           </p>
 
@@ -62,16 +62,16 @@ export function HeroSection() {
             </Button>
           </div>
 
-          {nextEvent ? (
+          {next ? (
             <p className="mt-6 text-sm text-white/75">
               <Link
-                href={nextEvent.link}
+                href={eventHref(next)}
                 className="group inline-flex items-center gap-2 rounded-sm transition-colors hover:text-white"
               >
                 <span className="h-1.5 w-1.5 rounded-full bg-brand-cyan" aria-hidden="true" />
                 <span>
-                  <span className="font-medium text-white">Next up:</span> {nextEvent.title},{" "}
-                  {nextEvent.date}
+                  <span className="font-medium text-white">Next up:</span> {next.name},{" "}
+                  {formatEventDates(next)}
                 </span>
                 <ArrowRight
                   className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"

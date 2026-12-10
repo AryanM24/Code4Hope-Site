@@ -5,7 +5,7 @@ import { DM_Sans } from "next/font/google"
 import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
 import SmoothScroll from "@/components/smooth-scroll"
-import { OG_IMAGE, SITE_URL, eventsJsonLd, organizationJsonLd, websiteJsonLd } from "@/lib/seo"
+import { OG_IMAGE, SITE_URL, eventsJsonLd, nextEventSentence, organizationJsonLd, websiteJsonLd } from "@/lib/seo"
 
 // DM Sans as one variable-weight file (~37KB woff2, Latin only) covers every
 // weight the site uses (400/500/600/700) in a single request; separate static
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     template: "%s | Code4Hope",
   },
   description:
-    "Student-run nonprofit running hackathons for high school students, fiscally sponsored by Hack Club, a 501(c)(3). Next up: ImpactX'27, online, July 23-25, 2027.",
+    `Student-run nonprofit running hackathons for high school students, fiscally sponsored by Hack Club, a 501(c)(3). ${nextEventSentence()}`.trim(),
   applicationName: "Code4Hope",
   keywords: [
     "Code4Hope",
@@ -62,7 +62,7 @@ export const metadata: Metadata = {
     siteName: "Code4Hope",
     title: "Code4Hope | Student-Run Nonprofit Hackathons for Charitable Causes",
     description:
-      "A student-run nonprofit hosting hackathons for high school students. Fiscally sponsored by The Hack Foundation (Hack Club), a 501(c)(3). Next up: ImpactX'27, online, July 23-25, 2027.",
+      `A student-run nonprofit hosting hackathons for high school students. Fiscally sponsored by The Hack Foundation (Hack Club), a 501(c)(3). ${nextEventSentence()}`.trim(),
     url: "/",
     locale: "en_US",
     images: [OG_IMAGE],
@@ -73,7 +73,7 @@ export const metadata: Metadata = {
     creator: "@code4hope_",
     title: "Code4Hope | Student-Run Nonprofit Hackathons",
     description:
-      "A student-run nonprofit hosting hackathons for high school students. Next up: ImpactX'27, online, July 23-25, 2027.",
+      `A student-run nonprofit hosting hackathons for high school students. ${nextEventSentence()}`.trim(),
     images: [OG_IMAGE.url],
   },
   robots: {

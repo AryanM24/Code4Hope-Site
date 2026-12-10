@@ -1,99 +1,10 @@
 import { ArrowRight } from "lucide-react"
-import { TeamMemberCard, type TeamMemberCardProps } from "@/components/team-member-card"
+import { TeamMemberCard } from "@/components/team-member-card"
+import { teamGroups } from "@/lib/data/team"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
-type Member = Pick<TeamMemberCardProps, "name" | "title" | "image" | "linkedin">
-
-type Group = {
-  id: string
-  name: string
-  summary: string
-  members: Member[]
-}
-
-// Only names, roles, photos and public LinkedIn profiles are shown here. Do not add
-// personal emails, phone numbers, schools, ages or personal social accounts.
-const groups: Group[] = [
-  {
-    id: "executive-board",
-    name: "Executive board",
-    summary: "The executive board sets direction for Code4Hope and leads outreach, marketing, events and community.",
-    members: [
-      {
-        name: "Aryan Mittal",
-        title: "Founder & Executive Director",
-        image: "https://docs.code4hope.net/img/team-1.jpg",
-        linkedin: "https://www.linkedin.com/in/aryan-mittal11/",
-      },
-      {
-        name: "Krish Tated",
-        title: "Executive Director of Outreach",
-        image: "https://docs.code4hope.net/img/team-2.jpg",
-        linkedin: "https://www.linkedin.com/in/krish-tated-388198293/",
-      },
-      {
-        name: "Maira Batra",
-        title: "Executive Director of Marketing",
-        image: "https://docs.code4hope.net/img/team-3.jpg",
-        linkedin: "https://www.linkedin.com/in/maira-batra-054746352/",
-      },
-      {
-        name: "Ranya Chaudhary",
-        title: "Executive Event Director",
-        image: "/team1.jpeg",
-        linkedin: "https://www.linkedin.com/in/ranya-chaudhary-b41169375/",
-      },
-      {
-        name: "Sarvin Bhutani",
-        title: "Executive Director of Community",
-        image: "/exec_director_community.jpeg",
-      },
-    ],
-  },
-  {
-    id: "outreach",
-    name: "Outreach team",
-    summary: "Connects with students, educational institutions and charitable organizations.",
-    members: [
-      {
-        name: "Aryan Varshney",
-        title: "Outreach Director",
-        image: "https://myainak.org/wp-content/uploads/2024/08/aryan.png",
-      },
-      {
-        name: "Aakansha Sharma",
-        title: "Director of Outreach & Legal Operations",
-        image: "/team5.JPG",
-      },
-      {
-        name: "Madhav Kuruba",
-        title: "Outreach Director",
-        image: "/madhav.jpeg",
-      },
-    ],
-  },
-  {
-    id: "chapters",
-    name: "Chapter leads",
-    summary: "Run Code4Hope chapters outside New Jersey, where our founder leads the original chapter.",
-    members: [
-      {
-        name: "Malay Patel",
-        title: "India Chapter Lead",
-        image: "/team/malay-patel.png",
-        linkedin: "https://www.linkedin.com/in/malay-patel-dev/",
-      },
-      {
-        name: "Gong Ming",
-        title: "Singapore Chapter Lead",
-        image: "/team/gong-ming.jpg",
-      },
-    ],
-  },
-]
-
-const totalMembers = groups.reduce((sum, group) => sum + group.members.length, 0)
+const totalMembers = teamGroups.reduce((sum, group) => sum + group.members.length, 0)
 
 const focusRing =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue-deep focus-visible:ring-offset-2"
@@ -117,7 +28,7 @@ export default function TeamPage() {
       {/* Groups */}
       <div className="container mx-auto px-4 py-16 md:px-6 md:py-20">
         <div className="mx-auto flex max-w-6xl flex-col gap-16 md:gap-20">
-          {groups.map((group) => (
+          {teamGroups.map((group) => (
             <section key={group.id} id={group.id} aria-labelledby={`${group.id}-heading`} className="scroll-mt-24">
               <div className="reveal mb-6 flex flex-col gap-2 md:mb-8">
                 <h2 id={`${group.id}-heading`} className="text-3xl font-semibold tracking-tight text-ink">

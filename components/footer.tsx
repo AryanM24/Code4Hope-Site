@@ -2,6 +2,7 @@ import Link from "next/link"
 import Image from "next/image"
 import type React from "react"
 import { Instagram, Linkedin } from "lucide-react"
+import { ORG } from "@/lib/seo"
 
 type FooterLink = { label: string; href: string; external?: boolean }
 
@@ -60,13 +61,7 @@ function GitHubIcon(props: React.SVGProps<SVGSVGElement>) {
   )
 }
 
-const socials = [
-  { label: "Code4Hope on Instagram", href: "https://www.instagram.com/code4hope_/?hl=en", Icon: Instagram },
-  { label: "Code4Hope on LinkedIn", href: "https://linkedin.com/company/code4hope", Icon: Linkedin },
-  { label: "Code4Hope on TikTok", href: "https://www.tiktok.com/@code4hopeofficial", Icon: TikTokIcon },
-  { label: "Code4Hope on X", href: "https://x.com/code4hope_", Icon: XIcon },
-  { label: "Code4Hope on GitHub", href: "https://github.com/Code4Hope", Icon: GitHubIcon },
-]
+const socialIcons = { Instagram, LinkedIn: Linkedin, TikTok: TikTokIcon, X: XIcon, GitHub: GitHubIcon }
 
 const linkClass =
   "rounded-sm text-sm text-white/65 transition-colors duration-150 hover:text-white focus-visible:text-white"
@@ -92,19 +87,22 @@ export default function Footer() {
             </p>
 
             <ul className="-ml-2 flex items-center gap-1">
-              {socials.map(({ label, href, Icon }) => (
-                <li key={href}>
-                  <a
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={label}
-                    className="grid h-10 w-10 place-items-center rounded-full text-white/65 transition-colors duration-150 hover:bg-white/10 hover:text-white"
-                  >
-                    <Icon className="h-5 w-5" strokeWidth={1.75} />
-                  </a>
-                </li>
-              ))}
+              {ORG.socials.map(({ name, url }) => {
+                const Icon = socialIcons[name]
+                return (
+                  <li key={url}>
+                    <a
+                      href={url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${ORG.name} on ${name}`}
+                      className="grid h-10 w-10 place-items-center rounded-full text-white/65 transition-colors duration-150 hover:bg-white/10 hover:text-white"
+                    >
+                      <Icon className="h-5 w-5" strokeWidth={1.75} />
+                    </a>
+                  </li>
+                )
+              })}
             </ul>
           </div>
 
