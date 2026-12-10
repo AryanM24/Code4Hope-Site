@@ -1,0 +1,10 @@
+{
+  "buildSeconds": 20,
+  "routeJsGzipKb": 200,
+  "routeCssGzipKb": 40,
+  "routeHtmlGzipKb": 30,
+  "sourceImageKb": 600,
+  "mobileLcpMs": 1500,
+  "cls": 0.02,
+  "inpMs": 100
+}
