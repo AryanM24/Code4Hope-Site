@@ -9,8 +9,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "tsc --noEmit --pretty false",
-    "typecheck": "tsc --noEmit --pretty false"
+    "typecheck": "next typegen && tsc --noEmit --pretty false"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.1.1",
