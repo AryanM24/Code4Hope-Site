@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react"
 // and their -exit pairs in app/globals.css.
 
 /** How long the exit animations run (--duration-quick in globals.css). */
-export const OVERLAY_EXIT_MS = 150
+const OVERLAY_EXIT_MS = 150
 
 /**
  * Keeps the last non-null `value` rendered for `exitMs` after it becomes null,

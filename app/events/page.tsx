@@ -8,7 +8,7 @@ import { EventModal } from "@/components/events/event-modal";
 import { PastEventsFilter } from "@/components/events/past-events-filter";
 import { QueryParamButton } from "@/components/query-param-button";
 import { events, formatEventDate, type EventType } from "@/lib/data/events-data";
-import { isRemoteImage } from "@/lib/utils";
+import { isRemoteImage } from "@/lib/remote-image";
 
 // The page is rendered on the server, so every card is in the HTML and the
 // layout is final at first paint. Only three small pieces run in the browser:

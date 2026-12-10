@@ -135,30 +135,6 @@
     @apply border border-hairline bg-canvas shadow-none;
   }
 
-  .product-gradient-coral {
-    background:
-      radial-gradient(circle at 85% 20%, hsl(var(--brand-cyan) / 0.32), transparent 32%),
-      linear-gradient(135deg, hsl(var(--brand-coral)), #ff7a45);
-  }
-
-  .product-gradient-magenta {
-    background:
-      radial-gradient(circle at 78% 16%, hsl(var(--brand-purple) / 0.42), transparent 34%),
-      linear-gradient(135deg, hsl(var(--brand-magenta)), #ff4f9f);
-  }
-
-  .product-gradient-blue {
-    background:
-      radial-gradient(circle at 80% 18%, hsl(var(--brand-cyan) / 0.44), transparent 34%),
-      linear-gradient(135deg, hsl(var(--brand-blue-deep)), hsl(var(--brand-blue)));
-  }
-
-  .product-gradient-purple {
-    background:
-      radial-gradient(circle at 82% 18%, hsl(var(--brand-coral) / 0.32), transparent 34%),
-      linear-gradient(135deg, hsl(var(--brand-purple)), #8b5cff);
-  }
-
   /* Section header pattern used across the site:
      .section-heading (h2 that names the section) -> .section-copy (lede). */
 
@@ -175,37 +151,7 @@
     @apply py-16 md:py-24;
   }
 
-  .surface-card {
-    @apply rounded-3xl border border-hairline bg-canvas p-6 shadow-none;
-  }
 
-  .pill-control {
-    @apply rounded-full border border-hairline bg-canvas px-4 py-2 text-sm font-medium text-steel;
-  }
-}
-
-@keyframes shake {
-  0%,
-  100% {
-    transform: translateX(0);
-  }
-  10%,
-  30%,
-  50%,
-  70%,
-  90% {
-    transform: translateX(-5px);
-  }
-  20%,
-  40%,
-  60%,
-  80% {
-    transform: translateX(5px);
-  }
-}
-
-.animate-shake {
-  animation: shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
 }
 
 .dynamic-bg {

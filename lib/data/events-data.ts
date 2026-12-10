@@ -9,8 +9,8 @@ import impactx27Cover from "@/public/impactx27-cover.png";
 // the cards and the detail dialog share.
 
 // --- Types ---
-export type EventLink = { name: string; url: string; type: "primary" | "secondary" };
-export type Round = { name: string; startDate: string; endDate: string };
+type EventLink = { name: string; url: string; type: "primary" | "secondary" };
+type Round = { name: string; startDate: string; endDate: string };
 
 export interface EventType {
   id: string;

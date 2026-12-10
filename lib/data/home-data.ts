@@ -1,19 +1,6 @@
 import c4h2025 from "@/public/c4h2025.png";
 import type { StaticImageData } from "next/image";
 
-/** A past winning project. Not rendered right now; kept as the record of results. */
-export interface Winner {
-  id: number;
-  name: string;
-  projectName: string;
-  event: string;
-  year: string;
-  awardName: string;
-  description: string;
-  image: string;
-  devpostLink?: string;
-}
-
 export interface GalleryImage {
   src: string;
   alt: string;
@@ -32,75 +19,6 @@ export interface EventData {
   link: string;
   isOver: boolean;
 }
-
-export const previousWinnersData: Winner[] = [
-  {
-    id: 1,
-    name: "Ryder H., Randy T.",
-    projectName: "LingoBuddy",
-    event: "Code4Hope '25",
-    year: "2025",
-    awardName: "1st Place Winner",
-    description: "A language learning app that pairs learners with native speakers for one-on-one conversation practice.",
-    image: "https://d112y698adiu2z.cloudfront.net/photos/production/solution_photos/003/546/964/datas/xlarge.png",
-    devpostLink: "https://devpost.com/software/lingobuddy-zy8v06",
-  },
-  {
-    id: 2,
-    name: "Neil M., Georgiy D., Lakshya D., Advik V.",
-    projectName: "ClimaGrid",
-    event: "Code4Hope '25",
-    year: "2025",
-    awardName: "2nd Place Winner",
-    description: "A climate monitoring and forecasting tool meant to help local communities plan for extreme weather and other climate effects.",
-    image: "https://d112y698adiu2z.cloudfront.net/photos/production/solution_photos/003/552/901/datas/xlarge.png",
-    devpostLink: "https://www.youtube.com/embed/3jUIG-Xd95I",
-  },
-  {
-    id: 3,
-    name: "Hritvik S., Vedo B., Varenya G., Rijul R.",
-    projectName: "TheraBot",
-    event: "Code4Hope '25",
-    year: "2025",
-    awardName: "3rd Place Winner",
-    description: "A chat-based mental health companion that points people to support resources and helps them keep a personal care plan.",
-    image: "https://d112y698adiu2z.cloudfront.net/photos/production/solution_photos/003/556/730/datas/xlarge.png",
-    devpostLink: "https://www.youtube.com/embed/FPXkf4AanCg",
-  },
-  {
-    id: 4,
-    name: "Vasil V., Crep V., Aleksandar H., Dimitar A.",
-    projectName: "Quare AI",
-    event: "ImpactX '24",
-    year: "2024",
-    awardName: "1st Place Overall",
-    description: "An AI tool that helps people make sense of their symptoms and decide when it is time to see a professional.",
-    image: "/QuareAI.png",
-    devpostLink: "https://devpost.com/software/quare-ai?_gl=1*1v3yyp9*_gcl_au*MTY0NTM5MTU2My4xNzQ0OTA2NjI0*_ga*MjA4MDkzMTE1NC4xNzMwNzk4NDkz*_ga_0YHJK3Y10M*czE3NDc5NTMzMzckbzE3OCRnMSR0MTc0Nzk1MzYxNCRqMCRsMCRoMA..",
-  },
-  {
-    id: 5,
-    name: "Malay P.",
-    projectName: "CourseVerse",
-    event: "ImpactX '24",
-    year: "2024",
-    awardName: "2nd Place Overall",
-    description: "A Flutter app that builds a shareable course from just a title and a short description.",
-    image: "/CourseVerse.png",
-    devpostLink: "https://devpost.com/software/codeverse-d0z5sb?_gl=1*apqm0r*_gcl_au*MTY0NTM5MTU2My4xNzQ0OTA2NjI0*_ga*MjA4MDkzMTE1NC4xNzMwNzk4NDkz*_ga_0YHJK3Y10M*czE3NDc5NTMzMzckbzE3OCRnMSR0MTc0Nzk1NDEyNyRqMCRsMCRoMA..",
-  },
-  {
-    id: 6,
-    name: "Chanmin K., Chris S., Aspen K.",
-    projectName: "Paywell",
-    event: "ImpactX '24",
-    year: "2024",
-    awardName: "3rd Place Overall",
-    description: "Tools that help people work down or clear their medical debt, tailored to their own finances.",
-    image: "/PayWell.png",
-    devpostLink: "https://devpost.com/software/paywell",
-  },
-];
 
 export const galleryImages: GalleryImage[] = [
   {

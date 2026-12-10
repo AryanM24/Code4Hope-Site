@@ -319,9 +319,6 @@ export const EVENTS: readonly {
   },
 ]
 
-/** The next event that has not started yet, if any. */
-export const NEXT_EVENT = EVENTS.find((event) => event.status === "Upcoming")
-
 const eventUrl = (id: string) => `${SITE_URL}/events?event=${id}`
 
 function eventLocationJsonLd(location: EventLocation, id: string) {

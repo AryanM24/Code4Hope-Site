@@ -1,7 +1,7 @@
 // The policy text shown on /legal, plus helpers to search and render it.
 
-export type ListBlock = { type: "list"; items: string[] };
-export type ContactBlock = { type: "contact"; text: string; email: string };
+type ListBlock = { type: "list"; items: string[] };
+type ContactBlock = { type: "contact"; text: string; email: string };
 export type ContentBlock = string | ListBlock | ContactBlock;
 
 export interface Policy {
