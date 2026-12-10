@@ -1,9 +1,10 @@
 import { Suspense } from "react";
 import { Scale, Shield } from "lucide-react";
-import { PolicyFilter } from "@/components/legal/policy-filter";
+import { FilteredCards } from "@/components/filtered-cards";
 import { PolicyModal } from "@/components/legal/policy-modal";
 import { QueryParamButton } from "@/components/query-param-button";
 import { blockText, legalPolicies, type Policy } from "@/lib/data/legal-policies";
+import { PageHeader } from "@/components/page-header";
 
 // Rendered on the server: the policy cards are in the HTML, so /legal#privacy
 // and /legal#terms land on them natively. The filter and the dialog
@@ -51,24 +52,17 @@ export default function LegalPage() {
 
       <div className="flex min-h-screen flex-col">
         <div className="flex-grow">
-          {/* Page header */}
-          <section className="pb-12 pt-20 md:pb-16 md:pt-24">
-            <div className="container mx-auto max-w-3xl px-4 text-center">
-              <h1 className="mb-6 text-5xl font-semibold leading-[1.1] tracking-[-0.05em] text-ink md:text-6xl lg:text-[80px]">
-                Legal policies
-              </h1>
-              <p className="text-lg text-slate">
-                How we handle your personal information, and the rules for using our site and taking part in our events.
-              </p>
-            </div>
-          </section>
+          <PageHeader
+            title="Legal policies"
+            description="How we handle your personal information, and the rules for using our site and taking part in our events."
+          />
 
           <section className="pb-20 md:pb-24">
             <div className="container mx-auto max-w-4xl px-4">
-              <PolicyFilter
-                policies={legalPolicies.map((policy) => ({
+              <FilteredCards
+                items={legalPolicies.map((policy) => ({
                   id: policy.id,
-                  category: policy.category,
+                  tab: policy.category,
                   searchText: [
                     policy.title,
                     policy.description,
@@ -80,6 +74,12 @@ export default function LegalPage() {
                     .join(" ")
                     .toLowerCase(),
                 }))}
+                tabs={[...new Set(legalPolicies.map((policy) => policy.category))]}
+                filterLabel="Filter policies"
+                searchId="policy-search"
+                searchLabel="Search policies"
+                emptyTitle="No policies match that"
+                emptyHeadingLevel="h2"
                 cards={Object.fromEntries(
                   legalPolicies.map((policy) => [policy.id, <PolicyCard key={policy.id} policy={policy} />])
                 )}

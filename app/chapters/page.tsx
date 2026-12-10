@@ -2,6 +2,8 @@ import { ArrowRight, Download } from "lucide-react"
 import { JsonLd } from "@/components/json-ld"
 import { Button } from "@/components/ui/button"
 import { CHAPTERS, ORG, chaptersJsonLd } from "@/lib/seo"
+import { PageHeader } from "@/components/page-header";
+import { CtaPanel } from "@/components/cta-panel";
 
 // Chapter names and leads live in lib/seo.ts so the page and the structured
 // data never disagree. Don't add personal emails, schools, ages or home towns.
@@ -61,7 +63,7 @@ const steps = [
         Send your application to{" "}
         <a
           href={applyHref}
-          className="rounded-sm text-ink underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
+          className="rounded-sm text-ink underline underline-offset-4 focus-ring"
         >
           {ORG.chapterEmail}
         </a>{" "}
@@ -108,18 +110,14 @@ export default function ChaptersPage() {
     <div className="flex min-h-screen flex-col">
       {/* Chapter and how-to structured data, server-rendered into the page HTML. */}
       <JsonLd data={chaptersJsonLd} />
-      <header className="container mx-auto px-4 pb-12 pt-20 text-center md:px-6 md:pb-16 md:pt-24">
-        <h1 className="mb-6 text-balance text-5xl font-semibold leading-[1.1] tracking-[-0.05em] text-ink md:text-6xl lg:text-[80px]">
-          Start a chapter
-        </h1>
-        <p className="mx-auto max-w-2xl text-pretty text-lg text-slate">
-          Code4Hope chapters bring our hackathons and workshops to students in more places. You can start one for your
-          town, your state or your whole country.
-        </p>
+      <PageHeader
+        title="Start a chapter"
+        description="Code4Hope chapters bring our hackathons and workshops to students in more places. You can start one for your town, your state or your whole country."
+      >
         <div className="mt-8 flex justify-center">
           <ApplyButtons />
         </div>
-      </header>
+      </PageHeader>
 
       {/* Current chapters */}
       <section aria-labelledby="chapters-heading" className="container mx-auto px-4 py-16 md:px-6 md:py-20">
@@ -174,7 +172,7 @@ export default function ChaptersPage() {
               The short version. The{" "}
               <a
                 href={ORG.chapterGuideUrl}
-                className="rounded-sm text-ink underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
+                className="rounded-sm text-ink underline underline-offset-4 focus-ring"
               >
                 chapter guide
               </a>{" "}
@@ -215,16 +213,21 @@ export default function ChaptersPage() {
       {/* Apply */}
       <section className="pb-20 pt-4 md:pb-24">
         <div className="container mx-auto px-4 md:px-6">
-          <div className="reveal mx-auto flex max-w-6xl flex-col gap-6 rounded-3xl bg-surface p-8 lg:flex-row lg:items-center lg:justify-between md:p-12">
-            <div className="max-w-xl">
-              <h2 className="mb-3 text-3xl font-semibold tracking-tight text-ink">Bring Code4Hope to your area</h2>
-              <p className="text-pretty text-slate">
+          <CtaPanel
+            title="Bring Code4Hope to your area"
+            width="max-w-6xl"
+            stackUntil="lg"
+            description={
+              <>
                 Read the guide before you write. It covers what to put in your email, what your first 90 days look
                 like, and the rules on branding, money and safety.
-              </p>
-            </div>
-            <ApplyButtons />
-          </div>
+              </>
+            }
+            actions={
+              <ApplyButtons />
+
+            }
+          />
         </div>
       </section>
     </div>

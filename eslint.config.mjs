@@ -28,6 +28,7 @@ export default tseslint.config(
       "code4hope/json-ld-component": "error",
       "code4hope/external-link": "error",
       "code4hope/color-tokens": "error",
+      "code4hope/focus-ring": "error",
     },
   },
   {

@@ -34,7 +34,7 @@ export function YouTubeFacade({ src, title }: { src: string; title: string }) {
       type="button"
       onClick={() => setPlaying(true)}
       aria-label={`Play video: ${title}`}
-      className="group relative block aspect-video w-full overflow-hidden rounded-xl bg-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
+      className="group relative block aspect-video w-full overflow-hidden rounded-xl bg-ink focus-ring"
     >
       {videoId && !thumbFailed && (
         <Image

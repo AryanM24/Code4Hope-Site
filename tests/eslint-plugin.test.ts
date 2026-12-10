@@ -93,3 +93,13 @@ tester.run("color-tokens", rules["color-tokens"], {
     { code: `const a = <div className="fixed z-[60]" />`, filename: page, errors: [{ messageId: "zIndex" }] },
   ],
 })
+
+tester.run("focus-ring", rules["focus-ring"], {
+  valid: [
+    { code: `const a = <button className="focus-ring focus-visible:ring-offset-0 focus-visible:ring-inverse" />`, filename: page },
+  ],
+  invalid: [
+    { code: `const a = <button className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus" />`, filename: page, errors: [{ messageId: "handRolled" }] },
+    { code: `const a = <input className="focus:outline-none" />`, filename: page, errors: [{ messageId: "handRolled" }] },
+  ],
+})

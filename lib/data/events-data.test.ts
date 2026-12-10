@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { events, formatEventDate, isUpcoming, validateEvents, type EventType } from "@/lib/data/events-data"
+import { eventSeries, events, formatEventDate, isUpcoming, validateEvents, type EventType } from "@/lib/data/events-data"
 import { llmsFull, llmsIndex } from "@/lib/llms"
 
 const base = events[0]
@@ -60,5 +60,15 @@ describe("llms text", () => {
     expect(index).toContain(`[${event.name}](https://code4hope.net/events?event=${event.id})`)
     expect(full).toContain(`**${event.name}** (id \`${event.id}\`) - ${isUpcoming(event) ? "UPCOMING" : "completed"}`)
     expect(full).toContain(formatEventDate(event.rounds?.[0]?.startDate ?? event.startDate, event.rounds?.[0]?.endDate ?? event.endDate, "long"))
+  })
+})
+
+describe("eventSeries", () => {
+  const named = (name: string) => withDates({ name })
+  it("groups years and partner editions under one series", () => {
+    expect(eventSeries(named("ImpactX'24"))).toBe("ImpactX")
+    expect(eventSeries(named("Code4Hope Hackathon 2025"))).toBe("Code4Hope Hackathon")
+    expect(eventSeries(named("Divergent Teams and Code4Hope Hackathon 2025"))).toBe("Code4Hope Hackathon")
+    expect(eventSeries(named("Divergent Summit"))).toBe("Divergent Summit")
   })
 })

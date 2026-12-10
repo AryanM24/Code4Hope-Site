@@ -6,11 +6,9 @@ import { sponsors } from "@/lib/data/sponsors"
 import { cn } from "@/lib/utils"
 import { capitalize, numberWord } from "@/lib/format"
 import { ExternalLink } from "@/components/external-link"
+import { CtaPanel } from "@/components/cta-panel"
 
 const SPONSORSHIP_PACKET = "https://docs.code4hope.net/img/sponsorship_prospectus.pdf"
-
-const focusRing =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
 
 export default function SponsorsPage() {
   const featured = sponsors.filter((sponsor) => sponsor.featured)
@@ -45,7 +43,7 @@ export default function SponsorsPage() {
               <li key={sponsor.name}>
                 <ExternalLink
                   href={sponsor.devpostLink}
-                  className={cn("group flex h-16 items-center justify-center overflow-hidden rounded-xl text-sm text-slate md:h-20", focusRing)}
+                  className="group flex h-16 items-center justify-center overflow-hidden rounded-xl text-sm text-slate md:h-20 focus-ring"
                 >
                   <Image
                     src={src}
@@ -78,7 +76,7 @@ export default function SponsorsPage() {
                   href={sponsor.devpostLink}
                   className={cn(
                     "group flex flex-col gap-1 py-5 md:flex-row md:items-center md:justify-between md:gap-8",
-                    focusRing,
+                    "focus-ring",
                   )}
                 >
                   <span className="flex items-center gap-3">
@@ -115,37 +113,34 @@ export default function SponsorsPage() {
       {/* Become a sponsor */}
       <section className="pb-20 md:pb-24">
         <div className="container mx-auto px-4 md:px-6">
-          <div
-            className="reveal mx-auto flex max-w-5xl flex-col gap-6 rounded-3xl bg-surface p-8 md:flex-row md:items-center md:justify-between md:p-12"
-          >
-            <div className="max-w-xl">
-              <h2 className="mb-3 text-3xl font-semibold tracking-tight text-ink">Sponsor a hackathon</h2>
-              <p className="text-pretty text-slate">
+          <CtaPanel
+            title="Sponsor a hackathon"
+            width="max-w-5xl"
+            stackUntil="md"
+            description={
+              <>
                 Our sponsorship packet has the details. Code4Hope is fiscally sponsored by{" "}
                 {ORG.fiscalSponsor}. Questions go to{" "}
                 <a
                   href={`mailto:${ORG.email}`}
-                  className="rounded-sm text-ink underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
+                  className="rounded-sm text-ink underline underline-offset-4 focus-ring"
                 >
                   {ORG.email}
                 </a>
                 .
-              </p>
-            </div>
-            <div className="flex flex-col gap-3 sm:flex-row md:flex-col lg:flex-row">
-              <Button asChild size="lg" className="transition-[background-color,transform] active:scale-[0.96]">
-                <ExternalLink href={SPONSORSHIP_PACKET}>Sponsorship packet (PDF)</ExternalLink>
-              </Button>
-              <Button
-                asChild
-                size="lg"
-                variant="secondary"
-                className="transition-[background-color,transform] active:scale-[0.96]"
-              >
-                <a href={`mailto:${ORG.email}`}>Email us</a>
-              </Button>
-            </div>
-          </div>
+              </>
+            }
+            actions={
+              <div className="flex flex-col gap-3 sm:flex-row md:flex-col lg:flex-row">
+                <Button asChild size="lg">
+                  <ExternalLink href={SPONSORSHIP_PACKET}>Sponsorship packet (PDF)</ExternalLink>
+                </Button>
+                <Button asChild size="lg" variant="secondary">
+                  <a href={`mailto:${ORG.email}`}>Email us</a>
+                </Button>
+              </div>
+            }
+          />
         </div>
       </section>
     </div>

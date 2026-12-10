@@ -1,10 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { ExternalLink as ExternalLinkIcon, X } from "lucide-react";
+import { ExternalLink as ExternalLinkIcon } from "lucide-react";
 import { ExternalLink } from "@/components/external-link";
-import { useId } from "react";
-import { useDialog } from "@/components/overlay";
+import { DialogShell } from "@/components/dialog-shell";
 import { EventDates, EventFacts } from "@/components/events/event-facts";
 import { YouTubeFacade } from "@/components/youtube-facade";
 import type { EventType } from "@/lib/data/events-data";
@@ -27,50 +26,16 @@ export function EventDetailDialog({
   exiting: boolean;
   onClose: () => void;
 }) {
-  const { dialogRef, closeRef } = useDialog(onClose);
-  const titleId = useId();
-  const descId = useId();
-
   return (
-    <div
-      data-lenis-prevent
-      className={`${exiting ? "overlay-exit pointer-events-none" : "overlay-enter"} fixed inset-0 z-overlay flex items-end justify-center bg-scrim sm:items-center sm:p-4`}
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
+    <DialogShell
+      title={event.name}
+      meta={<EventDates event={event} className="text-sm text-ink tabular-nums md:text-base" />}
+      description={event.tagline}
+      closeLabel={`Close ${event.name} details`}
+      width="max-w-4xl"
+      exiting={exiting}
+      onClose={onClose}
     >
-      <div
-        ref={dialogRef}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={titleId}
-        aria-describedby={descId}
-        className={`${exiting ? "dialog-exit" : "dialog-enter"} flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-hidden rounded-t-2xl bg-canvas shadow-card sm:max-h-[calc(100dvh-2rem)] sm:rounded-2xl`}
-      >
-        {/* Header */}
-        <div className="flex items-start justify-between gap-4 border-b border-hairline p-5 md:p-6">
-          <div className="min-w-0 space-y-2">
-            <h2 id={titleId} className="text-2xl font-semibold tracking-tight text-ink md:text-3xl">
-              {event.name}
-            </h2>
-            <EventDates event={event} className="text-sm text-ink tabular-nums md:text-base" />
-            <p id={descId} className="text-sm text-slate md:text-base">
-              {event.tagline}
-            </p>
-          </div>
-          <button
-            ref={closeRef}
-            type="button"
-            onClick={onClose}
-            aria-label={`Close ${event.name} details`}
-            className="-mr-2 -mt-1 flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full text-slate transition-colors duration-150 hover:bg-surface hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
-          >
-            <X aria-hidden className="h-5 w-5" strokeWidth={1.5} />
-          </button>
-        </div>
-
-        {/* Scrollable content */}
-        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
           <div className="grid grid-cols-1 gap-8 p-5 md:p-6 lg:grid-cols-3">
             <div className="space-y-8 lg:col-span-2">
               {event.videoEmbed && (
@@ -90,7 +55,7 @@ export function EventDetailDialog({
                       <ExternalLink
                         key={link.name}
                         href={link.url}
-                        className={`flex items-center justify-between rounded-xl px-4 py-3 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 md:text-base ${
+                        className={`flex items-center justify-between rounded-xl px-4 py-3 text-sm font-medium transition-colors duration-150 focus-ring md:text-base ${
                           link.type === "primary"
                             ? "bg-ink text-inverse hover:bg-charcoal"
                             : "border border-hairline bg-canvas text-ink hover:bg-surface"
@@ -202,8 +167,6 @@ export function EventDetailDialog({
               )}
             </div>
           </div>
-        </div>
-      </div>
-    </div>
+    </DialogShell>
   );
 }

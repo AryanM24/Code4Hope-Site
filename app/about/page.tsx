@@ -5,14 +5,10 @@ import { Button } from "@/components/ui/button"
 import { eventHref, events, formatEventDates, formatMonthYear, isUpcoming, pastEvents, type EventType } from "@/lib/data/events-data"
 import { ORG } from "@/lib/seo"
 import { cn } from "@/lib/utils"
+import { PageHeader } from "@/components/page-header";
+import { CtaPanel } from "@/components/cta-panel"
 
-const focusRing =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
-
-const textLink = cn(
-  "group inline-flex items-center gap-2 rounded-sm font-medium text-link underline-offset-4 hover:underline",
-  focusRing,
-)
+const textLink = "group inline-flex items-center gap-2 rounded-sm font-medium text-link underline-offset-4 hover:underline focus-ring"
 
 const completedEvents = pastEvents().length
 const founded = formatMonthYear(ORG.foundingDate)
@@ -163,17 +159,10 @@ export default function AboutPage() {
   return (
     <div className="flex min-h-screen flex-col">
       {/* Page header */}
-      <header
-        className="container mx-auto px-4 pb-12 pt-20 text-center md:px-6 md:pb-16 md:pt-24"
-      >
-        <h1 className="mb-6 text-balance text-5xl font-semibold leading-[1.1] tracking-[-0.05em] text-ink md:text-6xl lg:text-[80px]">
-          About Code4Hope
-        </h1>
-        <p className="mx-auto max-w-2xl text-pretty text-lg text-slate">
-          A student-run nonprofit that has hosted hackathons for high school students since {ORG.foundingDate.slice(0, 4)}, online and in
-          New York City.
-        </p>
-      </header>
+      <PageHeader
+        title="About Code4Hope"
+        description={<>A student-run nonprofit that has hosted hackathons for high school students since {ORG.foundingDate.slice(0, 4)}, online and in New York City.</>}
+      />
 
       {/* Key facts */}
       <section aria-label="Code4Hope at a glance" className="container mx-auto px-4 md:px-6">
@@ -255,33 +244,30 @@ export default function AboutPage() {
       {/* Call to action */}
       <section className="pb-20 md:pb-24">
         <div className="container mx-auto px-4 md:px-6">
-          <div
-            className="reveal mx-auto flex max-w-6xl flex-col gap-6 rounded-3xl bg-surface p-8 md:flex-row md:items-center md:justify-between md:p-12"
-          >
-            <div className="max-w-xl">
-              <h2 className="mb-3 text-3xl font-semibold tracking-tight text-ink">Get involved</h2>
-              <p className="text-pretty text-slate">
+          <CtaPanel
+            title="Get involved"
+            width="max-w-6xl"
+            stackUntil="md"
+            description={
+              <>
                 Want to compete, volunteer or sponsor an event? Write to us at{" "}
-                <a href={`mailto:${ORG.email}`} className={cn("rounded-sm text-ink underline underline-offset-4", focusRing)}>
+                <a href={`mailto:${ORG.email}`} className="rounded-sm text-ink underline underline-offset-4 focus-ring">
                   {ORG.email}
                 </a>
                 .
-              </p>
-            </div>
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <Button asChild size="lg" className="transition-[background-color,transform] active:scale-[0.96]">
-                <a href={`mailto:${ORG.email}`}>Email us</a>
-              </Button>
-              <Button
-                asChild
-                size="lg"
-                variant="secondary"
-                className="transition-[background-color,transform] active:scale-[0.96]"
-              >
-                <Link href="/events">See upcoming events</Link>
-              </Button>
-            </div>
-          </div>
+              </>
+            }
+            actions={
+              <div className="flex flex-col gap-3 sm:flex-row">
+                <Button asChild size="lg">
+                  <a href={`mailto:${ORG.email}`}>Email us</a>
+                </Button>
+                <Button asChild size="lg" variant="secondary">
+                  <Link href="/events">See upcoming events</Link>
+                </Button>
+              </div>
+            }
+          />
         </div>
       </section>
     </div>

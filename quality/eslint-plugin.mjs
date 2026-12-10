@@ -235,6 +235,25 @@ const colorTokens = {
         }),
 }
 
+const focusPart = /^(?:focus|focus-visible):(?:outline-none|ring-\d|ring)$/
+
+/** @type {import("eslint").Rule.RuleModule} */
+const focusRing = {
+  meta: {
+    type: "problem",
+    messages: {
+      handRolled:
+        "\"{{token}}\" hand-rolls a focus style. Use the focus-ring class from app/globals.css; change only its offset (focus-visible:ring-offset-0/4) or colour (focus-visible:ring-inverse on dark backgrounds).",
+    },
+    schema: [],
+  },
+  create: (context) =>
+    eachText(context, (text) => {
+      const token = text.split(/\s+/).find((part) => focusPart.test(part))
+      return token ? { messageId: "handRolled", data: { token } } : null
+    }),
+}
+
 const plugin = {
   meta: { name: "code4hope" },
   rules: {
@@ -245,6 +264,7 @@ const plugin = {
     "json-ld-component": jsonLdComponent,
     "external-link": externalLink,
     "color-tokens": colorTokens,
+    "focus-ring": focusRing,
   },
 }
 

@@ -2,9 +2,9 @@
 
 import { useCallback, useId, useMemo, useState } from "react"
 import Image from "next/image"
-import { ChevronLeft, ChevronRight, LayoutGrid, List, Search, X } from "lucide-react"
-import { Button } from "@/components/button-client"
+import { ChevronLeft, ChevronRight, LayoutGrid, List, X } from "lucide-react"
 import { useDialog, usePresence } from "@/components/overlay"
+import { ALL, FilterTabs, NoMatches, SearchField, useFilters } from "@/components/filter-controls"
 import type { GalleryImage } from "@/lib/data/gallery-data"
 import clsx from "clsx"
 
@@ -12,7 +12,7 @@ import clsx from "clsx"
 // the page (so every photo is in the HTML), then interactive once hydrated.
 
 const categories = [
-  { id: "all", label: "All" },
+  { id: ALL, label: "All" },
   { id: "hackathon", label: "Hackathons" },
   { id: "workshop", label: "Workshops" },
   { id: "community", label: "Community" },
@@ -22,27 +22,20 @@ const categories = [
 const PHOTO_OUTLINE = "outline outline-1 -outline-offset-1 outline-image-outline"
 
 export function GalleryBrowser({ images: galleryImages }: { images: GalleryImage[] }) {
-  const [selectedCategory, setSelectedCategory] = useState<string>("all")
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null)
-  const [searchQuery, setSearchQuery] = useState("")
   const [isGridView, setIsGridView] = useState(true)
 
-  const filteredImages = useMemo(() => {
-    let result = galleryImages
-    if (selectedCategory !== "all") {
-      result = result.filter((image) => image.category === selectedCategory)
-    }
-    if (searchQuery) {
-      const query = searchQuery.toLowerCase()
-      result = result.filter(
-        (image) =>
-          image.alt.toLowerCase().includes(query) ||
-          image.description.toLowerCase().includes(query) ||
-          image.date.toLowerCase().includes(query),
-      )
-    }
-    return result
-  }, [selectedCategory, searchQuery, galleryImages])
+  const filterItems = useMemo(
+    () =>
+      galleryImages.map((image) => ({
+        image,
+        tab: image.category,
+        searchText: [image.alt, image.description, image.date].join(" ").toLowerCase(),
+      })),
+    [galleryImages],
+  )
+  const filters = useFilters(filterItems)
+  const filteredImages = useMemo(() => filters.results.map((item) => item.image), [filters.results])
 
   const selectedImage = selectedIndex !== null ? filteredImages[selectedIndex] ?? null : null
   const lightboxState = useMemo(
@@ -54,11 +47,6 @@ export function GalleryBrowser({ images: galleryImages }: { images: GalleryImage
   )
   const shown = usePresence(lightboxState)
   const close = useCallback(() => setSelectedIndex(null), [])
-
-  const resetFilters = () => {
-    setSelectedCategory("all")
-    setSearchQuery("")
-  }
 
   const showStep = (step: number) => {
     setSelectedIndex((i) =>
@@ -72,44 +60,16 @@ export function GalleryBrowser({ images: galleryImages }: { images: GalleryImage
         <div className="container mx-auto max-w-6xl px-4">
           {/* Controls */}
           <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-            <div className="flex flex-wrap gap-2" role="group" aria-label="Filter photos">
-              {categories.map((category) => (
-                <button
-                  key={category.id}
-                  type="button"
-                  onClick={() => setSelectedCategory(category.id)}
-                  aria-pressed={selectedCategory === category.id}
-                  className={clsx(
-                    "h-9 rounded-full px-4 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus",
-                    selectedCategory === category.id
-                      ? "bg-ink text-inverse"
-                      : "border border-hairline bg-canvas text-slate hover:bg-surface hover:text-ink",
-                  )}
-                >
-                  {category.label}
-                </button>
-              ))}
-            </div>
+            <FilterTabs label="Filter photos" options={categories} active={filters.tab} onSelect={filters.setTab} />
 
             <div className="flex items-center gap-2">
-              <div className="relative flex-grow md:w-64 md:flex-grow-0">
-                <label htmlFor="gallery-search" className="sr-only">
-                  Search photos
-                </label>
-                <Search
-                  aria-hidden
-                  strokeWidth={1.5}
-                  className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate"
-                />
-                <input
-                  id="gallery-search"
-                  type="search"
-                  placeholder="Search"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="h-9 w-full rounded-full border border-control bg-canvas pl-9 pr-4 text-sm text-ink placeholder:text-slate focus:outline-none focus-visible:ring-2 focus-visible:ring-focus"
-                />
-              </div>
+              <SearchField
+                id="gallery-search"
+                label="Search photos"
+                value={filters.query}
+                onChange={filters.setQuery}
+                className="flex-grow md:w-64 md:flex-grow-0"
+              />
 
               <div className="flex flex-shrink-0 rounded-full border border-hairline p-0.5" role="group" aria-label="Layout">
                 {[
@@ -123,7 +83,7 @@ export function GalleryBrowser({ images: galleryImages }: { images: GalleryImage
                     aria-pressed={isGridView === grid}
                     aria-label={label}
                     className={clsx(
-                      "flex h-8 w-8 items-center justify-center rounded-full transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus",
+                      "flex h-8 w-8 items-center justify-center rounded-full transition-colors duration-150 focus-ring focus-visible:ring-offset-0",
                       isGridView === grid ? "bg-surface text-ink" : "text-slate hover:text-ink",
                     )}
                   >
@@ -135,13 +95,7 @@ export function GalleryBrowser({ images: galleryImages }: { images: GalleryImage
           </div>
 
           {filteredImages.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-hairline py-12 text-center">
-              <h2 className="text-lg font-medium text-ink">No photos match that</h2>
-              <p className="mt-1 text-slate">Try a different search or filter.</p>
-              <Button variant="secondary" size="sm" className="mt-4" onClick={resetFilters}>
-                Reset filters
-              </Button>
-            </div>
+            <NoMatches title="No photos match that" headingLevel="h2" onReset={filters.reset} />
           ) : isGridView ? (
             <ul className="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
               {filteredImages.map((image, index) => (
@@ -149,7 +103,7 @@ export function GalleryBrowser({ images: galleryImages }: { images: GalleryImage
                   <button
                     type="button"
                     onClick={() => setSelectedIndex(index)}
-                    className="group block w-full rounded-xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-4"
+                    className="group block w-full rounded-xl text-left focus-ring focus-visible:ring-offset-4"
                   >
                     <div className={clsx("relative aspect-[4/3] overflow-hidden rounded-xl bg-surface", PHOTO_OUTLINE)}>
                       <Image
@@ -182,7 +136,7 @@ export function GalleryBrowser({ images: galleryImages }: { images: GalleryImage
                     onClick={() => setSelectedIndex(index)}
                     aria-label={`Open photo: ${image.alt}`}
                     className={clsx(
-                      "relative h-56 flex-shrink-0 overflow-hidden rounded-xl bg-surface transition-opacity duration-150 hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus md:h-auto md:min-h-[15rem] md:w-1/3",
+                      "relative h-56 flex-shrink-0 overflow-hidden rounded-xl bg-surface transition-opacity duration-150 hover:opacity-90 focus-ring focus-visible:ring-offset-0 md:h-auto md:min-h-[15rem] md:w-1/3",
                       PHOTO_OUTLINE,
                     )}
                   >
@@ -250,7 +204,7 @@ function Lightbox({
   const { dialogRef, closeRef } = useDialog(onClose, onKey)
 
   const navButton =
-    "flex h-10 w-10 items-center justify-center rounded-full bg-scrim text-inverse transition-colors duration-150 hover:bg-scrim-heavy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inverse"
+    "flex h-10 w-10 items-center justify-center rounded-full bg-scrim text-inverse transition-colors duration-150 hover:bg-scrim-heavy focus-ring focus-visible:ring-inverse focus-visible:ring-offset-0"
 
   return (
     <div

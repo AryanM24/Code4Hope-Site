@@ -6,10 +6,11 @@ import { Button } from "@/components/ui/button";
 import { SectionHeader } from "@/components/home/SectionHeader";
 import { EventFacts } from "@/components/events/event-facts";
 import { EventModal } from "@/components/events/event-modal";
-import { PastEventsFilter } from "@/components/events/past-events-filter";
+import { FilteredCards } from "@/components/filtered-cards";
 import { QueryParamButton } from "@/components/query-param-button";
-import { firstEvent, formatEventDate, formatMonthYear, nextEvent, pastEvents, type EventType } from "@/lib/data/events-data";
+import { eventSeries, firstEvent, formatEventDate, formatMonthYear, nextEvent, pastEvents, type EventType } from "@/lib/data/events-data";
 import { isRemoteImage } from "@/lib/remote-image";
+import { PageHeader } from "@/components/page-header";
 
 // The page is rendered on the server, so every card is in the HTML and the
 // layout is final at first paint. Only three small pieces run in the browser:
@@ -139,18 +140,10 @@ export default function EventsPage() {
 
       <div className="flex min-h-screen flex-col">
         <div className="flex-grow">
-          {/* Page header */}
-          <section className="pb-12 pt-20 md:pb-16 md:pt-24">
-            <div className="container mx-auto max-w-3xl px-4 text-center">
-              <h1 className="mb-6 text-5xl font-semibold leading-[1.1] tracking-[-0.05em] text-ink md:text-6xl lg:text-[80px]">
-                Events
-              </h1>
-              <p className="text-lg text-slate">
-                Hackathons for high school students, from our first in {formatMonthYear(firstEvent.startDate)}
-                {upcomingEvent ? ` to the next one in ${formatMonthYear(upcomingEvent.startDate)}` : " to today"}.
-              </p>
-            </div>
-          </section>
+          <PageHeader
+            title="Events"
+            description={<>Hackathons for high school students, from our first in {formatMonthYear(firstEvent.startDate)}{upcomingEvent ? ` to the next one in ${formatMonthYear(upcomingEvent.startDate)}` : " to today"}.</>}
+          />
 
           {/* Next event */}
           {upcomingEvent && (
@@ -172,14 +165,20 @@ export default function EventsPage() {
                 className="mb-8 md:mb-8"
               />
 
-              <PastEventsFilter
-                events={past.map((event) => ({
+              <FilteredCards
+                items={past.map((event) => ({
                   id: event.id,
-                  name: event.name,
+                  tab: eventSeries(event),
                   searchText: [event.name, event.tagline, event.cardDescription, event.fullDescription]
                     .join(" ")
                     .toLowerCase(),
                 }))}
+                tabs={[...new Set(["ImpactX", ...past.map(eventSeries)])]}
+                filterLabel="Filter by event series"
+                searchId="event-search"
+                searchLabel="Search past events"
+                emptyTitle="No events match that"
+                emptyHeadingLevel="h3"
                 cards={Object.fromEntries(past.map((event) => [event.id, <EventCard key={event.id} event={event} />]))}
               />
             </div>

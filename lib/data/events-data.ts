@@ -400,6 +400,11 @@ export const firstEvent = events.reduce((oldest, event) => (event.startDate < ol
 export const pastEvents = () => events.filter((event) => !isUpcoming(event));
 export const nextEvent = () => [...upcomingEvents()].sort((a, b) => a.startDate.localeCompare(b.startDate))[0];
 
+export function eventSeries(event: EventType) {
+  const series = event.name.replace(/'\d{2}$| \d{4}$/, "");
+  return series.includes("Code4Hope Hackathon") ? "Code4Hope Hackathon" : series;
+}
+
 export function eventHref(event: EventType) {
   return `/events?event=${event.id}`;
 }
