@@ -1,5 +1,7 @@
 import { CalendarDays, MapPin, Monitor, Users } from "lucide-react";
-import { formatEventDate, type EventType } from "@/lib/data/events-data";
+import { formatEventDate, type EventType } from "@/lib/events"
+
+;
 
 // Shared by the server-rendered event cards and the client-side detail dialog,
 // so this file has no hooks and no client directive.

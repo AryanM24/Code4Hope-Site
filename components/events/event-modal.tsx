@@ -4,7 +4,12 @@ import dynamic from "next/dynamic";
 import { useCallback } from "react";
 import { useSearchParams } from "next/navigation";
 import { usePresence, setQueryParam } from "@/components/overlay";
-import { events, resolveEventId } from "@/lib/data/events-data";
+import { events } from "@/lib/data/events-data"
+
+;
+import { resolveEventId } from "@/lib/events"
+
+;
 
 // The dialog's code is only fetched when a visitor opens an event.
 const EventDetailDialog = dynamic(() => import("./event-detail-dialog").then((module) => module.EventDetailDialog), { ssr: false });

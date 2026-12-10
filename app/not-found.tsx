@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
-import { eventHref, formatEventDate, nextEvent } from "@/lib/data/events-data"
+import { eventHref, formatEventDate, nextEvent } from "@/lib/events"
 
 export const metadata: Metadata = {
   title: "Page not found",

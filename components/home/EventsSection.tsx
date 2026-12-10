@@ -4,7 +4,12 @@ import { ArrowRight, CalendarDays, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { SectionHeader } from "@/components/home/SectionHeader";
-import { eventHref, events, formatEventDates, isUpcoming } from "@/lib/data/events-data";
+import { events } from "@/lib/data/events-data"
+
+;
+import { eventHref, formatEventDates, isUpcoming } from "@/lib/events"
+
+;
 
 // Layout adapts to how many events we actually have, so a single event is
 // not stranded in the left third of a 3-column grid.

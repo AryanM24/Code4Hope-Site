@@ -1,4 +1,5 @@
-import { events, firstEvent as first, formatEventDate, formatEventDates, formatMonthYear, isUpcoming, nextEvent, pastEvents, type EventType } from "@/lib/data/events-data"
+import { events } from "@/lib/data/events-data"
+import { firstEvent as first, formatEventDate, formatEventDates, formatMonthYear, isUpcoming, nextEvent, pastEvents, type EventType } from "@/lib/events"
 import { sponsors } from "@/lib/data/sponsors"
 import { teamGroups } from "@/lib/data/team"
 import { numberWord } from "@/lib/format"

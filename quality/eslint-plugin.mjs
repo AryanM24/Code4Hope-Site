@@ -93,9 +93,9 @@ const noHardcodedEventFacts = {
   meta: {
     type: "problem",
     messages: {
-      date: 'Do not hardcode the event date "{{text}}". Read it from lib/data/events-data.ts with formatEventDate, formatEventDates or formatMonthYear.',
+      date: 'Do not hardcode the event date "{{text}}". Read it from lib/data/events-data.ts with formatEventDate, formatEventDates or formatMonthYear from lib/events.ts.',
       count:
-        'Do not hardcode the event count "{{text}}". Derive it from lib/data/events-data.ts, for example numberWord(pastEvents().length).',
+        'Do not hardcode the event count "{{text}}". Derive it from lib/data/events-data.ts with the lib/events.ts helpers, for example numberWord(pastEvents().length).',
     },
     schema: [],
   },

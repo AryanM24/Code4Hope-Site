@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { firstEvent as first, formatEventDate, nextEvent } from "@/lib/data/events-data"
+import { firstEvent as first, formatEventDate, nextEvent } from "@/lib/events"
 import { OG_IMAGE, pageMetadata } from "@/lib/seo"
 
 const next = nextEvent()

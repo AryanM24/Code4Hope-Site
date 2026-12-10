@@ -6,7 +6,9 @@ import { ExternalLink } from "@/components/external-link";
 import { DialogShell } from "@/components/dialog-shell";
 import { EventDates, EventFacts } from "@/components/events/event-facts";
 import { YouTubeFacade } from "@/components/youtube-facade";
-import type { EventType } from "@/lib/data/events-data";
+import type { EventType } from "@/lib/events"
+
+;
 import { isRemoteImage } from "@/lib/remote-image";
 
 // The event detail dialog. Loaded on demand by <EventModal> the first time a

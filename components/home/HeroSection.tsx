@@ -2,7 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { eventHref, formatEventDates, formatMonthYear, nextEvent, pastEvents } from "@/lib/data/events-data";
+import { eventHref, formatEventDates, formatMonthYear, nextEvent, pastEvents } from "@/lib/events"
+
+;
 import { numberWord } from "@/lib/format";
 import { ORG } from "@/lib/seo";
 

@@ -8,7 +8,9 @@ import { EventFacts } from "@/components/events/event-facts";
 import { EventModal } from "@/components/events/event-modal";
 import { FilteredCards } from "@/components/filtered-cards";
 import { QueryParamButton } from "@/components/query-param-button";
-import { eventSeries, firstEvent, formatEventDate, formatMonthYear, nextEvent, pastEvents, type EventType } from "@/lib/data/events-data";
+import { eventSeries, firstEvent, formatEventDate, formatMonthYear, nextEvent, pastEvents, type EventType } from "@/lib/events"
+
+;
 import { isRemoteImage } from "@/lib/remote-image";
 import { PageHeader } from "@/components/page-header";
 

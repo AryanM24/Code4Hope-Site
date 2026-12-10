@@ -13,6 +13,7 @@
     "lint": "next typegen && eslint . --max-warnings 0",
     "test": "vitest run",
     "test:e2e": "playwright test --trace off",
+    "test:mutation": "stryker run",
     "knip": "knip",
     "budgets": "node quality/check-budgets.mjs"
   },
@@ -30,6 +31,8 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.63.0",
+    "@stryker-mutator/core": "10.1.1",
+    "@stryker-mutator/vitest-runner": "10.1.1",
     "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",

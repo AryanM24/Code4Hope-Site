@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
-import { events, formatEventDate, nextEvent, type EventLocation } from "@/lib/data/events-data"
+import { events } from "@/lib/data/events-data"
+import { formatEventDate, nextEvent, type EventLocation } from "@/lib/events"
 
 /**
  * Canonical site facts and schema.org structured data.
