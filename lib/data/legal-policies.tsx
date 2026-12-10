@@ -218,7 +218,7 @@ export function renderContent(block: ContentBlock) {
       {block.text}{" "}
       <a
         href={`mailto:${block.email}`}
-        className="text-ink underline underline-offset-4 transition-colors duration-150 hover:text-brand-blue-deep"
+        className="text-ink underline underline-offset-4 transition-colors duration-150 hover:text-link"
       >
         {block.email}
       </a>

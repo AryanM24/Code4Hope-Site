@@ -63,7 +63,7 @@ export function EventsSection() {
                   />
                   <span
                     className={`absolute left-3 top-3 rounded-full px-2.5 py-1 text-xs font-medium ${
-                      over ? "bg-canvas/90 text-charcoal" : "bg-brand-blue-700 text-white"
+                      over ? "bg-canvas text-charcoal" : "bg-accent-strong text-inverse"
                     }`}
                   >
                     {over ? "Finished" : "Upcoming"}

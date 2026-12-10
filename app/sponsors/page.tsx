@@ -10,7 +10,7 @@ import { ExternalLink } from "@/components/external-link"
 const SPONSORSHIP_PACKET = "https://docs.code4hope.net/img/sponsorship_prospectus.pdf"
 
 const focusRing =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue-deep focus-visible:ring-offset-2"
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
 
 export default function SponsorsPage() {
   const featured = sponsors.filter((sponsor) => sponsor.featured)
@@ -45,7 +45,7 @@ export default function SponsorsPage() {
               <li key={sponsor.name}>
                 <ExternalLink
                   href={sponsor.devpostLink}
-                  className={cn("group flex h-16 items-center justify-center overflow-hidden rounded-lg text-sm text-slate md:h-20", focusRing)}
+                  className={cn("group flex h-16 items-center justify-center overflow-hidden rounded-xl text-sm text-slate md:h-20", focusRing)}
                 >
                   <Image
                     src={src}
@@ -125,7 +125,7 @@ export default function SponsorsPage() {
                 {ORG.fiscalSponsor}. Questions go to{" "}
                 <a
                   href={`mailto:${ORG.email}`}
-                  className="rounded-sm text-ink underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue-deep focus-visible:ring-offset-2"
+                  className="rounded-sm text-ink underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
                 >
                   {ORG.email}
                 </a>

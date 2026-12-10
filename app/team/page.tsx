@@ -8,7 +8,7 @@ import { ExternalLink } from "@/components/external-link"
 const totalMembers = teamGroups.reduce((sum, group) => sum + group.members.length, 0)
 
 const focusRing =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue-deep focus-visible:ring-offset-2"
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
 
 export default function TeamPage() {
   return (

@@ -61,7 +61,7 @@ const steps = [
         Send your application to{" "}
         <a
           href={applyHref}
-          className="rounded-sm text-ink underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue-deep focus-visible:ring-offset-2"
+          className="rounded-sm text-ink underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
         >
           {ORG.chapterEmail}
         </a>{" "}
@@ -174,7 +174,7 @@ export default function ChaptersPage() {
               The short version. The{" "}
               <a
                 href={ORG.chapterGuideUrl}
-                className="rounded-sm text-ink underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue-deep focus-visible:ring-offset-2"
+                className="rounded-sm text-ink underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
               >
                 chapter guide
               </a>{" "}

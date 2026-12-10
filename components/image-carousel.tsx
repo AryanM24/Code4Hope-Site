@@ -73,7 +73,7 @@ export function ImageCarousel() {
               alt={index === currentIndex ? `Code4Hope event photo ${index + 1} of ${images.length}` : ""}
               fill
               sizes="(min-width: 1024px) 384px, 50vw"
-              className="rounded-2xl object-cover shadow-card outline outline-1 -outline-offset-1 outline-black/10"
+              className="rounded-2xl object-cover shadow-card outline outline-1 -outline-offset-1 outline-image-outline"
               draggable={false}
             />
           </div>
@@ -92,7 +92,7 @@ export function ImageCarousel() {
           >
             <span
               className={`block h-2 w-2 rounded-full transition-colors duration-150 ${
-                index === currentIndex ? "bg-ink" : "bg-hairline hover:bg-stone"
+                index === currentIndex ? "bg-ink" : "bg-control hover:bg-slate"
               }`}
             />
           </button>

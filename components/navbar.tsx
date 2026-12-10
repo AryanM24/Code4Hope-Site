@@ -54,10 +54,10 @@ export function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 w-full border-b border-hairline bg-canvas/90 backdrop-blur-md supports-[backdrop-filter]:bg-canvas/80">
+      <header className="sticky top-0 z-header w-full border-b border-hairline bg-glass backdrop-blur-md">
         <div className="container mx-auto px-4 md:px-6">
           <div className="flex h-16 items-center justify-between gap-6">
-            <Link href="/" className="flex shrink-0 items-center rounded-md" aria-label="Code4Hope home">
+            <Link href="/" className="flex shrink-0 items-center rounded-xl" aria-label="Code4Hope home">
               <Image
                 src="/c4h_logo1.png"
                 alt="Code4Hope"
@@ -118,7 +118,7 @@ export function Navbar() {
           `invisible` keep it out of the tab order and away from clicks while
           it is closed. */}
       <div
-        className={`fixed inset-0 z-[60] bg-black/40 transition-opacity ease-smooth-out lg:hidden ${
+        className={`fixed inset-0 z-menu-backdrop bg-scrim-light transition-opacity ease-smooth-out lg:hidden ${
           isMenuOpen ? "opacity-100 duration-[250ms]" : "pointer-events-none opacity-0 duration-150"
         }`}
         onClick={closeMenu}
@@ -132,7 +132,7 @@ export function Navbar() {
         aria-label="Menu"
         inert={!isMenuOpen}
         data-lenis-prevent
-        className={`fixed right-0 top-0 z-[61] flex h-full w-[85%] max-w-xs flex-col bg-canvas shadow-modal transition-[transform,visibility] ease-smooth-out lg:hidden ${
+        className={`fixed right-0 top-0 z-menu flex h-full w-[85%] max-w-xs flex-col bg-canvas shadow-modal transition-[transform,visibility] ease-smooth-out lg:hidden ${
           isMenuOpen ? "visible translate-x-0 duration-300" : "invisible translate-x-full duration-200"
         }`}
       >

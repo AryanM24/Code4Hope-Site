@@ -27,6 +27,7 @@ export default tseslint.config(
       "code4hope/no-nested-main": "error",
       "code4hope/json-ld-component": "error",
       "code4hope/external-link": "error",
+      "code4hope/color-tokens": "error",
     },
   },
   {

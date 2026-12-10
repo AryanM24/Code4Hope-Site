@@ -23,7 +23,7 @@ export function PolicyDetailDialog({
   return (
     <div
       data-lenis-prevent
-      className={`${exiting ? "overlay-exit pointer-events-none" : "overlay-enter"} fixed inset-0 z-50 flex items-end justify-center bg-black/60 sm:items-center sm:p-4`}
+      className={`${exiting ? "overlay-exit pointer-events-none" : "overlay-enter"} fixed inset-0 z-overlay flex items-end justify-center bg-scrim sm:items-center sm:p-4`}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -34,7 +34,7 @@ export function PolicyDetailDialog({
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={descId}
-        className={`${exiting ? "dialog-exit" : "dialog-enter"} flex max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-t-2xl bg-canvas shadow-2xl sm:max-h-[calc(100dvh-2rem)] sm:rounded-2xl`}
+        className={`${exiting ? "dialog-exit" : "dialog-enter"} flex max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-t-2xl bg-canvas shadow-card sm:max-h-[calc(100dvh-2rem)] sm:rounded-2xl`}
       >
         <div className="flex items-start justify-between gap-4 border-b border-hairline p-5 md:p-6">
           <div className="min-w-0 space-y-1">
@@ -51,7 +51,7 @@ export function PolicyDetailDialog({
             type="button"
             onClick={onClose}
             aria-label={`Close ${policy.title}`}
-            className="-mr-2 -mt-1 flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full text-slate transition-colors duration-150 hover:bg-surface hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue-deep"
+            className="-mr-2 -mt-1 flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full text-slate transition-colors duration-150 hover:bg-surface hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
           >
             <X aria-hidden className="h-5 w-5" strokeWidth={1.5} />
           </button>

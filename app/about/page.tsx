@@ -7,10 +7,10 @@ import { ORG } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 
 const focusRing =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue-deep focus-visible:ring-offset-2"
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
 
 const textLink = cn(
-  "group inline-flex items-center gap-2 rounded-sm font-medium text-brand-blue-deep underline-offset-4 hover:underline",
+  "group inline-flex items-center gap-2 rounded-sm font-medium text-link underline-offset-4 hover:underline",
   focusRing,
 )
 
@@ -223,13 +223,13 @@ export default function AboutPage() {
                     aria-hidden="true"
                     className={cn(
                       "absolute left-0 top-1 h-4 w-4 rounded-full border-4 border-canvas",
-                      milestone.next ? "bg-brand-blue ring-1 ring-brand-blue" : "bg-ink ring-1 ring-hairline",
+                      milestone.next ? "bg-accent ring-1 ring-accent" : "bg-ink ring-1 ring-hairline",
                     )}
                   />
                   <p className="mb-1 flex flex-wrap items-center gap-2 text-sm tabular-nums text-slate">
                     <span>{milestone.date}</span>
                     {milestone.next && (
-                      <span className="rounded-full bg-brand-blue-200 px-2 py-0.5 text-xs font-medium text-brand-blue-deep">
+                      <span className="rounded-full bg-accent-soft px-2 py-0.5 text-xs font-medium text-link">
                         Next
                       </span>
                     )}

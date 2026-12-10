@@ -1,3 +1,4 @@
+import { colors } from "@/lib/tokens"
 import type { MetadataRoute } from "next"
 import { ORG } from "@/lib/seo"
 
@@ -10,8 +11,8 @@ export default function manifest(): MetadataRoute.Manifest {
     start_url: "/",
     scope: "/",
     display: "browser",
-    background_color: "#ffffff",
-    theme_color: "#ffffff",
+    background_color: colors.canvas,
+    theme_color: colors.canvas,
     lang: "en-US",
     categories: ["education", "nonprofit"],
     icons: [

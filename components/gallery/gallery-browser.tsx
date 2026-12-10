@@ -19,7 +19,7 @@ const categories = [
 ] as const
 
 // Photos get a faint black hairline so light edges don't bleed into the page.
-const PHOTO_OUTLINE = "outline outline-1 -outline-offset-1 outline-black/10"
+const PHOTO_OUTLINE = "outline outline-1 -outline-offset-1 outline-image-outline"
 
 export function GalleryBrowser({ images: galleryImages }: { images: GalleryImage[] }) {
   const [selectedCategory, setSelectedCategory] = useState<string>("all")
@@ -80,9 +80,9 @@ export function GalleryBrowser({ images: galleryImages }: { images: GalleryImage
                   onClick={() => setSelectedCategory(category.id)}
                   aria-pressed={selectedCategory === category.id}
                   className={clsx(
-                    "h-9 rounded-full px-4 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue-deep",
+                    "h-9 rounded-full px-4 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus",
                     selectedCategory === category.id
-                      ? "bg-primary text-primary-foreground"
+                      ? "bg-ink text-inverse"
                       : "border border-hairline bg-canvas text-slate hover:bg-surface hover:text-ink",
                   )}
                 >
@@ -107,7 +107,7 @@ export function GalleryBrowser({ images: galleryImages }: { images: GalleryImage
                   placeholder="Search"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="h-9 w-full rounded-full border border-hairline bg-canvas pl-9 pr-4 text-sm text-ink placeholder:text-slate focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue-deep"
+                  className="h-9 w-full rounded-full border border-control bg-canvas pl-9 pr-4 text-sm text-ink placeholder:text-slate focus:outline-none focus-visible:ring-2 focus-visible:ring-focus"
                 />
               </div>
 
@@ -123,7 +123,7 @@ export function GalleryBrowser({ images: galleryImages }: { images: GalleryImage
                     aria-pressed={isGridView === grid}
                     aria-label={label}
                     className={clsx(
-                      "flex h-8 w-8 items-center justify-center rounded-full transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue-deep",
+                      "flex h-8 w-8 items-center justify-center rounded-full transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus",
                       isGridView === grid ? "bg-surface text-ink" : "text-slate hover:text-ink",
                     )}
                   >
@@ -149,7 +149,7 @@ export function GalleryBrowser({ images: galleryImages }: { images: GalleryImage
                   <button
                     type="button"
                     onClick={() => setSelectedIndex(index)}
-                    className="group block w-full rounded-xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue-deep focus-visible:ring-offset-4"
+                    className="group block w-full rounded-xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-4"
                   >
                     <div className={clsx("relative aspect-[4/3] overflow-hidden rounded-xl bg-surface", PHOTO_OUTLINE)}>
                       <Image
@@ -182,7 +182,7 @@ export function GalleryBrowser({ images: galleryImages }: { images: GalleryImage
                     onClick={() => setSelectedIndex(index)}
                     aria-label={`Open photo: ${image.alt}`}
                     className={clsx(
-                      "relative h-56 flex-shrink-0 overflow-hidden rounded-lg bg-surface transition-opacity duration-150 hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue-deep md:h-auto md:min-h-[15rem] md:w-1/3",
+                      "relative h-56 flex-shrink-0 overflow-hidden rounded-xl bg-surface transition-opacity duration-150 hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus md:h-auto md:min-h-[15rem] md:w-1/3",
                       PHOTO_OUTLINE,
                     )}
                   >
@@ -250,12 +250,12 @@ function Lightbox({
   const { dialogRef, closeRef } = useDialog(onClose, onKey)
 
   const navButton =
-    "flex h-10 w-10 items-center justify-center rounded-full bg-black/50 text-white transition-colors duration-150 hover:bg-black/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+    "flex h-10 w-10 items-center justify-center rounded-full bg-scrim text-inverse transition-colors duration-150 hover:bg-scrim-heavy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inverse"
 
   return (
     <div
       data-lenis-prevent
-      className={clsx(exiting ? "overlay-exit pointer-events-none" : "overlay-enter", "fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-2 md:p-4")}
+      className={clsx(exiting ? "overlay-exit pointer-events-none" : "overlay-enter", "fixed inset-0 z-overlay flex items-center justify-center bg-scrim-heavy p-2 md:p-4")}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose()
       }}
@@ -267,7 +267,7 @@ function Lightbox({
         aria-labelledby={titleId}
         className="relative flex max-h-full w-full max-w-6xl flex-col overflow-hidden rounded-2xl bg-canvas"
       >
-        <div className="relative h-[55vh] bg-black md:h-[70vh]">
+        <div className="relative h-[55vh] bg-ink md:h-[70vh]">
           <Image key={image.id} src={image.src} alt={image.alt} fill sizes="100vw" className="object-contain" />
           <button
             ref={closeRef}

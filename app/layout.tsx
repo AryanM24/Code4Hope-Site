@@ -1,3 +1,4 @@
+import { colors } from "@/lib/tokens"
 import type React from "react"
 import { JsonLd } from "@/components/json-ld"
 import type { Metadata, Viewport } from "next"
@@ -22,7 +23,7 @@ const dmSans = DM_Sans({
 })
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: colors.canvas,
   colorScheme: "light",
 }
 

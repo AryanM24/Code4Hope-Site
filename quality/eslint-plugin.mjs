@@ -190,6 +190,51 @@ const externalLink = {
         },
 }
 
+const rawColorPattern = /#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3,4})\b|\b(?:rgba?|hsla?|oklch|oklab|lab|lch|hwb|color-mix)\(/i
+const colorUtility =
+  /^(?:text|bg|border(?:-[xytrbl])?|ring|ring-offset|from|via|to|fill|stroke|outline|divide|decoration|placeholder|caret|accent|shadow)-(.+)$/
+const fontSize = /^(?:xs|sm|base|lg|[2-9]?xl)$/
+const tailwindPalette =
+  /^(?:white|black|(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-\d{2,3})$/
+
+const classProblems = (text) =>
+  text.split(/\s+/).flatMap((token) => {
+    const utility = token.replace(/^(?:[\w-]*(?:\[[^\]]*\])?[\w-]*:)+/, "").replace(/^[!-]/, "")
+    if (/^z-(?:\d+|\[.+\])$/.test(utility)) return [{ messageId: "zIndex", data: { token } }]
+    const match = utility.match(colorUtility)
+    if (!match) return []
+    const [value, alpha] = match[1].split("/")
+    if (value.startsWith("[") && /#|rgb|hsl|color|oklch/.test(value)) return [{ messageId: "arbitraryColor", data: { token } }]
+    if (tailwindPalette.test(value)) return [{ messageId: "palette", data: { token } }]
+    if (alpha !== undefined && !fontSize.test(value)) return [{ messageId: "alpha", data: { token } }]
+    return []
+  })
+
+/** @type {import("eslint").Rule.RuleModule} */
+const colorTokens = {
+  meta: {
+    type: "problem",
+    messages: {
+      raw: "Raw colour \"{{text}}\". Colours live only in lib/tokens.ts: use a role from there (bg-surface, text-slate, ...), or add a role to lib/tokens.ts if none fits.",
+      palette:
+        "\"{{token}}\" is not a colour token, so Tailwind generates nothing for it. Use a role from lib/tokens.ts: text-inverse on dark or image backgrounds, bg-ink, bg-scrim for overlays.",
+      alpha:
+        "\"{{token}}\" fakes a shade with opacity. Use a solid role from lib/tokens.ts (for example text-inverse-muted, bg-surface), or a scrim role for overlays.",
+      arbitraryColor: "\"{{token}}\" hardcodes a colour. Add a role to lib/tokens.ts and use its class.",
+      zIndex: "\"{{token}}\" hardcodes a z-index. Use a layer from lib/tokens.ts (z-header, z-overlay, z-menu-backdrop, z-menu), or add one there.",
+    },
+    schema: [],
+  },
+  create: (context) =>
+    relative(context) === "lib/tokens.ts"
+      ? {}
+      : eachText(context, (text) => {
+          const raw = text.match(rawColorPattern)
+          if (raw) return { messageId: "raw", data: { text: raw[0] } }
+          return classProblems(text)[0] ?? null
+        }),
+}
+
 const plugin = {
   meta: { name: "code4hope" },
   rules: {
@@ -199,6 +244,7 @@ const plugin = {
     "no-nested-main": noNestedMain,
     "json-ld-component": jsonLdComponent,
     "external-link": externalLink,
+    "color-tokens": colorTokens,
   },
 }
 

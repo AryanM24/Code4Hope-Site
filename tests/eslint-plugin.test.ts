@@ -76,3 +76,20 @@ tester.run("external-link", rules["external-link"], {
   ],
   invalid: [{ code: `const a = <a href="https://x.org" target="_blank">X</a>`, filename: page, errors: [{ messageId: "blank" }] }],
 })
+
+tester.run("color-tokens", rules["color-tokens"], {
+  valid: [
+    { code: `const a = <p className="text-slate hover:text-ink bg-surface text-sm/6 w-1/2 z-overlay" />`, filename: page },
+    { code: `const colors = { ink: "#09090b" }`, filename: at("lib/tokens.ts") },
+    { code: `const a = <a href="https://example.org/#faq">x</a>`, filename: page },
+  ],
+  invalid: [
+    { code: `const a = <p className="text-white/80" />`, filename: page, errors: [{ messageId: "palette" }] },
+    { code: `const a = <p className="hover:bg-ink/50" />`, filename: page, errors: [{ messageId: "alpha" }] },
+    { code: `const a = <p className="bg-blue-500" />`, filename: page, errors: [{ messageId: "palette" }] },
+    { code: `const a = <p className="group-hover:bg-[#ff0000]" />`, filename: page, errors: [{ messageId: "raw" }] },
+    { code: `const a = <p className="bg-[color:var(--brand)]" />`, filename: page, errors: [{ messageId: "arbitraryColor" }] },
+    { code: `const theme = { color: "rgba(0, 0, 0, 0.5)" }`, filename: page, errors: [{ messageId: "raw" }] },
+    { code: `const a = <div className="fixed z-[60]" />`, filename: page, errors: [{ messageId: "zIndex" }] },
+  ],
+})

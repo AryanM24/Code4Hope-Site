@@ -62,9 +62,9 @@ export function PastEventsFilter({
               type="button"
               onClick={() => setActiveTab(type)}
               aria-pressed={activeTab === type}
-              className={`h-9 rounded-full px-4 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue-deep ${
+              className={`h-9 rounded-full px-4 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus ${
                 activeTab === type
-                  ? "bg-primary text-primary-foreground"
+                  ? "bg-ink text-inverse"
                   : "border border-hairline bg-canvas text-slate hover:bg-surface hover:text-ink"
               }`}
             >
@@ -88,7 +88,7 @@ export function PastEventsFilter({
             placeholder="Search"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="h-9 w-full rounded-full border border-hairline bg-canvas pl-9 pr-4 text-sm text-ink placeholder:text-slate focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue-deep"
+            className="h-9 w-full rounded-full border border-control bg-canvas pl-9 pr-4 text-sm text-ink placeholder:text-slate focus:outline-none focus-visible:ring-2 focus-visible:ring-focus"
           />
         </div>
       </div>

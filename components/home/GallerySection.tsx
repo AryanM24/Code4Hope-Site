@@ -36,7 +36,7 @@ export function GallerySection() {
                   className="group block rounded-2xl"
                 >
                   <figure>
-                    <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-surface outline outline-1 -outline-offset-1 outline-black/10">
+                    <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-surface outline outline-1 -outline-offset-1 outline-image-outline">
                       <Image
                         src={image.src}
                         alt=""

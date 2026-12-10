@@ -34,7 +34,7 @@ export function YouTubeFacade({ src, title }: { src: string; title: string }) {
       type="button"
       onClick={() => setPlaying(true)}
       aria-label={`Play video: ${title}`}
-      className="group relative block aspect-video w-full overflow-hidden rounded-xl bg-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue-deep focus-visible:ring-offset-2"
+      className="group relative block aspect-video w-full overflow-hidden rounded-xl bg-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
     >
       {videoId && !thumbFailed && (
         <Image
@@ -47,7 +47,7 @@ export function YouTubeFacade({ src, title }: { src: string; title: string }) {
         />
       )}
       <span className="absolute inset-0 grid place-items-center">
-        <span className="grid h-14 w-20 place-items-center rounded-2xl bg-black/70 text-white transition-colors duration-150 group-hover:bg-[#ff0000]">
+        <span className="grid h-14 w-20 place-items-center rounded-2xl bg-scrim text-inverse transition-colors duration-150 group-hover:bg-video-play">
           <svg viewBox="0 0 24 24" className="ml-0.5 h-7 w-7" fill="currentColor" aria-hidden="true">
             <path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14z" />
           </svg>

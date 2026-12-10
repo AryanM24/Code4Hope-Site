@@ -16,12 +16,12 @@ export type Tab = {
 }
 
 const focusRing =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue-deep focus-visible:ring-offset-2"
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
 
-const imageOutline = "outline outline-1 -outline-offset-1 outline-black/10"
+const imageOutline = "outline outline-1 -outline-offset-1 outline-image-outline"
 
 const textLink = clsx(
-  "group inline-flex items-center gap-2 rounded-sm font-medium text-brand-blue-deep underline-offset-4 hover:underline",
+  "group inline-flex items-center gap-2 rounded-sm font-medium text-link underline-offset-4 hover:underline",
   focusRing,
 )
 
@@ -92,7 +92,7 @@ export function AboutTabs({ tabs }: { tabs: [Tab, ...Tab[]] }) {
                       onClick={() => select(tab.id)}
                       onKeyDown={(event) => onTabKeyDown(event, index)}
                       className={clsx(
-                        "flex h-10 shrink-0 items-center gap-3 whitespace-nowrap rounded-lg px-3 text-left text-sm font-medium transition-colors duration-150 md:text-base",
+                        "flex h-10 shrink-0 items-center gap-3 whitespace-nowrap rounded-xl px-3 text-left text-sm font-medium transition-colors duration-150 md:text-base",
                         focusRing,
                         selected ? "bg-surface text-ink" : "text-slate hover:bg-surface hover:text-ink",
                       )}
@@ -101,7 +101,7 @@ export function AboutTabs({ tabs }: { tabs: [Tab, ...Tab[]] }) {
                         aria-hidden="true"
                         className={clsx(
                           "hidden h-1.5 w-1.5 rounded-full transition-colors duration-150 md:block",
-                          selected ? "bg-brand-blue" : "bg-hairline",
+                          selected ? "bg-accent" : "bg-hairline",
                         )}
                       />
                       {tab.label}

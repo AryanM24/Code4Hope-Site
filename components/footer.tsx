@@ -94,13 +94,13 @@ function GitHubIcon(props: React.SVGProps<SVGSVGElement>) {
 const socialIcons = { Instagram: InstagramIcon, LinkedIn: LinkedInIcon, TikTok: TikTokIcon, X: XIcon, GitHub: GitHubIcon }
 
 const linkClass =
-  "rounded-sm text-sm text-white/65 transition-colors duration-150 hover:text-white focus-visible:text-white"
+  "rounded-sm text-sm text-inverse-muted transition-colors duration-150 hover:text-inverse focus-visible:text-inverse"
 
 export function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="mt-24 bg-ink py-16 text-white">
+    <footer className="mt-24 bg-ink py-16 text-inverse">
       <div className="container mx-auto px-4 md:px-6">
         <div className="grid gap-12 md:grid-cols-12 md:gap-8">
           <div className="space-y-6 md:col-span-5">
@@ -111,7 +111,7 @@ export function Footer() {
               height={56}
               className="h-14 w-14 rounded-2xl"
             />
-            <p className="max-w-sm text-sm leading-6 text-white/65">
+            <p className="max-w-sm text-sm leading-6 text-inverse-muted">
               A student-run nonprofit that runs hackathons for high school students. Fiscally
               sponsored by The Hack Foundation (Hack Club), a 501(c)(3) nonprofit.
             </p>
@@ -124,7 +124,7 @@ export function Footer() {
                     <ExternalLink
                       href={url}
                       aria-label={`${ORG.name} on ${name}`}
-                      className="grid h-10 w-10 place-items-center rounded-full text-white/65 transition-colors duration-150 hover:bg-white/10 hover:text-white"
+                      className="grid h-10 w-10 place-items-center rounded-full text-inverse-muted transition-colors duration-150 hover:bg-inverse-subtle hover:text-inverse"
                     >
                       <Icon className="h-5 w-5" />
                     </ExternalLink>
@@ -137,7 +137,7 @@ export function Footer() {
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-7">
             {columns.map((column) => (
               <div key={column.title}>
-                <h2 className="text-sm font-semibold text-white">{column.title}</h2>
+                <h2 className="text-sm font-semibold text-inverse">{column.title}</h2>
                 <ul className="mt-4 space-y-3">
                   {column.links.map((link) => (
                     <li key={link.label}>
@@ -162,9 +162,9 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-2 border-t border-white/10 pt-8 text-sm text-white/55 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-white/55">© {year} Code4Hope. All rights reserved.</p>
-          <p className="text-white/55">Run by students, for students.</p>
+        <div className="mt-12 flex flex-col gap-2 border-t border-inverse-subtle pt-8 text-sm text-inverse-muted sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-inverse-muted">© {year} Code4Hope. All rights reserved.</p>
+          <p className="text-inverse-muted">Run by students, for students.</p>
         </div>
       </div>
     </footer>

@@ -19,9 +19,10 @@
         "tests/eslint-plugin.test.ts"
       ],
       "rules": [
-        "code4hope/no-season-range"
+        "code4hope/no-season-range",
+        "code4hope/color-tokens"
       ],
-      "reason": "The rule's own test fixtures contain the season ranges it must reject"
+      "reason": "The rules' own test fixtures contain the season ranges and raw colours they must reject"
     }
   ],
   "linkCheckSkips": [

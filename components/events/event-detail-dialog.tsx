@@ -34,7 +34,7 @@ export function EventDetailDialog({
   return (
     <div
       data-lenis-prevent
-      className={`${exiting ? "overlay-exit pointer-events-none" : "overlay-enter"} fixed inset-0 z-50 flex items-end justify-center bg-black/60 sm:items-center sm:p-4`}
+      className={`${exiting ? "overlay-exit pointer-events-none" : "overlay-enter"} fixed inset-0 z-overlay flex items-end justify-center bg-scrim sm:items-center sm:p-4`}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -45,7 +45,7 @@ export function EventDetailDialog({
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={descId}
-        className={`${exiting ? "dialog-exit" : "dialog-enter"} flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-hidden rounded-t-2xl bg-canvas shadow-2xl sm:max-h-[calc(100dvh-2rem)] sm:rounded-2xl`}
+        className={`${exiting ? "dialog-exit" : "dialog-enter"} flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-hidden rounded-t-2xl bg-canvas shadow-card sm:max-h-[calc(100dvh-2rem)] sm:rounded-2xl`}
       >
         {/* Header */}
         <div className="flex items-start justify-between gap-4 border-b border-hairline p-5 md:p-6">
@@ -63,7 +63,7 @@ export function EventDetailDialog({
             type="button"
             onClick={onClose}
             aria-label={`Close ${event.name} details`}
-            className="-mr-2 -mt-1 flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full text-slate transition-colors duration-150 hover:bg-surface hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue-deep"
+            className="-mr-2 -mt-1 flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full text-slate transition-colors duration-150 hover:bg-surface hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
           >
             <X aria-hidden className="h-5 w-5" strokeWidth={1.5} />
           </button>
@@ -90,9 +90,9 @@ export function EventDetailDialog({
                       <ExternalLink
                         key={link.name}
                         href={link.url}
-                        className={`flex items-center justify-between rounded-xl px-4 py-3 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue-deep focus-visible:ring-offset-2 md:text-base ${
+                        className={`flex items-center justify-between rounded-xl px-4 py-3 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 md:text-base ${
                           link.type === "primary"
-                            ? "bg-primary text-primary-foreground hover:bg-charcoal"
+                            ? "bg-ink text-inverse hover:bg-charcoal"
                             : "border border-hairline bg-canvas text-ink hover:bg-surface"
                         }`}
                       >
@@ -166,7 +166,7 @@ export function EventDetailDialog({
                           alt=""
                           width={40}
                           height={40}
-                          className="h-10 w-10 flex-shrink-0 rounded-full bg-surface object-cover outline outline-1 -outline-offset-1 outline-black/10"
+                          className="h-10 w-10 flex-shrink-0 rounded-full bg-surface object-cover outline outline-1 -outline-offset-1 outline-image-outline"
                         />
                         <div className="min-w-0 flex-1">
                           <p className="text-sm font-medium text-ink">{j.name}</p>
