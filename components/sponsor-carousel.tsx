@@ -1,5 +1,6 @@
 import Image from "next/image"
 import { sponsors } from "@/lib/data/sponsors"
+import { ExternalLink } from "@/components/external-link"
 
 // Sponsors come from the list in lib/data/sponsors.ts. A server component:
 // the strip is plain HTML plus a CSS animation, with no JavaScript.
@@ -7,14 +8,12 @@ import { sponsors } from "@/lib/data/sponsors"
 // The strip scrolls slowly with a CSS animation. It pauses while hovered or
 // while a logo has keyboard focus, and under "reduce motion" it becomes a
 // static, wrapped row of logos instead.
-const SponsorCarousel = () => {
+export function SponsorCarousel() {
   const renderSet = (copy: boolean) =>
     sponsors.map((sponsor) => (
       <li key={`${copy ? "copy-" : ""}${sponsor.name}`} className="shrink-0 px-3">
-        <a
+        <ExternalLink
           href={sponsor.devpostLink}
-          target="_blank"
-          rel="noopener noreferrer"
           tabIndex={copy ? -1 : undefined}
           className="flex h-24 w-48 items-center justify-center px-4 opacity-80 transition-opacity duration-150 hover:opacity-100 focus-visible:opacity-100 md:h-28 md:w-56"
         >
@@ -30,7 +29,7 @@ const SponsorCarousel = () => {
               sponsor.invertColors ? "invert" : ""
             }`}
           />
-        </a>
+        </ExternalLink>
       </li>
     ))
 
@@ -49,5 +48,3 @@ const SponsorCarousel = () => {
     </div>
   )
 }
-
-export default SponsorCarousel

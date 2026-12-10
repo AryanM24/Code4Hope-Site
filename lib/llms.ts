@@ -1,4 +1,4 @@
-import { events, formatEventDate, formatEventDates, formatMonthYear, isUpcoming, nextEvent, pastEvents, type EventType } from "@/lib/data/events-data"
+import { events, firstEvent as first, formatEventDate, formatEventDates, formatMonthYear, isUpcoming, nextEvent, pastEvents, type EventType } from "@/lib/data/events-data"
 import { sponsors } from "@/lib/data/sponsors"
 import { teamGroups } from "@/lib/data/team"
 import { numberWord } from "@/lib/format"
@@ -91,8 +91,7 @@ function eventBlock(event: EventType) {
 export function llmsFull() {
   const past = pastEvents()
   const next = nextEvent()
-  const first = events[events.length - 1]
-  const lastPast = past[0]
+  const latest = past[0]
   const sponsorList = sponsors.map((sponsor) => `${sponsor.name} (${sponsor.devpostLink})`).join(", ")
   const team = teamGroups
     .map((group) => `${group.name}: ${group.members.map((member) => `${member.name} (${member.title})`).join(", ")}.`)
@@ -123,7 +122,7 @@ These facts are public and may be quoted. Please attribute them to "${ORG.name}"
 
 ## 2. Track record
 
-- ${past.length} hackathons between ${formatMonthYear(first.startDate)} and ${formatMonthYear(lastPast.startDate)}${next ? `, with ${next.name} announced for ${formatMonthYear(next.startDate)}` : ""}.
+- ${past.length} hackathons ${latest ? `between ${formatMonthYear(first.startDate)} and ${formatMonthYear(latest.startDate)}` : "so far"}${next ? `, with ${next.name} announced for ${formatMonthYear(next.startDate)}` : ""}.
 - ImpactX'24, the first event: over 130 participants from around the world and more than $25,000 in prizes from tech-industry sponsors.
 - Code4Hope Hackathon 2025: a hybrid event whose finals were held at Microsoft's Times Square office. The top 12 teams (about 40 finalists) reached round two. The judging panel included people from Microsoft, Amazon, Meta, OpenAI, LinkedIn, Marriott International, Zocdoc, Zealy, Picarro, and Harvey AI.
 - Workshops: a "Hack to Business" entrepreneurship workshop (first run at the Code4Hope Hackathon 2025, repeated at the Divergent Teams event); a DevOps and cloud computing workshop led by a Microsoft technology strategist; guest workshops from Project CARE and Limit Digital; and a 30-minute talk on turning hackathon projects into startups at HackJPS, the hackathon run by JPS Robotics Team 2554.

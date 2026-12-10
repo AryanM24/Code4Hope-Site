@@ -7,7 +7,7 @@ import { usePresence, setQueryParam } from "@/components/overlay";
 import { legalPolicies } from "@/lib/data/legal-policies";
 
 // The dialog's code is only fetched when a visitor opens a policy.
-const PolicyDetailDialog = dynamic(() => import("./policy-detail-dialog"), { ssr: false });
+const PolicyDetailDialog = dynamic(() => import("./policy-detail-dialog").then((module) => module.PolicyDetailDialog), { ssr: false });
 
 // Shows the policy dialog for ?policy=<id>. Renders nothing in the server HTML;
 // the dialog is a fixed overlay, so the page never shifts when it opens.

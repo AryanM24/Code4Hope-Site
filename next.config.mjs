@@ -7,6 +7,7 @@ const remoteImageHosts = [
   'd2dmyh35ffsxbl.cloudfront.net',
   'docs.code4hope.net',
   'encrypted-tbn0.gstatic.com',
+  'i.ytimg.com',
   'lh3.googleusercontent.com',
   'media.licdn.com',
   'ml-eu.globenewswire.com',

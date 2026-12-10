@@ -22,7 +22,7 @@ import "lenis/dist/lenis.css";
 //   scroll areas carry `data-lenis-prevent` so they scroll natively.
 // - A route change jumps to the top immediately instead of carrying the
 //   previous page's scroll momentum over.
-export default function SmoothScroll() {
+export function SmoothScroll() {
   const lenisRef = useRef<Lenis | null>(null);
   const pathname = usePathname();
   const firstPath = useRef(true);
@@ -44,7 +44,7 @@ export default function SmoothScroll() {
       const lenis = lenisRef.current;
       if (!lenis || event.defaultPrevented || event.button !== 0) return;
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      const anchor = (event.target as Element | null)?.closest?.("a[href*='#']");
+      const anchor = event.target instanceof Element ? event.target.closest("a[href*='#']") : null;
       if (!(anchor instanceof HTMLAnchorElement) || anchor.target === "_blank") return;
 
       const url = new URL(anchor.href);
@@ -63,7 +63,7 @@ export default function SmoothScroll() {
     const start = () => {
       if (lenisRef.current || loading) return;
       loading = true;
-      import("lenis").then(({ default: LenisClass }) => {
+      void import("lenis").then(({ default: LenisClass }) => {
         loading = false;
         if (cancelled || reduceMotion.matches || lenisRef.current) return;
         lenisRef.current = new LenisClass({ autoRaf: true, stopInertiaOnNavigate: true });

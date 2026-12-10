@@ -7,7 +7,7 @@ import { usePresence, setQueryParam } from "@/components/overlay";
 import { events, resolveEventId } from "@/lib/data/events-data";
 
 // The dialog's code is only fetched when a visitor opens an event.
-const EventDetailDialog = dynamic(() => import("./event-detail-dialog"), { ssr: false });
+const EventDetailDialog = dynamic(() => import("./event-detail-dialog").then((module) => module.EventDetailDialog), { ssr: false });
 
 // Shows the detail dialog for ?event=<id>. Reading the query string is the only
 // thing on /events that has to wait for the browser, so it lives in this small

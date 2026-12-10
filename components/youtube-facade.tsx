@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 
 // A click-to-load YouTube player. Until the visitor presses play this is just
 // the video's thumbnail and a button, so opening a dialog does not pull in
@@ -36,14 +37,11 @@ export function YouTubeFacade({ src, title }: { src: string; title: string }) {
       className="group relative block aspect-video w-full overflow-hidden rounded-xl bg-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue-deep focus-visible:ring-offset-2"
     >
       {videoId && !thumbFailed && (
-        // A plain <img>: the thumbnail comes straight from YouTube's image CDN,
-        // which is not one of the optimizer's allowed hosts.
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
+        <Image
           src={`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`}
           alt=""
-          loading="lazy"
-          decoding="async"
+          fill
+          sizes="(max-width: 768px) 100vw, 720px"
           onError={() => setThumbFailed(true)}
           className="absolute inset-0 h-full w-full object-cover opacity-90 transition-opacity duration-150 group-hover:opacity-100"
         />

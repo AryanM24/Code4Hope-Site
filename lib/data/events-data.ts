@@ -52,7 +52,7 @@ export interface EventType {
   videoEmbed?: string;
 }
 
-export const events: EventType[] = [
+export const events: [EventType, ...EventType[]] = [
   {
     id: "impactx-27",
     name: "ImpactX'27",
@@ -386,15 +386,17 @@ export function validateEvents(list: readonly EventType[]) {
     if (event.locations.length === 0) problems.push(`${event.id}: needs at least one location`);
     if (event.socialImages.length === 0) problems.push(`${event.id}: needs at least one social image`);
   }
-  for (let i = 1; i < list.length; i++) {
-    if (list[i].startDate > list[i - 1].startDate) problems.push(`${list[i].id}: events must be listed newest first`);
-  }
+  list.forEach((event, index) => {
+    const newer = list[index - 1];
+    if (newer && event.startDate > newer.startDate) problems.push(`${event.id}: events must be listed newest first`);
+  });
   if (problems.length > 0) throw new Error(`Invalid events in lib/data/events-data.ts:\n- ${problems.join("\n- ")}`);
 }
 
 validateEvents(events);
 
 const upcomingEvents = () => events.filter((event) => isUpcoming(event));
+export const firstEvent = events.reduce((oldest, event) => (event.startDate < oldest.startDate ? event : oldest));
 export const pastEvents = () => events.filter((event) => !isUpcoming(event));
 export const nextEvent = () => [...upcomingEvents()].sort((a, b) => a.startDate.localeCompare(b.startDate))[0];
 

@@ -1,9 +1,8 @@
 import type { Metadata } from "next"
-import { events, formatEventDate, nextEvent } from "@/lib/data/events-data"
+import { firstEvent as first, formatEventDate, nextEvent } from "@/lib/data/events-data"
 import { OG_IMAGE, pageMetadata } from "@/lib/seo"
 
 const next = nextEvent()
-const first = events[events.length - 1]
 const when = next ? formatEventDate(next.startDate, next.endDate, "long") : ""
 const nextImage = next?.socialImages[0]
 

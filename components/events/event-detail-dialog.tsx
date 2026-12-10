@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { ExternalLink, X } from "lucide-react";
+import { ExternalLink as ExternalLinkIcon, X } from "lucide-react";
+import { ExternalLink } from "@/components/external-link";
 import { useId } from "react";
 import { useDialog } from "@/components/overlay";
 import { EventDates, EventFacts } from "@/components/events/event-facts";
@@ -17,7 +18,7 @@ function SectionHeading({ children }: { children: React.ReactNode }) {
 }
 
 // --- Event detail modal ---
-export default function EventDetailDialog({
+export function EventDetailDialog({
   event,
   exiting,
   onClose,
@@ -86,23 +87,18 @@ export default function EventDetailDialog({
                   <SectionHeading>Links</SectionHeading>
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     {event.links.map((link) => (
-                      <a
+                      <ExternalLink
                         key={link.name}
                         href={link.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
                         className={`flex items-center justify-between rounded-xl px-4 py-3 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue-deep focus-visible:ring-offset-2 md:text-base ${
                           link.type === "primary"
                             ? "bg-primary text-primary-foreground hover:bg-charcoal"
                             : "border border-hairline bg-canvas text-ink hover:bg-surface"
                         }`}
                       >
-                        <span>
-                          {link.name}
-                          <span className="sr-only"> (opens in a new tab)</span>
-                        </span>
-                        <ExternalLink aria-hidden size={16} strokeWidth={1.5} className="flex-shrink-0" />
-                      </a>
+                        <span>{link.name}</span>
+                        <ExternalLinkIcon aria-hidden size={16} strokeWidth={1.5} className="flex-shrink-0" />
+                      </ExternalLink>
                     ))}
                   </div>
                 </section>

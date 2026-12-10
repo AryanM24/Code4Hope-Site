@@ -4,6 +4,7 @@ import { useState } from "react"
 import Image from "next/image"
 import clsx from "clsx"
 import { isRemoteImage } from "@/lib/remote-image"
+import { ExternalLink } from "@/components/external-link"
 
 export interface TeamMemberCardProps {
   name: string
@@ -53,18 +54,16 @@ export function TeamMemberCard({ name, title, image, linkedin, className }: Team
         <h3 className="text-base font-semibold leading-snug text-ink">{name}</h3>
         <p className="mt-1 text-pretty text-sm leading-snug text-slate">{title}</p>
         {linkedin && (
-          <a
+          <ExternalLink
             href={linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`${name} on LinkedIn (opens in a new tab)`}
+            aria-label={`${name} on LinkedIn`}
             className="mt-3 inline-flex w-fit items-center gap-1.5 rounded-sm text-sm font-medium text-brand-blue-deep underline-offset-4 transition-colors duration-150 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue-deep focus-visible:ring-offset-2"
           >
             <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452z" />
             </svg>
             LinkedIn
-          </a>
+          </ExternalLink>
         )}
       </div>
     </article>

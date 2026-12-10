@@ -84,7 +84,7 @@ const milestones: Milestone[] = [
   ),
 ]
 
-const tabs: Tab[] = [
+const tabs: [Tab, ...Tab[]] = [
   {
     id: "mission",
     label: "Mission",
@@ -161,7 +161,7 @@ const tabs: Tab[] = [
 
 export default function AboutPage() {
   return (
-    <main className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col">
       {/* Page header */}
       <header
         className="container mx-auto px-4 pb-12 pt-20 text-center md:px-6 md:pb-16 md:pt-24"
@@ -284,6 +284,6 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   )
 }

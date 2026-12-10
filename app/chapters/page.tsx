@@ -1,4 +1,5 @@
 import { ArrowRight, Download } from "lucide-react"
+import { JsonLd } from "@/components/json-ld"
 import { Button } from "@/components/ui/button"
 import { CHAPTERS, ORG, chaptersJsonLd } from "@/lib/seo"
 
@@ -104,12 +105,9 @@ function ApplyButtons() {
 
 export default function ChaptersPage() {
   return (
-    <main className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col">
       {/* Chapter and how-to structured data, server-rendered into the page HTML. */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(chaptersJsonLd).replace(/</g, "\\u003c") }}
-      />
+      <JsonLd data={chaptersJsonLd} />
       <header className="container mx-auto px-4 pb-12 pt-20 text-center md:px-6 md:pb-16 md:pt-24">
         <h1 className="mb-6 text-balance text-5xl font-semibold leading-[1.1] tracking-[-0.05em] text-ink md:text-6xl lg:text-[80px]">
           Start a chapter
@@ -229,6 +227,6 @@ export default function ChaptersPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   )
 }

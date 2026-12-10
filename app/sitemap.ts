@@ -21,12 +21,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }))
 
   // The chapter guide is a real document people search for, so list it too.
-  const chapterGuide = ROUTES.find((route) => route.path === "/chapters")!
   return [
     ...pages,
     {
       url: `${SITE_URL}${ORG.chapterGuideUrl}`,
-      lastModified: new Date(`${chapterGuide.lastModified}T00:00:00Z`),
+      lastModified: new Date(`${ORG.chapterGuideLastModified}T00:00:00Z`),
       changeFrequency: "yearly",
       priority: 0.5,
     },

@@ -3,6 +3,7 @@ import { TeamMemberCard } from "@/components/team-member-card"
 import { teamGroups } from "@/lib/data/team"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+import { ExternalLink } from "@/components/external-link"
 
 const totalMembers = teamGroups.reduce((sum, group) => sum + group.members.length, 0)
 
@@ -11,7 +12,7 @@ const focusRing =
 
 export default function TeamPage() {
   return (
-    <main className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col">
       {/* Page header */}
       <header
         className="container mx-auto px-4 pb-12 pt-20 text-center md:px-6 md:pb-16 md:pt-24"
@@ -62,14 +63,14 @@ export default function TeamPage() {
               </p>
             </div>
             <Button asChild size="lg" className={cn("transition-[background-color,transform] active:scale-[0.96]", focusRing)}>
-              <a href="https://docs.code4hope.net/get-started/join" target="_blank" rel="noopener noreferrer">
+              <ExternalLink href="https://docs.code4hope.net/get-started/join">
                 Apply to join
                 <ArrowRight aria-hidden="true" />
-              </a>
+              </ExternalLink>
             </Button>
           </div>
         </div>
       </section>
-    </main>
+    </div>
   )
 }

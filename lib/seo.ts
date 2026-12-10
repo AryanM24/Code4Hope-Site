@@ -22,6 +22,7 @@ export const ORG = {
   chapterEmail: "aryan.mittal@code4hope.net",
   /** Built from docs/chapter-guide.html by docs/render-chapter-guide.mjs. */
   chapterGuideUrl: "/chapter-guide.pdf",
+  chapterGuideLastModified: "2026-11-30",
   /** From the timeline on /about: "August 2024 - Code4Hope Founded". */
   foundingDate: "2024-08",
   founder: "Aryan Mittal",

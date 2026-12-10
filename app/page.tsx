@@ -1,4 +1,4 @@
-import SponsorCarousel from "@/components/sponsor-carousel";
+import { SponsorCarousel } from "@/components/sponsor-carousel";
 
 import { HeroSection } from "@/components/home/HeroSection";
 import { AboutSection } from "@/components/home/AboutSection";

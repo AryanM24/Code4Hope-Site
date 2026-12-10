@@ -16,12 +16,10 @@ const OVERLAY_EXIT_MS = 150
  */
 export function usePresence<T>(value: T | null, exitMs = OVERLAY_EXIT_MS) {
   const [item, setItem] = useState<T | null>(value)
+  if (value !== null && value !== item) setItem(value)
 
   useEffect(() => {
-    if (value !== null) {
-      setItem(value)
-      return
-    }
+    if (value !== null) return
     const timer = setTimeout(() => setItem(null), exitMs)
     return () => clearTimeout(timer)
   }, [value, exitMs])
@@ -44,7 +42,7 @@ export function useDialog(onClose: () => void, onKey?: (event: KeyboardEvent) =>
   }, [onClose, onKey])
 
   useEffect(() => {
-    const previouslyFocused = document.activeElement as HTMLElement | null
+    const previouslyFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = "hidden"
     closeRef.current?.focus()
@@ -63,9 +61,9 @@ export function useDialog(onClose: () => void, onKey?: (event: KeyboardEvent) =>
       const focusable = dialogRef.current.querySelectorAll<HTMLElement>(
         'a[href], button:not([disabled]), iframe, input, select, textarea, [tabindex]:not([tabindex="-1"])',
       )
-      if (focusable.length === 0) return
       const first = focusable[0]
       const last = focusable[focusable.length - 1]
+      if (!first || !last) return
       if (e.shiftKey && document.activeElement === first) {
         e.preventDefault()
         last.focus()
@@ -79,7 +77,7 @@ export function useDialog(onClose: () => void, onKey?: (event: KeyboardEvent) =>
     return () => {
       document.removeEventListener("keydown", onKeyDown)
       document.body.style.overflow = previousOverflow
-      previouslyFocused?.focus?.()
+      previouslyFocused?.focus()
     }
   }, [])
 

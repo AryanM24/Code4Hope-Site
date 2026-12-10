@@ -1,10 +1,11 @@
 import type React from "react"
+import { JsonLd } from "@/components/json-ld"
 import type { Metadata, Viewport } from "next"
 import "@/app/globals.css"
 import { DM_Sans } from "next/font/google"
-import Navbar from "@/components/navbar"
-import Footer from "@/components/footer"
-import SmoothScroll from "@/components/smooth-scroll"
+import { Navbar } from "@/components/navbar"
+import { Footer } from "@/components/footer"
+import { SmoothScroll } from "@/components/smooth-scroll"
 import { OG_IMAGE, SITE_URL, eventsJsonLd, nextEventSentence, organizationJsonLd, websiteJsonLd } from "@/lib/seo"
 
 // DM Sans as one variable-weight file (~37KB woff2, Latin only) covers every
@@ -105,22 +106,13 @@ export default function RootLayout({
       <head>
         {/* Machine-readable summary of the organisation for search engines and
             AI agents. A longer prose version lives at /llms.txt. */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
-        />
+        <JsonLd data={organizationJsonLd} />
+        <JsonLd data={websiteJsonLd} />
         {/* Event graph. Rendered site-wide from the root head because a
             <script> emitted by a nested layout only reaches the RSC payload,
             not the served HTML, so crawlers would never see it. Each Event
             carries its own canonical /events URL. */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(eventsJsonLd) }}
-        />
+        <JsonLd data={eventsJsonLd} />
       </head>
       <body className={`${dmSans.className} ${dmSans.variable} min-h-screen flex flex-col dynamic-bg`}>
         <SmoothScroll />

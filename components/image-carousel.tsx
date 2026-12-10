@@ -13,7 +13,7 @@ const images = [
 
 // A stacked photo deck: the current photo in front, its neighbours peeking
 // out behind it. Only transform and opacity animate.
-const ImageCarousel = () => {
+export function ImageCarousel() {
   const [currentIndex, setCurrentIndex] = useState(0);
 
   const goToNext = () => setCurrentIndex((prev) => (prev + 1) % images.length);
@@ -100,6 +100,4 @@ const ImageCarousel = () => {
       </div>
     </div>
   );
-};
-
-export default ImageCarousel;
+}

@@ -29,7 +29,7 @@ const textLink = clsx(
 // panel. The only interactive part of the page, so the only part that ships
 // JavaScript. The panel fades in with a CSS animation when the tab changes
 // (not on first load).
-export function AboutTabs({ tabs }: { tabs: Tab[] }) {
+export function AboutTabs({ tabs }: { tabs: [Tab, ...Tab[]] }) {
   const [activeId, setActiveId] = useState(tabs[0].id)
   const [changed, setChanged] = useState(false)
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([])
@@ -50,10 +50,13 @@ export function AboutTabs({ tabs }: { tabs: Tab[] }) {
       Home: 0,
       End: tabs.length - 1,
     }
-    if (!(event.key in keys)) return
+    const target = keys[event.key]
+    if (target === undefined) return
     event.preventDefault()
-    const next = (keys[event.key] + tabs.length) % tabs.length
-    select(tabs[next].id)
+    const next = (target + tabs.length) % tabs.length
+    const tab = tabs[next]
+    if (!tab) return
+    select(tab.id)
     tabRefs.current[next]?.focus()
   }
 

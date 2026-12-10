@@ -32,7 +32,7 @@ describe("public/", () => {
   })
 
   it("has every local asset the code references", () => {
-    const referenced = [...source.matchAll(/["'(]\/((?:[\w@ ().-]+\/)*[\w@ ().-]+\.(?:png|jpe?g|svg|webp|pdf|ico))["')?]/gi)].map((match) => match[1])
+    const referenced = [...source.matchAll(/["'(]\/((?:[\w@ ().-]+\/)*[\w@ ().-]+\.(?:png|jpe?g|svg|webp|pdf|ico))["')?]/gi)].flatMap((match) => match.slice(1, 2))
     const missing = [...new Set(referenced)].filter((file) => !publicFiles.includes(file))
     expect(missing, "These paths are referenced but missing from public/: add the file or fix the path").toEqual([])
   })

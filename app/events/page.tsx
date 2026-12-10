@@ -1,13 +1,14 @@
 import { Suspense } from "react";
 import Image from "next/image";
-import { ExternalLink } from "lucide-react";
+import { ExternalLink as ExternalLinkIcon } from "lucide-react";
+import { ExternalLink } from "@/components/external-link";
 import { Button } from "@/components/ui/button";
 import { SectionHeader } from "@/components/home/SectionHeader";
 import { EventFacts } from "@/components/events/event-facts";
 import { EventModal } from "@/components/events/event-modal";
 import { PastEventsFilter } from "@/components/events/past-events-filter";
 import { QueryParamButton } from "@/components/query-param-button";
-import { events, formatEventDate, formatMonthYear, nextEvent, pastEvents, type EventType } from "@/lib/data/events-data";
+import { firstEvent, formatEventDate, formatMonthYear, nextEvent, pastEvents, type EventType } from "@/lib/data/events-data";
 import { isRemoteImage } from "@/lib/remote-image";
 
 // The page is rendered on the server, so every card is in the HTML and the
@@ -69,10 +70,10 @@ function FeaturedEvent({ event }: { event: EventType }) {
           <div className="flex flex-col gap-3 sm:flex-row">
             {discord && (
               <Button asChild size="lg">
-                <a href={discord.url} target="_blank" rel="noopener noreferrer">
+                <ExternalLink href={discord.url}>
                   Get updates on Discord
-                  <ExternalLink aria-hidden strokeWidth={1.5} />
-                </a>
+                  <ExternalLinkIcon aria-hidden strokeWidth={1.5} />
+                </ExternalLink>
               </Button>
             )}
             <QueryParamButton param="event" value={event.id} variant="secondary" size="lg">
@@ -126,7 +127,6 @@ function EventCard({ event }: { event: EventType }) {
 export default function EventsPage() {
   const upcomingEvent = nextEvent();
   const past = pastEvents();
-  const first = events[events.length - 1];
 
   return (
     <>
@@ -138,7 +138,7 @@ export default function EventsPage() {
       </Suspense>
 
       <div className="flex min-h-screen flex-col">
-        <main className="flex-grow">
+        <div className="flex-grow">
           {/* Page header */}
           <section className="pb-12 pt-20 md:pb-16 md:pt-24">
             <div className="container mx-auto max-w-3xl px-4 text-center">
@@ -146,7 +146,7 @@ export default function EventsPage() {
                 Events
               </h1>
               <p className="text-lg text-slate">
-                Hackathons for high school students, from our first in {formatMonthYear(first.startDate)}
+                Hackathons for high school students, from our first in {formatMonthYear(firstEvent.startDate)}
                 {upcomingEvent ? ` to the next one in ${formatMonthYear(upcomingEvent.startDate)}` : " to today"}.
               </p>
             </div>
@@ -184,7 +184,7 @@ export default function EventsPage() {
               />
             </div>
           </section>
-        </main>
+        </div>
       </div>
     </>
   );

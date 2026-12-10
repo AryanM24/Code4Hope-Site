@@ -20,39 +20,37 @@ const navLinks = [
   { name: "Blog", href: "https://blogs.code4hope.net/" },
 ]
 
-export default function Navbar() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false)
+export function Navbar() {
   const pathname = usePathname()
+  const [menuOpenOn, setMenuOpenOn] = useState<string | null>(null)
+  const isMenuOpen = menuOpenOn === pathname
+  const closeMenu = () => setMenuOpenOn(null)
   const closeButtonRef = useRef<HTMLButtonElement>(null)
   const toggleButtonRef = useRef<HTMLButtonElement>(null)
-
-  // Close the menu whenever the route changes.
-  useEffect(() => {
-    setIsMenuOpen(false)
-  }, [pathname])
 
   // While the menu is open: lock page scroll, close on Escape, and move focus
   // into the panel (and back to the toggle when it closes).
   useEffect(() => {
     if (!isMenuOpen) return
+    const toggleButton = toggleButtonRef.current
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = "hidden"
     closeButtonRef.current?.focus()
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setIsMenuOpen(false)
+      if (event.key === "Escape") setMenuOpenOn(null)
     }
     window.addEventListener("keydown", onKeyDown)
 
     return () => {
       document.body.style.overflow = previousOverflow
       window.removeEventListener("keydown", onKeyDown)
-      toggleButtonRef.current?.focus()
+      toggleButton?.focus()
     }
   }, [isMenuOpen])
 
   const isActive = (href: string) =>
-    pathname === href || (href !== "/" && !href.startsWith("http") && pathname?.startsWith(href))
+    pathname === href || (href !== "/" && !href.startsWith("http") && pathname.startsWith(href))
 
   return (
     <>
@@ -101,7 +99,7 @@ export default function Navbar() {
             <button
               ref={toggleButtonRef}
               type="button"
-              onClick={() => setIsMenuOpen((open) => !open)}
+              onClick={() => setMenuOpenOn(isMenuOpen ? null : pathname)}
               className="-mr-2 grid h-11 w-11 place-items-center rounded-full text-ink transition-colors hover:bg-surface lg:hidden"
               aria-label={isMenuOpen ? "Close menu" : "Open menu"}
               aria-expanded={isMenuOpen}
@@ -123,7 +121,7 @@ export default function Navbar() {
         className={`fixed inset-0 z-[60] bg-black/40 transition-opacity ease-smooth-out lg:hidden ${
           isMenuOpen ? "opacity-100 duration-[250ms]" : "pointer-events-none opacity-0 duration-150"
         }`}
-        onClick={() => setIsMenuOpen(false)}
+        onClick={closeMenu}
         aria-hidden="true"
       />
 
@@ -142,7 +140,7 @@ export default function Navbar() {
           <button
             ref={closeButtonRef}
             type="button"
-            onClick={() => setIsMenuOpen(false)}
+            onClick={closeMenu}
             className="-mr-2 grid h-11 w-11 place-items-center rounded-full text-ink transition-colors hover:bg-surface"
             aria-label="Close menu"
           >
@@ -158,7 +156,7 @@ export default function Navbar() {
                 <li key={link.name}>
                   <Link
                     href={link.href}
-                    onClick={() => setIsMenuOpen(false)}
+                    onClick={closeMenu}
                     aria-current={active ? "page" : undefined}
                     className={`flex h-11 items-center rounded-xl px-3 text-base font-medium transition-colors duration-150 ${
                       active ? "bg-surface text-ink" : "text-charcoal hover:bg-surface hover:text-ink"
@@ -175,7 +173,7 @@ export default function Navbar() {
         <div className="border-t border-hairline p-4">
           <a
             href={DONATE_URL}
-            onClick={() => setIsMenuOpen(false)}
+            onClick={closeMenu}
             className={buttonVariants({ className: "w-full" })}
           >
             Donate

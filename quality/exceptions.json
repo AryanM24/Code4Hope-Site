@@ -1,7 +1,27 @@
 {
   "unreferencedPublicFiles": [
-    { "path": "robots.txt", "reason": "Served at /robots.txt by convention" },
-    { "path": "HighSchool_Data_Conversation.pdf", "reason": "Workshop slides once linked from the site and shared externally" },
-    { "path": "Enhanced_Entrepreneurship_Presentation.pdf", "reason": "Workshop slides once linked from the site and shared externally" }
+    {
+      "path": "robots.txt",
+      "reason": "Served at /robots.txt by convention"
+    },
+    {
+      "path": "HighSchool_Data_Conversation.pdf",
+      "reason": "Workshop slides once linked from the site and shared externally"
+    },
+    {
+      "path": "Enhanced_Entrepreneurship_Presentation.pdf",
+      "reason": "Workshop slides once linked from the site and shared externally"
+    }
+  ],
+  "lint": [
+    {
+      "files": [
+        "tests/eslint-plugin.test.ts"
+      ],
+      "rules": [
+        "code4hope/no-season-range"
+      ],
+      "reason": "The rule's own test fixtures contain the season ranges it must reject"
+    }
   ]
 }

@@ -4,7 +4,7 @@ import { galleryImages } from "@/lib/data/gallery-data"
 export default function GalleryPage() {
   return (
     <div className="flex min-h-screen flex-col">
-      <main className="flex-grow">
+      <div className="flex-grow">
         {/* Page header */}
         <section className="pb-12 pt-20 md:pb-16 md:pt-24">
           <div className="container mx-auto max-w-3xl px-4 text-center">
@@ -18,7 +18,7 @@ export default function GalleryPage() {
         </section>
 
         <GalleryBrowser images={galleryImages} />
-      </main>
+      </div>
     </div>
   )
 }

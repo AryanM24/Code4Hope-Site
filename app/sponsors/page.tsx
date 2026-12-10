@@ -5,6 +5,7 @@ import { ORG } from "@/lib/seo"
 import { sponsors } from "@/lib/data/sponsors"
 import { cn } from "@/lib/utils"
 import { capitalize, numberWord } from "@/lib/format"
+import { ExternalLink } from "@/components/external-link"
 
 const SPONSORSHIP_PACKET = "https://docs.code4hope.net/img/sponsorship_prospectus.pdf"
 
@@ -17,7 +18,7 @@ export default function SponsorsPage() {
   const count = capitalize(numberWord(sponsors.length))
 
   return (
-    <main className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col">
       {/* Statement */}
       <header
         className="container mx-auto px-4 pb-16 pt-20 md:px-6 md:pb-20 md:pt-28"
@@ -42,10 +43,8 @@ export default function SponsorsPage() {
             const src = sponsor.featuredLogo ?? sponsor.logo
             return (
               <li key={sponsor.name}>
-                <a
+                <ExternalLink
                   href={sponsor.devpostLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className={cn("group flex h-16 items-center justify-center overflow-hidden rounded-lg text-sm text-slate md:h-20", focusRing)}
                 >
                   <Image
@@ -59,8 +58,7 @@ export default function SponsorsPage() {
                       sponsor.invertColors && "invert",
                     )}
                   />
-                  <span className="sr-only">(opens in a new tab)</span>
-                </a>
+                </ExternalLink>
               </li>
             )
           })}
@@ -76,10 +74,8 @@ export default function SponsorsPage() {
           <ul className="reveal mx-auto max-w-5xl divide-y divide-hairline border-y border-hairline">
             {others.map((sponsor) => (
               <li key={sponsor.name}>
-                <a
+                <ExternalLink
                   href={sponsor.devpostLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className={cn(
                     "group flex flex-col gap-1 py-5 md:flex-row md:items-center md:justify-between md:gap-8",
                     focusRing,
@@ -105,12 +101,11 @@ export default function SponsorsPage() {
                       aria-hidden="true"
                       className="size-4 shrink-0 text-slate opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100"
                     />
-                    <span className="sr-only">(opens in a new tab)</span>
                   </span>
                   <span className="pl-[52px] text-pretty text-sm leading-relaxed text-slate md:max-w-md md:pl-0 md:text-right">
                     {sponsor.description}
                   </span>
-                </a>
+                </ExternalLink>
               </li>
             ))}
           </ul>
@@ -139,10 +134,7 @@ export default function SponsorsPage() {
             </div>
             <div className="flex flex-col gap-3 sm:flex-row md:flex-col lg:flex-row">
               <Button asChild size="lg" className="transition-[background-color,transform] active:scale-[0.96]">
-                <a href={SPONSORSHIP_PACKET} target="_blank" rel="noopener noreferrer">
-                  Sponsorship packet (PDF)
-                  <span className="sr-only">(opens in a new tab)</span>
-                </a>
+                <ExternalLink href={SPONSORSHIP_PACKET}>Sponsorship packet (PDF)</ExternalLink>
               </Button>
               <Button
                 asChild
@@ -156,6 +148,6 @@ export default function SponsorsPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   )
 }

@@ -7,7 +7,7 @@ import { renderContent, type Policy } from "@/lib/data/legal-policies";
 
 // The policy dialog. Loaded on demand the first time a visitor opens a policy.
 // Escape closes, focus moves in and stays in, body scroll locks.
-export default function PolicyDetailDialog({
+export function PolicyDetailDialog({
   policy,
   exiting,
   onClose,
