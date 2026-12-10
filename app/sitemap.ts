@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next"
 import { events } from "@/lib/data/events-data"
-import { ORG, ROUTES, SITE_URL } from "@/lib/seo"
+import { ROUTES } from "@/lib/routes"
+import { ORG, SITE_URL } from "@/lib/seo"
 
 /**
  * lastModified comes from ROUTES in lib/seo.ts (bumped by hand when a page

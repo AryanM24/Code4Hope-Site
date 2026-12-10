@@ -2,7 +2,8 @@ import { events, firstEvent as first, formatEventDate, formatEventDates, formatM
 import { sponsors } from "@/lib/data/sponsors"
 import { teamGroups } from "@/lib/data/team"
 import { numberWord } from "@/lib/format"
-import { CHAPTERS, ORG, ROUTES, SITE_URL } from "@/lib/seo"
+import { ROUTES } from "@/lib/routes"
+import { CHAPTERS, ORG, SITE_URL } from "@/lib/seo"
 
 const eventUrl = (event: EventType) => `${SITE_URL}/events?event=${event.id}`
 

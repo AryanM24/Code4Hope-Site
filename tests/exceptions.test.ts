@@ -13,3 +13,9 @@ describe("quality/exceptions.json lint entries", () => {
     expect(unknown, "Exception names a rule that does not exist").toEqual([])
   })
 })
+
+describe("quality/exceptions.json link check skips", () => {
+  it.each(exceptions.linkCheckSkips.map((entry) => [entry.host, entry] as const))("%s has a reason", (_host, entry) => {
+    expect(entry.reason.length, "Give every skipped host a reason").toBeGreaterThan(20)
+  })
+})

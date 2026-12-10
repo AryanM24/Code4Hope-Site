@@ -154,7 +154,7 @@ export function GalleryBrowser({ images: galleryImages }: { images: GalleryImage
                     <div className={clsx("relative aspect-[4/3] overflow-hidden rounded-xl bg-surface", PHOTO_OUTLINE)}>
                       <Image
                         src={image.src}
-                        alt={image.alt}
+                        alt=""
                         fill
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                         // The first photo is the largest paint on phones: fetch it first.
@@ -289,7 +289,7 @@ function Lightbox({
             </>
           )}
         </div>
-        <div className="max-h-[30vh] overflow-y-auto p-5 md:p-6">
+        <div tabIndex={0} aria-labelledby={titleId} className="max-h-[30vh] overflow-y-auto p-5 md:p-6">
           <div className="flex items-baseline justify-between gap-4">
             <h2 id={titleId} className="text-lg font-semibold text-ink md:text-xl">
               {image.alt}

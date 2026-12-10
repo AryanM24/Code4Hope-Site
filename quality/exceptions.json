@@ -23,5 +23,15 @@
       ],
       "reason": "The rule's own test fixtures contain the season ranges it must reject"
     }
+  ],
+  "linkCheckSkips": [
+    {
+      "host": "linkedin.com",
+      "reason": "LinkedIn answers every automated request with status 999, so a check cannot tell a live profile from a dead one"
+    },
+    {
+      "host": "www.linkedin.com",
+      "reason": "LinkedIn answers every automated request with status 999, so a check cannot tell a live profile from a dead one"
+    }
   ]
 }

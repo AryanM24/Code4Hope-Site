@@ -12,6 +12,7 @@
     "typecheck": "next typegen && tsc --noEmit --pretty false",
     "lint": "next typegen && eslint . --max-warnings 0",
     "test": "vitest run",
+    "test:e2e": "playwright test --trace off",
     "knip": "knip"
   },
   "dependencies": {
@@ -26,6 +27,8 @@
     "tailwind-merge": "^2.5.5"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.63.0",
     "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",
@@ -37,5 +40,8 @@
     "typescript": "^5",
     "typescript-eslint": "^8.75.0",
     "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "playwright-core": "1.63.0"
   }
 }
